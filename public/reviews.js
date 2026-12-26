@@ -1,5 +1,6 @@
 // Customer reviews: the list, the filter and the "write a review" form.
-// Only reviews approved in /admin are shown (data/reviews.json). Nothing here is sample text: with no reviews, the page says so.
+// Reviews are stored in Supabase (site.reviews_api in data/site.json holds the address and the public key). Only approved ones can be read.
+// Nothing here is sample text: with no reviews, the page says so.
 (function () {
   const AREAS = { software: 'Software', ai: 'AI', hardware: 'Hardware and IT' };
   const areaOf = (r) => (AREAS[r.topic] ? r.topic : 'software');
@@ -13,10 +14,20 @@
       <figcaption><b>${esc(r.name)}</b>${r.business ? `<span>${esc(r.business)}</span>` : ''}<small>${p ? `<a href="/products/${esc(p.slug)}">${esc(p.name)}</a>` : esc(topicName(r.topic, products))}${month(r.date) ? ` · ${month(r.date)}` : ''}</small></figcaption></figure>`; };
   const pickHTML = (name, value) => `<div class="rv-pick">${[1, 2, 3, 4, 5].map((n) => `<label title="${n} of 5"><input type="radio" name="${name}" value="${n}" ${n === value ? 'checked' : ''}><span class="sr">${n} star${n > 1 ? 's' : ''}</span>${star(true)}</label>`).join('')}</div>`;
 
+  // approved reviews: the ones in Supabase, plus any added by hand in data/reviews.json. If Supabase cannot be reached the page still works.
+  let loading;
+  window.loadReviews = () => loading || (loading = (async () => {
+    const { reviews = [], site } = await catalog(), api = site.reviews_api; if (!api) return reviews;
+    try {
+      const r = await fetch(api.url + '?select=id,rating,topic,name,business,text,created_at&approved=is.true&order=created_at.desc&limit=200', { headers: { apikey: api.key }, signal: AbortSignal.timeout(6000) });
+      if (!r.ok) throw new Error(r.status); return [...(await r.json()).map((x) => ({ ...x, date: x.created_at })), ...reviews];
+    } catch { return reviews; }
+  })());
+
   // ---------- home page section ----------
   window.initReviews = async function () {
     const box = document.getElementById('reviewList'); if (!box) return;
-    const { reviews = [], products } = await catalog(), filter = document.getElementById('reviewFilter'), summary = document.getElementById('reviewSummary');
+    const { products } = await catalog(), reviews = await loadReviews(), filter = document.getElementById('reviewFilter'), summary = document.getElementById('reviewSummary');
     const invite = document.getElementById('reviewInvite');
     invite.innerHTML = `<h3>${reviews.length ? 'Using something from us?' : 'Be the first to review us.'}</h3><p>${reviews.length ? 'Tell other owners how it is going.' : 'We only publish words from real customers, so this space is waiting for yours.'}</p><fieldset><legend>How is it going so far?</legend>${pickHTML('rv-quick', 0)}</fieldset><button type="button" class="btn primary" data-review="">Write a review</button> <button type="button" class="btn" data-share-review>Share review link</button><span class="rv-shared" role="status"></span>`;
     invite.addEventListener('change', (e) => openReview({ rating: +e.target.value }));
@@ -38,7 +49,7 @@
   // ---------- the form ----------
   async function openReview({ topic = '', rating = 0, into = null } = {}) {
     if (document.querySelector('.rv-dialog')) return;
-    const { products, site } = await catalog(), local = !window.SEYON_STATIC, d = document.createElement(into ? 'div' : 'dialog'); d.className = into ? 'rv-dialog rv-inline' : 'rv-dialog'; d.setAttribute('aria-labelledby', 'rv-t');
+    const { products, site } = await catalog(), api = site.reviews_api, local = !api && !window.SEYON_STATIC, askContact = local || !!api, d = document.createElement(into ? 'div' : 'dialog'); d.className = into ? 'rv-dialog rv-inline' : 'rv-dialog'; d.setAttribute('aria-labelledby', 'rv-t');
     const opt = (v, t) => `<option value="${esc(v)}" ${v === topic ? 'selected' : ''}>${esc(t)}</option>`;
     d.innerHTML = `<div class="eq-card"><button class="eq-x" type="button" aria-label="Close">✕</button><h3 id="rv-t">Write a review</h3><p class="eq-sub">We read every review and check it is from a customer before it goes on the site.</p>
       <form novalidate><fieldset><legend>Your rating</legend>${pickHTML('rating', rating)}</fieldset>
@@ -46,7 +57,7 @@
       <label for="rv-m">Your review</label><textarea id="rv-m" name="text" maxlength="800" placeholder="What changed in your day-to-day work? What could be better?"></textarea>
       <div class="rv-two"><div><label for="rv-n">Your name</label><input id="rv-n" name="name" maxlength="80" autocomplete="name">
       </div><div><label for="rv-b">Business, town (optional)</label><input id="rv-b" name="business" maxlength="120" autocomplete="organization"></div></div>
-      ${local ? '<label for="rv-c">Phone or email, so we can check it is you (never published)</label><input id="rv-c" name="contact" maxlength="200">' : ''}
+      ${askContact ? '<label for="rv-c">Phone or email, so we can check it is you (never published)</label><input id="rv-c" name="contact" maxlength="200">' : ''}
       <label class="eq-consent"><input type="checkbox" name="consent"> You may publish my name, business, rating and review on this website.</label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="eq-msg" role="status" aria-live="polite"></div>
       <div class="eq-actions"><button class="btn primary" type="submit">Send review</button></div></form></div>`;
@@ -60,11 +71,15 @@
       const bad = (t, field) => { msg.className = 'eq-msg err'; msg.textContent = t; const el = field && form.querySelector(`[name=${field}]`); if (el) el.focus(); };
       if (!f.rating) return bad('Please choose a star rating.', 'rating'); if (!f.topic) return bad('Please choose what you used.', 'topic');
       if (f.text.length < 15) return bad('Please write a sentence or two.', 'text'); if (!f.name) return bad('Please enter your name.', 'name');
-      if (local && f.contact.length < 6) return bad('Please add a phone number or email so we can check it is you.', 'contact'); if (!f.consent) return bad('Please tick the box so we may publish your review.', 'consent');
+      if (askContact && f.contact.length < 6) return bad('Please add a phone number or email so we can check it is you.', 'contact'); if (!f.consent) return bad('Please tick the box so we may publish your review.', 'consent');
       const btn = form.querySelector('[type=submit]'); btn.disabled = true; msg.className = 'eq-msg'; msg.textContent = 'Sending…';
       try {
         let wa = '';
-        if (local) { const r = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, rating: +f.rating, consent: true }) }), j = await r.json(); if (!r.ok) throw new Error(j.error || 'Something went wrong.'); }
+        if (api) {
+          if (f.website) throw new Error('Please try again.');
+          const r = await fetch(api.url, { method: 'POST', headers: { apikey: api.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ rating: +f.rating, topic: f.topic, name: f.name, business: f.business, text: f.text, contact: f.contact, consent: true }) }).catch(() => null);
+          if (!r || !r.ok) { const j = r && await r.json().catch(() => null); throw new Error(j && j.code === 'P0001' ? j.message : 'Could not send right now. Please try again, or send it to us on WhatsApp.'); }
+        } else if (local) { const r = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, rating: +f.rating, consent: true }) }), j = await r.json(); if (!r.ok) throw new Error(j.error || 'Something went wrong.'); }
         else {
           if (f.website) throw new Error('Please try again.');
           const lines = [`Customer review - ${topicName(f.topic, products)}`, `Rating: ${f.rating}/5`, `Name: ${f.name}`, f.business ? `Business: ${f.business}` : '', `Review: ${f.text}`, 'You may publish this review with my name and business.'].filter(Boolean);

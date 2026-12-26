@@ -25,5 +25,9 @@
     { "name": "Hari", "phone": "75300 42372" },
     { "name": "Naresh", "phone": "78457 82586" }
   ],
-  "contact_email": "seyonsolutions.lapuptech@gmail.com"
+  "contact_email": "seyonsolutions.lapuptech@gmail.com",
+  "reviews_api": {
+    "url": "https://etxfbyxviovqenxzjxpw.supabase.co/rest/v1/website_reviews",
+    "key": "sb_publishable_MPJakXqGSsLy5jokFYE4PQ_VROD5I6F"
+  }
 }
