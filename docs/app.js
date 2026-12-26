@@ -34,12 +34,29 @@ async function catalog() {
   return _catalog;
 }
 
-// The site uses the light theme only (no dark mode, whatever the visitor's device is set to).
-function theme() {
-  document.documentElement.dataset.theme = 'light';
-  try { localStorage.removeItem('theme'); } catch {}
+// Theme picker in the header. theme.js (in <head>) stores and applies the choice; themes.css holds the colours.
+const THEME_MODES = [
+  ['light', 'Light', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],
+  ['dark', 'Dark', '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>'],
+  ['auto', 'Auto', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']
+];
+const THEME_COLORS = [['violet', 'Zillion', '#2563ff, #7436f5'], ['ocean', 'Ocean', '#0a63b0, #12a5bd'], ['emerald', 'Emerald', '#047452, #4fae2c'], ['sunset', 'Sunset', '#e8590c, #c4246a'], ['rose', 'Rose', '#d42a72, #9b3fdb']];
+const themePickerHTML = () => `<div class="theme-pick"><button type="button" class="theme-btn" id="themePick" aria-label="Theme" aria-expanded="false" aria-controls="themePop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+  <div class="theme-pop" id="themePop" hidden>
+    <fieldset><legend>Appearance</legend><div class="theme-modes">${THEME_MODES.map(([k, t, p]) => `<label><input type="radio" name="zs-mode" value="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${t}</label>`).join('')}</div></fieldset>
+    <fieldset><legend>Colour</legend><div class="theme-colors">${THEME_COLORS.map(([k, t, c]) => `<label><input type="radio" name="zs-color" value="${k}"><i style="--sw:linear-gradient(135deg,${c})" aria-hidden="true"></i>${t}</label>`).join('')}</div></fieldset>
+  </div></div>`;
+function wireThemePicker() {
+  const btn = document.querySelector('#themePick'), pop = document.querySelector('#themePop'); if (!btn || !window.zsTheme) return;
+  const sync = () => { const t = zsTheme.get(); pop.querySelectorAll('input').forEach((i) => { i.checked = i.value === (i.name === 'zs-mode' ? t.mode : t.color); }); };
+  const open = (on) => { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) sync(); };
+  btn.addEventListener('click', () => open(pop.hidden));
+  pop.addEventListener('change', (e) => zsTheme.set({ [e.target.name === 'zs-mode' ? 'mode' : 'color']: e.target.value }));
+  document.addEventListener('click', (e) => { if (!pop.hidden && !e.target.closest('.theme-pick')) open(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
+  document.querySelector('.theme-pick').addEventListener('focusout', (e) => { if (e.relatedTarget && !e.relatedTarget.closest('.theme-pick')) open(false); });
+  addEventListener('zs:theme', sync); sync();
 }
-theme();
 
 window.seyonAnalytics = {
   track(eventName, payload = {}) {
@@ -150,7 +167,6 @@ function ensureHead() {
   const title = document.title, desc = document.querySelector('meta[name=description]')?.content || '';
   add('link[rel=icon]', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
   add('link[rel=manifest]', '<link rel="manifest" href="/site.webmanifest">');
-  add('meta[name=theme-color]', '<meta name="theme-color" content="#ffffff">');
   add('meta[property="og:type"]', '<meta property="og:type" content="website">');
   add('meta[property="og:site_name"]', '<meta property="og:site_name" content="Zillion Software">');
   add('meta[property="og:title"]', `<meta property="og:title" content="${esc(title)}">`);
@@ -179,7 +195,7 @@ function buildLegalToc() {
 // Phones: an app-style tab bar with the five main pages.
 const TAB_ICONS = {
   home: '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/>', products: '<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>',
-  services: '<rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 19h19"/>', about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>', contact: '<path d="M4 6.5A2.5 2.5 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z"/>'
+  services: '<rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 19h19"/>', about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>', contact: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/>'
 };
 function addTabBar(active) {
   if (document.querySelector('.tabbar')) return;
@@ -198,6 +214,7 @@ async function layout(active) {
   document.querySelector('#nav').innerHTML = `<nav class="top site-header" aria-label="Main navigation"><div class="wrap header-inner">
     <div class="header-branding"><a class="brand" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop header-logo"><img src="/assets/brand/zillion.png" alt="Zillion Software: Beyond the Impossible"></span></a>
       <a class="header-partner" href="/services" aria-label="${esc(site.partner)} (IT services)" title="${esc(site.partner)}"><span class="hp-label">Supporting partner</span><img src="/assets/brand/lapuptech.png" alt="${esc(site.partner)}"></a></div>
+    ${themePickerHTML()}
     <button type="button" class="header-menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="headerMenu"><span class="menu-glyph" aria-hidden="true"></span>Menu</button>
     <div class="header-menu" id="headerMenu">
       <div class="header-nav"><a href="/" ${active === 'home' ? 'aria-current="page"' : ''}>Home</a>${navDd('products', 'Products', productMenuHTML(products), active)}${navDd('services', 'Services', serviceMenuHTML(), active)}${navDd('about', 'About', aboutMenuHTML(), active)}${navDd('contact', 'Contact', contactMenuHTML(site), active)}</div>
@@ -217,6 +234,7 @@ async function layout(active) {
     <div class="lb" id="lb"><img alt=""></div>`;
   if(!window.__fx){window.__fx=1;const s=document.createElement('script');s.src='/fx.js';document.body.appendChild(s);const q=document.createElement('script');q.src='/enquiry.js';document.body.appendChild(q);}
   wireDropdowns();
+  wireThemePicker();
   addTabBar(active);
   const menuButton = document.querySelector('#menuBtn');
   const menu = document.querySelector('#headerMenu');

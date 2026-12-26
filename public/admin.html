@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><script>document.documentElement.dataset.theme='light'</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"></head><body>
+<!doctype html><html lang="en" data-theme="light" data-color="violet"><head><meta charset="utf-8"><script src="/theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"></head><body>
 <div id="nav"></div>
 <section class="s adm"><div class="wrap">
   <h2 style="margin-bottom:6px">Admin dashboard</h2>
@@ -22,23 +22,23 @@
     <h3 class="adm-h">Hardware &amp; IT enquiries</h3><div id="iq-hw"></div>
   </div>
 </div></section>
-<div id="foot"></div><script src="/app.js"></script>
+<div id="foot"></div><script src="/icons.js"></script><script src="/app.js"></script>
 <style>
 .adm-tabs{display:flex;gap:10px;margin:18px 0 0;flex-wrap:wrap}
-.adm-tab{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:0;border-radius:16px 16px 0 0;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;color:var(--text);background:#eef2f6;transition:background .2s}
+.adm-tab{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:0;border-radius:16px 16px 0 0;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;color:var(--text);background:var(--soft-bg);transition:background .2s}
 .adm-tab span{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;font-size:.8rem;color:#fff}
-.adm-tab.sw span{background:#3b82f6}.adm-tab.hw span{background:#14a39a}
-.adm-tab.sw[aria-selected=true]{background:#e6f1fb;color:#1d5fbf;box-shadow:inset 0 -4px 0 #3b82f6}
-.adm-tab.hw[aria-selected=true]{background:#e0f5f3;color:#0e7d76;box-shadow:inset 0 -4px 0 #14a39a}
+.adm-tab.sw span{background:#2563c9}.adm-tab.hw span{background:#0b756e}
+.adm-tab.sw[aria-selected=true]{background:color-mix(in srgb,#3b82f6 16%,var(--card));color:color-mix(in srgb,#2563c9 50%,var(--text));box-shadow:inset 0 -4px 0 #3b82f6}
+.adm-tab.hw[aria-selected=true]{background:color-mix(in srgb,#14a39a 16%,var(--card));color:color-mix(in srgb,#0e7d76 50%,var(--text));box-shadow:inset 0 -4px 0 #14a39a}
 .adm-tab:hover{filter:brightness(.97)}
 .adm-panel{padding:26px;border-radius:0 22px 22px 22px;margin-bottom:30px}
-.adm-panel.sw{background:linear-gradient(180deg,#e6f1fb,#f4f9fe);border:1px solid #cfe2f6}
-.adm-panel.hw{background:linear-gradient(180deg,#e0f5f3,#f1fbfa);border:1px solid #c6ebe7;border-radius:22px}
+.adm-panel.sw{background:linear-gradient(180deg,color-mix(in srgb,#3b82f6 13%,var(--card)),color-mix(in srgb,#3b82f6 5%,var(--card)));border:1px solid color-mix(in srgb,#3b82f6 26%,var(--card))}
+.adm-panel.hw{background:linear-gradient(180deg,color-mix(in srgb,#14a39a 13%,var(--card)),color-mix(in srgb,#14a39a 5%,var(--card)));border:1px solid color-mix(in srgb,#14a39a 26%,var(--card));border-radius:22px}
 .adm-panel[hidden]{display:none}
 .adm-h{font-size:1.3rem;margin:30px 0 12px}
 .adm-panel .stats{margin-top:0}
 .adm-panel.sw .stat{border-top:3px solid #3b82f6}.adm-panel.hw .stat{border-top:3px solid #14a39a}
-.adm-panel .box{background:#fff}
+.adm-panel .box{background:var(--card)}
 .svc-edit{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start}
 .svc-edit .ic{font-size:1.8rem;grid-row:span 3;padding-top:4px}
 .svc-edit .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}

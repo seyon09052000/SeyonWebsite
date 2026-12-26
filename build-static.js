@@ -1,12 +1,12 @@
 // Builds a plain-files copy of the site into docs/ for free hosting (GitHub Pages).
-//   node build-static.js            (domain defaults to www.seyonsolutions.lapuptech.com)
+//   node build-static.js            (domain defaults to zillionsoftware.com)
 //   SITE_DOMAIN=www.example.com node build-static.js
 // Re-run it after changing anything in public/ or data/, then commit docs/ and push.
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname, PUB = path.join(ROOT, 'public'), DATA = path.join(ROOT, 'data'), OUT = path.join(ROOT, 'docs');
-const DOMAIN = process.env.SITE_DOMAIN || 'www.seyonsolutions.lapuptech.com';
+const DOMAIN = process.env.SITE_DOMAIN || 'zillionsoftware.com';
 const ORIGIN = `https://${DOMAIN}`;
 const rj = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

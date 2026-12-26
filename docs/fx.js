@@ -48,6 +48,10 @@
     stage.style.setProperty('--rx', ((e.clientX / innerWidth - .5) * -36).toFixed(1) + 'px'); stage.style.setProperty('--ry', ((e.clientY / innerHeight - .5) * -26).toFixed(1) + 'px');
   }, { passive: true });
 
+  // phones: hide the floating chat button while a contact section is on screen (it has its own WhatsApp button)
+  const talk = document.querySelector('.sec-contact');
+  if (talk) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('contact-in-view', e.isIntersecting && innerWidth <= 760), { rootMargin: '0px 0px -35% 0px' }).observe(talk);
+
   // ---------- Glass highlight on whatever is pressed ----------
   if (!reduce) {
     const TAP = '.btn,.card,.mega-item,.mega-links a,.mega-btn,.nav-dd-btn,.header-nav > a,.header-tool,.header-call,.header-demo,.header-menu-toggle,.tabbar a,.product-logo-tile,.product-choice,.featured-product,.chipbtn,.preview-controls button,.contacts a,.both-card,.svc-card,.wa-float,.footer-back-top,.eq-x,details.box > summary,.tour-tab,[role=tab]';

@@ -1,0 +1,98 @@
+/* Themes. Loaded after every other stylesheet, on every page (admin too).
+   data-theme = light | dark (theme.js works out "auto"); data-color = violet | ocean | emerald | sunset | rose.
+   Each colour sets a handful of tokens; dark mode is one shared set of rules built from the same tokens. */
+
+/* ---------- Colours (violet, the logo colours, is the default in apple.css) ---------- */
+:root { --solid: #3b35e6; --solid-hover: #2a25bd; --on-dark: #aeaaff; --ribbon: none; }
+:root[data-color=ocean] { --solid: #0a63b0; --solid-hover: #084d8a; --on-dark: #7cc7ff; --blue: #0a7bd6; --violet: #0b8ca6; --tint: #dff0fc; --soft-bg: #f3f7fa;
+  --st1: #0b4a75; --st2: #082540; --st3: #04121f; --st4: #071c30; --st-accent: #8fd3ff; --ribbon: hue-rotate(-42deg);
+  --emph: linear-gradient(95deg, #7fe3ff, #6fb8ff 60%, #a5c8ff); --contact: linear-gradient(115deg, #0a4fa8 0%, #0869ad 50%, #0a7484 100%); }
+:root[data-color=emerald] { --solid: #047452; --solid-hover: #035b40; --on-dark: #6fe0b4; --blue: #04805a; --violet: #3f8f1d; --tint: #dcf5ea; --soft-bg: #f3f8f5;
+  --st1: #0a5a43; --st2: #072c23; --st3: #041511; --st4: #06221b; --st-accent: #8be8c4; --ribbon: hue-rotate(-92deg) saturate(.8);
+  --emph: linear-gradient(95deg, #7ff0c8, #8fe58a 60%, #d6ef8a); --contact: linear-gradient(115deg, #04664f 0%, #047452 50%, #3a7516 100%); }
+:root[data-color=sunset] { --solid: #b93c0c; --solid-hover: #942f08; --on-dark: #ffb08a; --blue: #d9480f; --violet: #c4246a; --tint: #ffe9de; --soft-bg: #faf6f3;
+  --st1: #7a2c1c; --st2: #3a1420; --st3: #1a0910; --st4: #2a0f17; --st-accent: #ffbf9e; --ribbon: hue-rotate(128deg) saturate(1.1);
+  --emph: linear-gradient(95deg, #ffd27a, #ff9d6e 55%, #ff8aa8); --contact: linear-gradient(115deg, #b8430a 0%, #bd2f35 50%, #a81f63 100%); }
+:root[data-color=rose] { --solid: #b8205f; --solid-hover: #93174b; --on-dark: #ff9fc4; --blue: #d42a72; --violet: #8a35c9; --tint: #fde6ef; --soft-bg: #faf5f8;
+  --st1: #6d1a50; --st2: #33102f; --st3: #170716; --st4: #260c24; --st-accent: #ffb3d1; --ribbon: hue-rotate(68deg);
+  --emph: linear-gradient(95deg, #ffb0cf, #f095ff 60%, #c3a5ff); --contact: linear-gradient(115deg, #b8205f 0%, #a3259a 52%, #6f31c4 100%); }
+
+/* ---------- What every theme shares ---------- */
+:root[data-theme] { --brand: var(--solid); --brand-hover: var(--solid-hover); --accent: var(--solid); --accent2: var(--violet); --warm: var(--violet); --btn-bg: var(--solid); --btn-bg-hover: var(--solid-hover); --surface-soft: var(--soft-bg); --surface-warm: var(--soft-bg);
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(248, 248, 255, .91)); --glass-edge: #fff; --field: #f1f2f8; }
+:root[data-color]:not([data-color=violet]) { --tint2: var(--tint); --brand2: var(--brand); }
+:is(.home .hero > .hero-main, .page-hero)::before { filter: var(--ribbon); }
+:is(a, button, summary, input, select, textarea):focus-visible { outline-color: color-mix(in srgb, var(--brand) 65%, transparent) !important; }
+
+/* ---------- Dark ---------- */
+:root[data-theme=dark] { color-scheme: dark;
+  --brand: var(--on-dark); --brand-hover: #fff; --accent: var(--on-dark);
+  --bg: color-mix(in srgb, var(--solid) 6%, #0a0b11); --bg2: var(--bg); --soft-bg: color-mix(in srgb, var(--solid) 10%, #13151d); --card: color-mix(in srgb, var(--solid) 12%, #1a1c26);
+  --text: #f2f3fb; --text2: #c6c9dc; --muted: #abafc6; --line: rgba(255, 255, 255, .13); --ln: 226 230 255; --sh: 0 0 0;
+  --nav: color-mix(in srgb, var(--bg) 78%, transparent); --fill: color-mix(in srgb, var(--solid) 14%, #242733); --field: color-mix(in srgb, var(--solid) 10%, #262935);
+  --tint: color-mix(in srgb, var(--solid) 34%, #1b1d28); --tint2: var(--tint); --brand2: var(--brand);
+  --action: var(--solid); --action-hover: var(--solid-hover); --surface-soft: var(--soft-bg); --surface-warm: var(--soft-bg);
+  --tint-mint: var(--soft-bg); --tint-warm: var(--soft-bg); --tint-sky: var(--soft-bg); --tint-white: var(--bg); --tint-line: rgba(255, 255, 255, .09);
+  --btn-ink: #fff; --btn-shadow: none; --btn-chip: var(--tint); --btn-chip-ink: #fff; --ink-mix: #fff; --ink-strength: 45%;
+  --soft: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 12px 32px rgba(0, 0, 0, .28); --lift: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 56px rgba(0, 0, 0, .5);
+  --glass: linear-gradient(160deg, color-mix(in srgb, var(--card) 97%, transparent), color-mix(in srgb, var(--soft-bg) 94%, transparent)); --glass-edge: rgba(255, 255, 255, .16); }
+:root[data-theme=dark] body { background: var(--bg); }
+/* logos: the light version of ours; LapupTech keeps a white plate */
+:root[data-theme=dark] .site-header .header-logo img { content: url(/assets/brand/zillion-light.png); }
+/* stages get a hairline so they lift off the dark page */
+:root[data-theme=dark] :is(.home .hero > .hero-main, .page-hero, .pstage, .sec-vision) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
+/* glass */
+@media (min-width: 1151px) { .site-header .mega:is(#menu-products, #svcMenu, #menu-about, #menu-contact) { background: var(--glass); }
+  :root[data-theme=dark] .site-header .mega:is(#menu-products, #svcMenu, #menu-about, #menu-contact) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 30px 80px rgba(0, 0, 0, .6); }
+  :root[data-theme=dark] .site-header .mega:is(#menu-products, #svcMenu, #menu-about, #menu-contact) a.mega-item:hover { background: rgba(255, 255, 255, .07); } }
+:root[data-theme=dark] :is(.eq-card, .pal-box) { background: var(--glass) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13), 0 40px 100px rgba(0, 0, 0, .6) !important; }
+:root[data-theme=dark] :is(.eq, .pal) { background: rgba(0, 0, 0, .5) !important; }
+:root[data-theme=dark] :is(input, select, textarea), :root[data-theme=dark] .eq-card :is(input, select, textarea) { background-color: var(--field); color: var(--text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+:root[data-theme=dark] :is(input, textarea)::placeholder { color: #9a9eb6; }
+:root[data-theme=dark] .tabbar { background: color-mix(in srgb, var(--card) 92%, transparent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 16px 40px rgba(0, 0, 0, .5); }
+:root[data-theme=dark] .glass-press { background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .24), rgba(255, 255, 255, .06) 60%); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .4), inset 0 0 14px rgba(255, 255, 255, .12); }
+:root[data-theme=dark] .chipbtn.on { background: var(--solid); color: #fff; }
+/* the product colours are mid-tones: lift them wherever they are used as text */
+:root[data-theme=dark] .preview-caption strong { color: color-mix(in srgb, var(--product-accent, var(--brand)) 55%, #fff); }
+@media (prefers-reduced-transparency: reduce) { :root[data-theme=dark] :is(.top.site-header, .tabbar, .eq-card, .pal-box), :root[data-theme=dark] .site-header .mega[id][id] { background: var(--card) !important; } }
+
+/* ---------- The picker ---------- */
+.theme-pick { position: relative; flex: none; order: 3; }
+.site-header .theme-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(var(--ln) / .055); color: var(--text); cursor: pointer; transition: background .3s, transform .35s var(--spring, ease); }
+.site-header .theme-btn:hover, .site-header .theme-btn[aria-expanded=true] { background: rgb(var(--ln) / .12); }
+.theme-btn:active { transform: scale(.94); }
+.theme-btn svg, .theme-modes svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.theme-pop { position: absolute; z-index: 60; right: 0; top: calc(100% + 12px); width: 308px; max-width: calc(100vw - 24px); padding: 20px; border-radius: 26px; color: var(--text); background: var(--glass); -webkit-backdrop-filter: saturate(190%) blur(38px); backdrop-filter: saturate(190%) blur(38px);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 .5px rgb(var(--ln) / .16), 0 30px 80px rgb(var(--sh) / .28); transform-origin: 100% 0; animation: menu-in .32s cubic-bezier(.32, .72, 0, 1); }
+.theme-pop[hidden] { display: none; }
+.theme-pop fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .theme-pop fieldset + fieldset { margin-top: 20px; }
+.theme-pop legend { padding: 0; margin-bottom: 10px; font-size: .95rem; font-weight: 650; }
+.theme-pop label { position: relative; margin: 0; cursor: pointer; color: var(--text); }
+.theme-pop input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 18px; background: rgb(var(--ln) / .07); }
+.theme-modes label { display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 14px; font-size: .86rem; font-weight: 600; transition: background .3s; }
+.theme-modes label:has(:checked) { background: var(--card); color: var(--brand); box-shadow: 0 2px 8px rgb(var(--sh) / .16); }
+.theme-colors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.theme-colors label { display: grid; justify-items: center; gap: 7px; padding: 6px 0; font-size: .76rem; font-weight: 550; }
+.theme-colors i { width: 36px; height: 36px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); transition: box-shadow .25s, transform .35s var(--spring, ease); }
+.theme-colors label:hover i { transform: scale(1.07); }
+.theme-colors label:has(:checked) { font-weight: 700; } .theme-colors label:has(:checked) i { box-shadow: 0 0 0 3px var(--card), 0 0 0 5.5px var(--brand); }
+.theme-pop label:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 14px; }
+@media (max-width: 1150px) { .theme-pick { order: 0; margin-left: auto; margin-right: 8px; } .theme-pop { right: -60px; } }
+@media (max-width: 480px) { .theme-pop { position: fixed; right: 12px; top: 78px; } .site-header .header-menu-toggle { padding-inline: 13px !important; } }
+/* surfaces fade while the theme changes */
+@media (prefers-reduced-motion: no-preference) { .theming :is(body, section, .card, .box, .site-header, .quote, .hl > div, .proof-item, .both-card, .svc-card, .vm-card) { transition: background-color .4s ease !important; } }
+/* phones: the chat button steps aside while the contact section, which has its own, is on screen */
+.wa-float { transition: opacity .3s, transform .35s; } .contact-in-view .wa-float { opacity: 0; visibility: hidden; transform: scale(.7); }
+/* ---------- Readable text on the coloured stages, in every theme ---------- */
+:root[data-theme=dark] .trust-number { background-image: linear-gradient(100deg, var(--brand), color-mix(in srgb, var(--violet) 45%, #fff)); }
+.home section.sec-contact .box, .home section.sec-contact .contacts a { background: rgba(12, 8, 50, .26); } .home section.sec-contact .contacts a:hover { background: rgba(12, 8, 50, .4); }
+.home .sec-contact :is(.sub, .note, .box p) { color: #f4f4ff; }
+.home .hero .featured-grid p { color: #eceefc; } .sec-vision .hl p { color: #e6e8fa; } .page-hero .meta { color: #d6daf4; }
+.pstage { background: radial-gradient(60% 90% at 78% 50%, color-mix(in srgb, var(--product-accent, var(--brand)) 50%, #0a0d2a), transparent 75%), linear-gradient(120deg, #090c26, color-mix(in srgb, var(--product-accent, var(--brand)) 24%, #0a0d2a)); }
+.pstage-meta, .pstage-visual .note { color: #f0f1fb; } .pstage-meta .badge { background: rgba(0, 0, 0, .34); }
+/* small phones: room for the theme button, and phone numbers on one line */
+@media (max-width: 430px) { .site-header .header-menu-toggle { width: 44px; padding: 0 !important; gap: 0 !important; font-size: 0 !important; border-radius: 50%; } }
+.home .sec-contact .contacts b { white-space: nowrap; } @media (max-width: 430px) { .home .sec-contact .contacts a { padding: 14px 12px; } .home .sec-contact .contacts b { font-size: clamp(.95rem, 4.7vw, 1.18rem); } }
+@media (max-width: 345px) { .site-header .brand .header-logo.header-logo { --w: 150px !important; width: 150px !important; } }
+@media (hover: none) { .key-tip { display: none; } }

@@ -424,10 +424,6 @@ details.box summary { cursor: pointer; }
 .nav-dd[data-dd=contact][data-open=true] .nav-dd-btn { background: #bdeccb; color: #12703b; }
 .svc-group.g-hw { background: linear-gradient(135deg, #bcdcfb, #e6f2fe); border-color: #98c4f4; }
 .svc-group.g-sv { background: linear-gradient(135deg, #b3ece4, #e2f9f5); border-color: #8fdcd1; }
-.adm-panel.sw { background: linear-gradient(180deg, #bcdcfb, #e6f2fe) !important; border-color: #98c4f4 !important; }
-.adm-panel.hw { background: linear-gradient(180deg, #b3ece4, #e2f9f5) !important; border-color: #8fdcd1 !important; }
-.adm-tab.sw[aria-selected=true] { background: #bcdcfb !important; }
-.adm-tab.hw[aria-selected=true] { background: #b3ece4 !important; }
 .both-sw { background: linear-gradient(180deg, #e8f3ff, #ffffff); }
 .both-hw { background: linear-gradient(180deg, #fff1d9, #ffffff); }
 
@@ -442,10 +438,6 @@ details.box summary { cursor: pointer; }
 .nav-dd[data-dd=contact][data-open=true] .nav-dd-btn { background: #e1f5e8; color: #167a42; }
 .svc-group.g-hw { background: linear-gradient(135deg, #eaf3fe, #f8fbff); border-color: #d3e5f8; }
 .svc-group.g-sv { background: linear-gradient(135deg, #e3f7f3, #f6fcfb); border-color: #cdeee9; }
-.adm-panel.sw { background: linear-gradient(180deg, #eaf3fe, #f8fbff) !important; border-color: #d3e5f8 !important; }
-.adm-panel.hw { background: linear-gradient(180deg, #e3f7f3, #f6fcfb) !important; border-color: #cdeee9 !important; }
-.adm-tab.sw[aria-selected=true] { background: #eaf3fe !important; }
-.adm-tab.hw[aria-selected=true] { background: #e3f7f3 !important; }
 .stats-band { background:
     radial-gradient(ellipse 42% 150% at 100% 0%, rgba(255, 190, 100, .55), transparent 62%),
     radial-gradient(ellipse 45% 150% at 0% 100%, rgba(150, 236, 242, .5), transparent 62%),
