@@ -29,11 +29,12 @@ for (const f of pages) {
 
 // 3) the catalog as a file (same shape as /api/catalog)
 const pd = rj(path.join(DATA, 'products.json')), sv = rj(path.join(DATA, 'services.json')), site = rj(path.join(DATA, 'site.json'));
+const rf = path.join(DATA, 'reviews.json'), reviews = fs.existsSync(rf) ? rj(rf).reviews : [];
 const products = pd.products.filter((x) => x.published && x.status !== 'archived');
-write('api/catalog.json', JSON.stringify({ categories: pd.categories, products, site, services: { groups: sv.groups, items: sv.services.filter((x) => x.published !== false) } }));
+write('api/catalog.json', JSON.stringify({ categories: pd.categories, products, site, services: { groups: sv.groups, items: sv.services.filter((x) => x.published !== false) }, reviews }));
 
 // 4) clean URLs: /about, /contact, /services, /products, /privacy, /terms -> folder/index.html
-for (const n of ['about', 'contact', 'services', 'privacy', 'terms']) write(`${n}/index.html`, fs.readFileSync(path.join(OUT, `${n}.html`), 'utf8'));
+for (const n of ['about', 'contact', 'services', 'review', 'privacy', 'terms']) write(`${n}/index.html`, fs.readFileSync(path.join(OUT, `${n}.html`), 'utf8'));
 write('products/index.html', fs.readFileSync(path.join(OUT, 'products.html'), 'utf8'));
 
 // 5) product pages with their SEO tags filled in (so link previews and search engines see them)
@@ -53,7 +54,7 @@ write('products/aarambh/index.html', `<!doctype html><meta charset="utf-8"><meta
 write('products/motorhub/index.html', `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/products/motorkatha"><link rel="canonical" href="${ORIGIN}/products/motorkatha"><a href="/products/motorkatha">MotorKatha</a>`);
 
 // 6) crawler files, custom domain, and "do not run Jekyll"
-const urls = ['/', '/products', '/services', '/about', '/contact', '/privacy', '/terms', ...products.map((x) => '/products/' + x.slug)];
+const urls = ['/', '/products', '/services', '/about', '/contact', '/review', '/privacy', '/terms', ...products.map((x) => '/products/' + x.slug)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u}</loc></url>`).join('')}</urlset>`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 write('CNAME', DOMAIN + '\n');

@@ -4,6 +4,16 @@
   "private": true,
   "description": "Zillion Software website: software and hardware, admin dashboard, enquiries.",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20" }
+  "scripts": {
+    "start": "node server.js",
+    "build:3d": "esbuild src/scene3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=public/scene3d.js",
+    "build": "npm run build:3d && node build-static.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
 }

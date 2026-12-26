@@ -40,7 +40,7 @@ const THEME_MODES = [
   ['dark', 'Dark', '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>'],
   ['auto', 'Auto', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']
 ];
-const THEME_COLORS = [['violet', 'Zillion', '#2563ff, #7436f5'], ['ocean', 'Ocean', '#0a63b0, #12a5bd'], ['emerald', 'Emerald', '#047452, #4fae2c'], ['sunset', 'Sunset', '#e8590c, #c4246a'], ['rose', 'Rose', '#d42a72, #9b3fdb']];
+const THEME_COLORS = [['violet', 'Zillion', '#2563ff, #7436f5'], ['ocean', 'Ocean', '#0a63b0, #12a5bd'], ['emerald', 'Emerald', '#047452, #4fae2c'], ['sunset', 'Sunset', '#e8590c, #c4246a'], ['rose', 'Rose', '#d42a72, #9b3fdb'], ['aurora', 'Aurora', '#0fa3a3, #7a4df0'], ['gold', 'Gold', '#8a5a00, #e0a92e'], ['crimson', 'Crimson', '#b3141f, #ff5a4d'], ['neon', 'Neon', '#12b5e8, #d417c4'], ['graphite', 'Graphite', '#2f3850, #8b96b3']];
 const themePickerHTML = () => `<div class="theme-pick"><button type="button" class="theme-btn" id="themePick" aria-label="Theme" aria-expanded="false" aria-controls="themePop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
   <div class="theme-pop" id="themePop" hidden>
     <fieldset><legend>Appearance</legend><div class="theme-modes">${THEME_MODES.map(([k, t, p]) => `<label><input type="radio" name="zs-mode" value="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${t}</label>`).join('')}</div></fieldset>
@@ -51,7 +51,7 @@ function wireThemePicker() {
   const sync = () => { const t = zsTheme.get(); pop.querySelectorAll('input').forEach((i) => { i.checked = i.value === (i.name === 'zs-mode' ? t.mode : t.color); }); };
   const open = (on) => { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) sync(); };
   btn.addEventListener('click', () => open(pop.hidden));
-  pop.addEventListener('change', (e) => zsTheme.set({ [e.target.name === 'zs-mode' ? 'mode' : 'color']: e.target.value }));
+  pop.addEventListener('change', (e) => zsTheme.set({ [e.target.name === 'zs-mode' ? 'mode' : 'color']: e.target.value }, e.target.closest('label')));
   document.addEventListener('click', (e) => { if (!pop.hidden && !e.target.closest('.theme-pick')) open(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
   document.querySelector('.theme-pick').addEventListener('focusout', (e) => { if (e.relatedTarget && !e.relatedTarget.closest('.theme-pick')) open(false); });
@@ -223,8 +223,7 @@ async function layout(active) {
     </div></div></nav>`;
   document.querySelector('#foot').innerHTML = `<footer class="site-footer"><div class="wrap">
     <div class="footer-top">
-    <nav class="footer-products" aria-label="Product links"><h3>Our software</h3><div>${products.map(product => `<a href="/products/${esc(product.slug)}"><span class="footer-product-dot" style="--product-accent:${esc(product.accent || '#73d6dc')}" aria-hidden="true"></span>${esc(product.name)}</a>`).join('')}</div></nav>
-    <nav class="footer-links" aria-label="Footer"><h3>Quick links</h3><a href="/products">All products <span aria-hidden="true">↗</span></a><a href="/services">IT services</a><a href="/about">About us</a><a href="/contact">Contact</a>${site.contact_email ? `<a href="mailto:${esc(site.contact_email)}">${esc(site.contact_email)}</a>` : ''}<a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></nav></div>
+    <nav class="footer-links" aria-label="Footer"><h3>Quick links</h3><a href="/products">All products <span aria-hidden="true">↗</span></a><a href="/services">IT services</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/#reviews">Customer reviews</a>${site.contact_email ? `<a href="mailto:${esc(site.contact_email)}">${esc(site.contact_email)}</a>` : ''}<a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></nav></div>
     </div><div class="footer-bottom">
       <a class="footer-signature" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop"><img src="/assets/brand/zillion-light.png" alt="Zillion Software: Beyond the Impossible"></span></a>
       <p>© ${new Date().getFullYear()}, ${esc(site.company)}. All rights reserved.</p>
@@ -232,7 +231,7 @@ async function layout(active) {
     </div></footer>
     <a class="wa-float" href="${waLink(site)}" target="_blank" rel="noopener">💬 WhatsApp us</a>
     <div class="lb" id="lb"><img alt=""></div>`;
-  if(!window.__fx){window.__fx=1;const s=document.createElement('script');s.src='/fx.js';document.body.appendChild(s);const q=document.createElement('script');q.src='/enquiry.js';document.body.appendChild(q);}
+  if(!window.__fx){window.__fx=1;const s=document.createElement('script');s.src='/fx.js';document.body.appendChild(s);const q=document.createElement('script');q.src='/enquiry.js';document.body.appendChild(q);const m=document.createElement('script');m.src='/motion.js';document.body.appendChild(m);if(document.querySelector('[data-model]')){const h=document.createElement('script');h.src='/stage.js';h.onload=()=>initHeroModel(products);document.body.appendChild(h);}}
   wireDropdowns();
   wireThemePicker();
   addTabBar(active);

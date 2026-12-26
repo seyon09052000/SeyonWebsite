@@ -1,9 +1,9 @@
 <!doctype html><html lang="en" data-theme="light" data-color="violet"><head><meta charset="utf-8"><script>window.SEYON_STATIC=true</script><script src="/theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Zillion"><meta name="mobile-web-app-capable" content="yes">
 <title>VidyaOne — Multi-school management platform</title><meta name="description" content="A web app where many schools each get their own private space for students, staff, parents, attendance, timetables, homework, quizzes, exams, fees, messagi"><link rel="canonical" href="https://zillionsoftware.com/products/vidyaone">
 <meta property="og:type" content="website"><meta property="og:title" content="VidyaOne"><meta property="og:description" content="Multi-school management platform"><meta property="og:image" content="https://zillionsoftware.com/assets/products/vidyaone/logo.png">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"></head><body>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/size.css"></head><body>
 <div id="nav"></div><main id="main"><div class="wrap"><p class="sub" style="padding:60px 0">Loading…</p></div></main><div id="foot"></div>
-<script src="/icons.js"></script><script src="/app.js"></script><script src="/screens.js"></script>
+<script src="/icons.js"></script><script src="/app.js"></script><script src="/reviews.js"></script><script src="/stage.js"></script><script src="/screens.js"></script>
 <script>
 (async()=>{await layout('products');const {products,site}=await catalog();
 const slug=location.pathname.split('/').filter(Boolean).pop();const p=products.find(x=>x.slug===slug);
@@ -30,7 +30,7 @@ const detailScreen=p.screens?.find(s=>s.kind===PRODUCT_ART_SCREENS[p.slug])||p.s
 const detailVisual=p.artwork?`<img class="product-artwork product-detail-artwork" src="${esc(p.artwork)}" alt="${esc(productArtworkAlt(p))}" decoding="async">`:detailScreen?screenHTML(p,detailScreen):mock(p);
 m.innerHTML=`<section class="pstage"><div class="wrap pstage-in"><div class="pstage-copy">
   <span class="phead-mark">${productLogoMarkup(p)}</span>
-  <h1>${esc(p.name)}</h1><p class="pstage-tag">${esc(p.tagline)}</p>
+  <h1><span class="hw"><i>${esc(p.name)}</i></span></h1><p class="pstage-tag">${esc(p.tagline)}</p>
   <div class="btns">${acts.join('')}</div>
   <div class="pstage-meta">${badge(st)}${st==='draft'?'<span>Launch status for this product has not been confirmed yet.</span>':''}${upcoming?'<span>Planned features may change before release.</span>':''}${p.launch_date?`<span>Launch: ${esc(p.launch_date)}</span>`:''}</div></div>
   <div class="pstage-visual"><div class="product-visual product-art-${esc(p.slug)}">${detailVisual}</div><p class="note">${p.artwork?esc(productArtworkNote(p)):'Illustrative screen using product sample data.'}</p></div></div></section>
@@ -44,7 +44,9 @@ ${featureTour(p)}
 ${p.screenshots?.length?`<section class="s"><div class="wrap"><h2>Screenshots</h2><p class="sub">Real screens from ${esc(p.name)}, shown with sample data. Tap an image to enlarge.</p><div class="gallery">${p.screenshots.map(s=>`<img src="${esc(s.src)}" alt="${esc(s.alt||p.name+' screenshot')}" loading="lazy" decoding="async">`).join('')}</div></div></section>`:''}
 ${p.highlights?.length?`<section class="s alt"><div class="wrap"><h2>Highlights</h2><p class="sub">Why teams choose ${esc(p.name)}.</p><div class="hl">${p.highlights.map(h=>`<div><div class="ic">${h[0]}</div><h3>${esc(h[1])}</h3><p>${esc(h[2])}</p></div>`).join('')}</div></div></section>`:''}
 ${list(upcoming?'Planned features':'Everything included',p.features).replace('class="feat"','class="feat big"')}
+${productReviews(p,(await catalog()).reviews,products)}
 ${p.faqs?.length?`<section class="s"><div class="wrap"><h2>FAQ</h2>${p.faqs.map(f=>`<details class="box" style="margin-bottom:8px"><summary><b>${esc(f.q)}</b></summary><p>${esc(f.a)}</p></details>`).join('')}</div></section>`:''}
 ${related.length?`<section class="s alt"><div class="wrap"><h2>Related products</h2><div class="grid">${related.map(card).join('')}</div></div></section>`:''}`;
+initLogoModel([p]);
 })();
 </script></body></html>

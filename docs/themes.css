@@ -17,6 +17,22 @@
   --st1: #6d1a50; --st2: #33102f; --st3: #170716; --st4: #260c24; --st-accent: #ffb3d1; --ribbon: hue-rotate(68deg);
   --emph: linear-gradient(95deg, #ffb0cf, #f095ff 60%, #c3a5ff); --contact: linear-gradient(115deg, #b8205f 0%, #a3259a 52%, #6f31c4 100%); }
 
+:root[data-color=aurora] { --solid: #0b6f7d; --solid-hover: #085661; --on-dark: #74e0dc; --blue: #0c9a94; --violet: #6d45e0; --tint: #dcf4f4; --soft-bg: #f2f8f9;
+  --st1: #0b4f63; --st2: #14214f; --st3: #070d22; --st4: #0c1734; --st-accent: #93ebe2; --ribbon: hue-rotate(-60deg);
+  --emph: linear-gradient(95deg, #7df5d8, #79c8ff 55%, #b79bff); --contact: linear-gradient(115deg, #0a6d70 0%, #225bb0 50%, #6434cc 100%); }
+:root[data-color=gold] { --solid: #855600; --solid-hover: #664200; --on-dark: #f3c968; --blue: #a36a00; --violet: #b5770c; --tint: #fbf0d6; --soft-bg: #faf8f2;
+  --st1: #4f3a12; --st2: #221a10; --st3: #0e0b08; --st4: #1a140c; --st-accent: #f3d38c; --ribbon: hue-rotate(168deg) saturate(.9);
+  --emph: linear-gradient(95deg, #fff0bf, #f5c75c 50%, #e79a3c); --contact: linear-gradient(115deg, #5e3f04 0%, #855600 55%, #9a4f0a 100%); }
+:root[data-color=crimson] { --solid: #b3141f; --solid-hover: #8d0d17; --on-dark: #ff9a93; --blue: #d3202c; --violet: #a3123f; --tint: #fde5e4; --soft-bg: #faf5f5;
+  --st1: #6b1019; --st2: #310a12; --st3: #160508; --st4: #25080e; --st-accent: #ffb0a8; --ribbon: hue-rotate(108deg) saturate(1.2);
+  --emph: linear-gradient(95deg, #ffc2a1, #ff7d72 55%, #ff6b95); --contact: linear-gradient(115deg, #a3121c 0%, #b3141f 50%, #7d1048 100%); }
+:root[data-color=neon] { --solid: #a010b0; --solid-hover: #7d0b8a; --on-dark: #f49bff; --blue: #0a86c2; --violet: #c814b8; --tint: #f9e3fb; --soft-bg: #f9f5fb;
+  --st1: #4a0c6b; --st2: #160a3d; --st3: #06051c; --st4: #110730; --st-accent: #7fe9ff; --ribbon: hue-rotate(28deg) saturate(1.5);
+  --emph: linear-gradient(95deg, #5ff0ff, #b58bff 50%, #ff6be8); --contact: linear-gradient(115deg, #0a5fb0 0%, #7a1bc0 50%, #b8129c 100%); }
+:root[data-color=graphite] { --solid: #37415a; --solid-hover: #252d42; --on-dark: #c3cbe0; --blue: #4a5878; --violet: #5d6885; --tint: #e8ebf2; --soft-bg: #f5f6f8;
+  --st1: #333c52; --st2: #181c29; --st3: #0a0c12; --st4: #12151f; --st-accent: #cdd5e8; --ribbon: saturate(.12) brightness(1.25);
+  --emph: linear-gradient(95deg, #ffffff, #b9c4de 60%, #8e9cc0); --contact: linear-gradient(115deg, #232a3c 0%, #37415a 55%, #55607d 100%); }
+
 /* ---------- What every theme shares ---------- */
 :root[data-theme] { --brand: var(--solid); --brand-hover: var(--solid-hover); --accent: var(--solid); --accent2: var(--violet); --warm: var(--violet); --btn-bg: var(--solid); --btn-bg-hover: var(--solid-hover); --surface-soft: var(--soft-bg); --surface-warm: var(--soft-bg);
   --glass: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(248, 248, 255, .91)); --glass-edge: #fff; --field: #f1f2f8; }
@@ -72,7 +88,7 @@
 .theme-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 18px; background: rgb(var(--ln) / .07); }
 .theme-modes label { display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 14px; font-size: .86rem; font-weight: 600; transition: background .3s; }
 .theme-modes label:has(:checked) { background: var(--card); color: var(--brand); box-shadow: 0 2px 8px rgb(var(--sh) / .16); }
-.theme-colors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.theme-colors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 4px; }
 .theme-colors label { display: grid; justify-items: center; gap: 7px; padding: 6px 0; font-size: .76rem; font-weight: 550; }
 .theme-colors i { width: 36px; height: 36px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); transition: box-shadow .25s, transform .35s var(--spring, ease); }
 .theme-colors label:hover i { transform: scale(1.07); }

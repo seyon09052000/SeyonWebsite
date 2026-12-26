@@ -7,7 +7,11 @@ Zero-dependency Node site. Run `node server.js`, then open http://localhost:4000
 |---|---|
 | Company text, phone numbers, WhatsApp, email | `data/site.json` |
 | Products, features, FAQs, status, links | `data/products.json` (or edit in `/admin`) |
-| Enquiries and waitlist sign-ups | `data/submissions/*.json` (also visible in `/admin`) |
+| Customer reviews shown on the site | `data/reviews.json` (approve, add or take down in `/admin` > Reviews) |
+| 3D models on the home page | `src/scene3d.js`; after a change run `npm install` once, then `npm run build:3d` |
+| Text sizes and spacing for the whole site | `public/size.css` |
+| Scroll motion, 3D stage and review styles | `public/motion.css`, `public/motion.js` |
+| Enquiries, waiting reviews and waitlist sign-ups | `data/submissions/*.json` (also visible in `/admin`) |
 | Pages | `public/*.html` (home, products, product, about, contact, privacy, terms, 404) |
 
 ## Admin
@@ -25,4 +29,5 @@ On start and every 24 hours the `data/` folder is copied to `backups/<timestamp>
 - [ ] Serve the site over HTTPS (host or reverse proxy with a certificate); sitemap and canonical links use the host name of the request.
 - [ ] Have the Privacy Policy and Terms reviewed by a lawyer.
 - [ ] Add real product screenshots to `public/assets/products/<slug>/` and list them in `screenshots` in `products.json`.
-- [ ] Add real testimonials or case studies, and pricing guidance, when you have them.
+- [ ] Collect real customer reviews (home page form or `/admin` > Reviews). Never publish invented ones.
+- [ ] Add case studies and pricing guidance when you have them.

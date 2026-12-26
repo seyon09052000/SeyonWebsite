@@ -23,7 +23,7 @@
     const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
   }
   function scan() {
-    document.querySelectorAll('.card,.hl>div,.quote,.callouts li,.contacts a,.stat2,.vision>div,main h2,section.s h2,.show>div,.feat li,.rec,.footer-cta').forEach((el) => {
+    document.querySelectorAll('.card,.hl>div,.quote,.callouts li,.contacts a,.stat2,.vision>div,main h2,section.s h2,.product-logo-section h2,.show>div,.feat li,.rec,.footer-cta').forEach((el) => {
       if (el.dataset.fx) return; el.dataset.fx = 1; if (!reduce) { el.style.setProperty('--i', Math.min(5, [...el.parentElement.children].indexOf(el))); el.classList.add('reveal'); } io.observe(el);
     });
     document.querySelectorAll('[data-count]').forEach((el) => { if (!el.dataset.fx) { el.dataset.fx = 1; io.observe(el); } });

@@ -12,7 +12,7 @@ const DATA = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.jo
 const SUBS = path.join(DATA, 'submissions');
 fs.mkdirSync(SUBS, { recursive: true });
 // First start on a fresh disk: copy the default content from the code folder (never overwrites existing data).
-for (const f of ['products.json', 'site.json', 'services.json']) {
+for (const f of ['products.json', 'site.json', 'services.json', 'reviews.json']) {
   const dst = path.join(DATA, f), src = path.join(ROOT, 'data', f);
   if (!fs.existsSync(dst) && fs.existsSync(src)) fs.copyFileSync(src, dst);
 }
@@ -49,6 +49,8 @@ const writeJSON = (f, v) => { fs.writeFileSync(f + '.tmp', JSON.stringify(v, nul
 const productsFile = path.join(DATA, 'products.json');
 const servicesFile = path.join(DATA, 'services.json');
 const readServices = () => (fs.existsSync(servicesFile) ? readJSON(servicesFile) : { groups: {}, services: [] });
+const reviewsFile = path.join(DATA, 'reviews.json');   // approved reviews only: public
+const readReviews = () => (fs.existsSync(reviewsFile) ? readJSON(reviewsFile).reviews : []);
 const subFile = (n) => path.join(SUBS, n + '.json');
 const readSubs = (n) => (fs.existsSync(subFile(n)) ? readJSON(subFile(n)) : []);
 
@@ -69,6 +71,15 @@ function limited(ip) {
 }
 const emailOk = (e) => typeof e === 'string' && e.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+
+// A review is about one product (its slug), AI help ('ai') or hardware and IT ('hardware'). Returns an error text or the cleaned review.
+function parseReview(b) {
+  const rating = Number(b.rating), topic = String(b.topic || ''), name = clean(b.name, 80), text = clean(b.text, 800);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return 'Choose a rating from 1 to 5.';
+  if (!['ai', 'hardware'].includes(topic) && !readJSON(productsFile).products.some((x) => x.slug === topic)) return 'Choose what the review is about.';
+  if (!name || text.length < 15) return 'A name and a review of a sentence or two are required.';
+  return { id: crypto.randomUUID(), topic, rating, name, business: clean(b.business, 120), text, date: new Date().toISOString().slice(0, 10) };
+}
 
 function adminOk(req) {
   const h = req.headers.authorization || '';
@@ -119,7 +130,7 @@ http.createServer(async (req, res) => {
     if (p === '/api/catalog' && req.method === 'GET') {
       const d = readJSON(productsFile);
       return send(res, 200, { categories: d.categories, products: d.products.filter((x) => x.published && x.status !== 'archived').map(publicProduct), site: readJSON(path.join(DATA, 'site.json')),
-        services: (() => { const s = readServices(); return { groups: s.groups, items: s.services.filter((x) => x.published !== false) }; })() });
+        services: (() => { const s = readServices(); return { groups: s.groups, items: s.services.filter((x) => x.published !== false) }; })(), reviews: readReviews() });
     }
     if ((p === '/api/waitlist' || p === '/api/inquiry') && req.method === 'POST') {
       if (limited(ip)) return send(res, 429, { error: 'Too many requests. Try again later.' });
@@ -151,6 +162,19 @@ http.createServer(async (req, res) => {
       return send(res, 200, { ok: true });
     }
 
+    // Reviews wait in data/submissions/reviews.json (private) until they are approved in /admin.
+    if (p === '/api/review' && req.method === 'POST') {
+      if (limited(ip)) return send(res, 429, { error: 'Too many requests. Try again later.' });
+      const b = await body(req);
+      if (b.website) return send(res, 200, { ok: true }); // honeypot
+      if (b.consent !== true) return send(res, 400, { error: 'We need your permission to publish the review.' });
+      const contact = clean(b.contact, 200); if (contact.length < 6) return send(res, 400, { error: 'Add a phone number or email.' });
+      const r = parseReview(b); if (typeof r === 'string') return send(res, 400, { error: r });
+      const list = readSubs('reviews'); list.push({ ...r, contact, consent: true, created_at: new Date().toISOString() }); writeJSON(subFile('reviews'), list);
+      notify(`New ${r.rating}-star review (${r.topic}) from ${r.name}, waiting for approval in /admin`);
+      return send(res, 200, { ok: true });
+    }
+
     // ---------- admin API ----------
     if (p.startsWith('/api/admin')) {
       if (!adminOk(req)) { res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Admin"' }); return res.end('Login required'); }
@@ -160,8 +184,23 @@ http.createServer(async (req, res) => {
           total: d.products.length, live: c(['live']), beta: c(['private_beta', 'public_beta']), upcoming: c(['coming_soon', 'in_development']), draft: c(['draft']),
           waitlist: readSubs('waitlist').length, inquiries: readSubs('inquiries').length, products: d.products, statuses: STATUSES, flow: FLOW,
           waitlistRows: readSubs('waitlist').reverse(), inquiryRows: readSubs('inquiries').reverse(),
+          reviewRows: readSubs('reviews').reverse(), reviews: readReviews(),
           services: readServices().services, serviceGroups: readServices().groups
         });
+      }
+      // add a review a customer sent on WhatsApp, or approve / decline / take down one
+      if (p === '/api/admin/reviews' && req.method === 'POST') {
+        const b = await body(req); if (b.consent !== true) return send(res, 400, { error: 'Confirm that the customer agreed to publication.' });
+        const r = parseReview(b); if (typeof r === 'string') return send(res, 400, { error: r });
+        writeJSON(reviewsFile, { reviews: [r, ...readReviews()] }); return send(res, 200, { ok: true });
+      }
+      const mr = p.match(/^\/api\/admin\/reviews\/([a-f0-9-]{36})$/);
+      if (mr && req.method === 'POST') {
+        const { action } = await body(req), waiting = readSubs('reviews'), row = waiting.find((x) => x.id === mr[1]), live = readReviews();
+        if (action === 'remove' && live.some((x) => x.id === mr[1])) { writeJSON(reviewsFile, { reviews: live.filter((x) => x.id !== mr[1]) }); return send(res, 200, { ok: true }); }
+        if (!row || !['approve', 'decline'].includes(action)) return send(res, 404, { error: 'Not found' });
+        if (action === 'approve') { const { contact, consent, created_at, ...pub } = row; writeJSON(reviewsFile, { reviews: [pub, ...live] }); }   // the contact detail is never published
+        writeJSON(subFile('reviews'), waiting.filter((x) => x !== row)); return send(res, 200, { ok: true });
       }
       const ms = p.match(/^\/api\/admin\/services\/([a-z0-9-]+)$/);
       if (ms && req.method === 'POST') {
@@ -214,13 +253,13 @@ http.createServer(async (req, res) => {
           .replace('<meta property="og:image" content="">', () => `<meta property="og:image" content="${origin}${a(prod.artwork || prod.logo)}">`);
       }
       return send(res, prod ? 200 : 404, html, TYPES['.html']);
-    } else if (p === '/about' || p === '/contact' || p === '/services') file = path.join(PUB, p.slice(1) + '.html');
+    } else if (p === '/about' || p === '/contact' || p === '/services' || p === '/review') file = path.join(PUB, p.slice(1) + '.html');
     else if (p === '/robots.txt') {
       return send(res, 200, `User-agent: *\nDisallow: /admin\nDisallow: /api/admin\nSitemap: ${siteOrigin(req)}/sitemap.xml\n`, TYPES['.txt']);
     }
     else if (p === '/sitemap.xml') {
       const d = readJSON(productsFile); const host = siteOrigin(req);
-      const urls = ['/', '/products', '/services', '/about', '/contact', '/privacy', '/terms', ...d.products.filter((x) => x.published && x.status !== 'archived').map((x) => '/products/' + x.slug)];
+      const urls = ['/', '/products', '/services', '/about', '/contact', '/review', '/privacy', '/terms', ...d.products.filter((x) => x.published && x.status !== 'archived').map((x) => '/products/' + x.slug)];
       return send(res, 200, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${host}${u}</loc></url>`).join('')}</urlset>`, TYPES['.xml']);
     } else if (p === '/privacy' || p === '/terms') file = path.join(PUB, p.slice(1) + '.html');
     else file = path.join(PUB, p);

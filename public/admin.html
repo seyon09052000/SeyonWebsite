@@ -1,11 +1,12 @@
-<!doctype html><html lang="en" data-theme="light" data-color="violet"><head><meta charset="utf-8"><script src="/theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"></head><body>
+<!doctype html><html lang="en" data-theme="light" data-color="violet"><head><meta charset="utf-8"><script src="/theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/size.css"></head><body>
 <div id="nav"></div>
 <section class="s adm"><div class="wrap">
   <h2 style="margin-bottom:6px">Admin dashboard</h2>
-  <p class="sub" style="margin-top:0">Software and hardware are managed separately. Pick a tab.</p>
+  <p class="sub" style="margin-top:0">Software, hardware and customer reviews are managed separately. Pick a tab.</p>
   <div class="adm-tabs" role="tablist">
     <button type="button" role="tab" id="t-sw" class="adm-tab sw" aria-selected="true" data-tab="sw">📦 Software <span id="c-sw"></span></button>
     <button type="button" role="tab" id="t-hw" class="adm-tab hw" aria-selected="false" data-tab="hw">🖥️ Hardware &amp; IT <span id="c-hw"></span></button>
+    <button type="button" role="tab" id="t-rv" class="adm-tab rv" aria-selected="false" data-tab="rv">💬 Reviews <span id="c-rv"></span></button>
   </div>
 
   <div class="adm-panel sw" id="p-sw" role="tabpanel">
@@ -21,6 +22,19 @@
     <h3 class="adm-h">IT services</h3><div id="svc-service"></div>
     <h3 class="adm-h">Hardware &amp; IT enquiries</h3><div id="iq-hw"></div>
   </div>
+
+  <div class="adm-panel rv" id="p-rv" role="tabpanel" hidden>
+    <p class="sub" style="margin-top:0">Approve only reviews from people you know are customers. On the free static site, run <b>node build-static.js</b> and push after changing anything here.</p>
+    <h3 class="adm-h">Waiting for approval</h3><div id="rv-wait"></div>
+    <h3 class="adm-h">On the website</h3><div id="rv-live"></div>
+    <h3 class="adm-h">Add a review a customer sent you</h3>
+    <form class="box" id="rv-add"><div class="filters" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div><label for="ra-n">Customer name</label><input id="ra-n" name="name" maxlength="80"></div><div><label for="ra-b">Business and town</label><input id="ra-b" name="business" maxlength="120"></div>
+      <div><label for="ra-t">About</label><select id="ra-t" name="topic"></select></div><div><label for="ra-r">Stars</label><select id="ra-r" name="rating"><option value="">Choose</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div></div>
+      <label for="ra-x" style="margin-top:8px">Their words, as they wrote them</label><textarea id="ra-x" name="text" maxlength="800"></textarea>
+      <label style="margin-top:12px"><input type="checkbox" name="consent" style="width:auto"> The customer agreed to have this published</label>
+      <button class="btn primary" style="margin-top:12px">Publish review</button> <span class="msg" role="status"></span></form>
+  </div>
 </div></section>
 <div id="foot"></div><script src="/icons.js"></script><script src="/app.js"></script>
 <style>
@@ -30,6 +44,8 @@
 .adm-tab.sw span{background:#2563c9}.adm-tab.hw span{background:#0b756e}
 .adm-tab.sw[aria-selected=true]{background:color-mix(in srgb,#3b82f6 16%,var(--card));color:color-mix(in srgb,#2563c9 50%,var(--text));box-shadow:inset 0 -4px 0 #3b82f6}
 .adm-tab.hw[aria-selected=true]{background:color-mix(in srgb,#14a39a 16%,var(--card));color:color-mix(in srgb,#0e7d76 50%,var(--text));box-shadow:inset 0 -4px 0 #14a39a}
+.adm-tab.rv span{background:#6d3fd1}.adm-tab.rv[aria-selected=true]{background:color-mix(in srgb,#7c4dff 16%,var(--card));color:color-mix(in srgb,#6d3fd1 50%,var(--text));box-shadow:inset 0 -4px 0 #7c4dff}
+.adm-panel.rv{background:color-mix(in srgb,#7c4dff 9%,var(--card));border:1px solid color-mix(in srgb,#7c4dff 26%,var(--card));border-radius:22px}
 .adm-tab:hover{filter:brightness(.97)}
 .adm-panel{padding:26px;border-radius:0 22px 22px 22px;margin-bottom:30px}
 .adm-panel.sw{background:linear-gradient(180deg,color-mix(in srgb,#3b82f6 13%,var(--card)),color-mix(in srgb,#3b82f6 5%,var(--card)));border:1px solid color-mix(in srgb,#3b82f6 26%,var(--card))}
@@ -44,13 +60,13 @@
 .svc-edit .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 </style>
 <script>
-let D, TAB = (location.hash === '#hardware') ? 'hw' : 'sw';
+let D, TAB = ({'#hardware':'hw','#reviews':'rv'})[location.hash] || 'sw';
 const api=(u,o)=>fetch(u,o).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');return j});
 const sendJSON=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
 const dt=r=>r.created_at.slice(0,16).replace('T',' ');
 const tbl=(rows,cols)=>rows.length?`<div style="overflow:auto"><table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="empty">None yet.</div>';
 const statBox=(arr)=>arr.map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('');
-function setTab(t){TAB=t;for(const k of ['sw','hw']){document.getElementById('p-'+k).hidden=k!==t;document.getElementById('t-'+k).setAttribute('aria-selected',String(k===t))}history.replaceState(null,'',t==='hw'?'#hardware':'#software')}
+function setTab(t){TAB=t;for(const k of ['sw','hw','rv']){document.getElementById('p-'+k).hidden=k!==t;document.getElementById('t-'+k).setAttribute('aria-selected',String(k===t))}history.replaceState(null,'',{hw:'#hardware',rv:'#reviews'}[t]||'#software')}
 document.querySelectorAll('.adm-tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 
 async function load(){D=await api('/api/admin/overview');
@@ -86,7 +102,17 @@ async function load(){D=await api('/api/admin/overview');
     try{await sendJSON('/api/admin/services/'+f.dataset.id,{title:g('title').value,description:g('description').value,group:g('group').value,published:g('published').checked});m.className='msg ok';m.textContent='Saved';load()}catch(x){m.className='msg err';m.textContent=x.message}});
   const sname=id=>(svc.find(s=>s.id===id)||{}).title||'';
   document.getElementById('iq-hw').innerHTML=tbl(hwInq,[['Date',dt],['Service',r=>sname(r.service)||'(general)'],['Type',r=>r.type],['Name',r=>r.name],['Email',r=>r.email],['Message',r=>r.message]]);
+  const about=t=>({ai:'AI help',hardware:'Hardware and IT'})[t]||(D.products.find(p=>p.slug===t)||{}).name||t;
+  const rv=(r,acts)=>`<div class="box" style="margin-bottom:12px" data-id="${r.id}"><b>${r.rating} of 5 · ${esc(about(r.topic))}</b><p style="overflow-wrap:anywhere">${esc(r.text)}</p><p class="note">${esc(r.name)}${r.business?', '+esc(r.business):''} · ${esc(r.date)}${r.contact?' · contact (private): '+esc(r.contact):''}</p>${acts.map(([a,t,c])=>`<button type="button" class="btn ${c}" data-act="${a}">${t}</button>`).join(' ')} <span class="msg" role="status"></span></div>`;
+  document.getElementById('c-rv').textContent=D.reviewRows.length;
+  document.getElementById('rv-wait').innerHTML=D.reviewRows.map(r=>rv(r,[['approve','Approve','primary'],['decline','Decline and delete','']])).join('')||'<div class="empty">Nothing waiting.</div>';
+  document.getElementById('rv-live').innerHTML=D.reviews.map(r=>rv(r,[['remove','Take down','']])).join('')||'<div class="empty">No reviews published yet.</div>';
+  const sel=document.getElementById('ra-t');if(!sel.options.length)sel.innerHTML=D.products.map(p=>`<option value="${esc(p.slug)}">${esc(p.name)}</option>`).join('')+'<option value="ai">AI help</option><option value="hardware">Hardware and IT</option>';
   setTab(TAB);
 }
+document.getElementById('p-rv').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act!=='approve'&&!confirm('Delete this review? This cannot be undone.'))return;const x=b.closest('[data-id]');
+  try{await sendJSON('/api/admin/reviews/'+x.dataset.id,{action:b.dataset.act});load()}catch(err){const m=x.querySelector('.msg');m.className='msg err';m.textContent=err.message}});
+document.getElementById('rv-add').onsubmit=async e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg'),v=Object.fromEntries(new FormData(f));
+  try{await sendJSON('/api/admin/reviews',{...v,rating:+v.rating,consent:!!v.consent});f.reset();m.className='msg ok';m.textContent='Published';load()}catch(err){m.className='msg err';m.textContent=err.message}};
 layout('').then(load);
 </script></body></html>
