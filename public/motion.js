@@ -6,6 +6,11 @@
     const c = e.target.closest && e.target.closest('.card'); if (!c) return; const r = c.getBoundingClientRect();
     c.style.setProperty('--tx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(2)); c.style.setProperty('--ty', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(2));
   }, { passive: true });
+  // a soft light on cards follows the pointer (surfaces.css draws it)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('pointermove', (e) => {
+    const c = e.target.closest && e.target.closest('.card, .both-card, .vm-card, .svc-card, .hl > div, .quote, .proof-item, .trust-card, .glance li'); if (!c) return; const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px'); c.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px');
+  }, { passive: true });
   // the glass product panel at the top leans towards the pointer
   const panel = document.querySelector('.hero .featured-products, .pstage-visual .product-visual'), hero = panel && panel.closest('.hero-main, .pstage');
   if (panel && matchMedia('(hover: hover) and (pointer: fine)').matches) {

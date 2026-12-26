@@ -32,24 +32,27 @@ function screenHTML(p, s) {
 function featureTour(p) {
   if (!p.screens || !p.screens.length) return '';
   const id = 'tour-' + p.slug;
-  const html = `<section class="s"><div class="wrap"><h2>Feature <span class="gt">tour</span></h2><p class="sub">Tap through the screens. All illustrations use sample data.</p>
+  const html = `<section class="s"><div class="wrap"><h2>Feature <span class="gt">tour</span></h2><p class="sub">Drag to turn it, or pick a screen. All illustrations use sample data.</p>
     <div class="tabs" id="${id}-tabs" role="tablist">${p.screens.map((s, i) => `<button role="tab" class="tab ${i ? '' : 'on'}" data-i="${i}" style="--c:${['#0a84ff', '#34c759', '#ff9f0a', '#ff375f', '#af52de', '#5ac8fa'][i % 6]}">${esc(s.tab)}</button>`).join('')}</div>
     <div class="tour" id="${id}-stage"></div></div></section>`;
   setTimeout(() => {
     const stage = document.getElementById(id + '-stage'), tabs = document.getElementById(id + '-tabs'); if (!stage) return;
+    const icon = { prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', pause: '<path d="M9 6v12M15 6v12"/>', play: '<path d="M8 5l11 7-11 7z"/>' }, svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg>`;
+    stage.classList.add('tour3');
+    stage.innerHTML = `<div class="tour-screen">${showcaseHTML(p)}</div><div><div class="tour-text"></div><div class="p3-tools"><button type="button" data-go="-1" aria-label="Previous screen">${svg('prev')}</button><button type="button" data-go="1" aria-label="Next screen">${svg('next')}</button><button type="button" data-go="0"></button></div></div>`;
+    const text = stage.querySelector('.tour-text'), toggle = stage.querySelector('[data-go="0"]'); let now = 0;
     const show = (i) => {
-      const s = p.screens[i]; const c = ['#0a84ff', '#34c759', '#ff9f0a', '#ff375f', '#af52de', '#5ac8fa'][i % 6];
-      stage.style.setProperty('--tc', c);
-      stage.innerHTML = `<div class="tour-screen">${screenHTML(p, s)}</div>
-        <div class="tour-text"><span class="tag" style="background:${c}">${esc(s.caption)}</span><h3>${esc(s.title)}</h3>
-        <ul>${s.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-      tabs.querySelectorAll('.tab').forEach((b, n) => b.classList.toggle('on', n === i));
+      const s = p.screens[i]; now = i;
+      text.innerHTML = `<span class="tag">${esc(s.caption)}</span><h3>${esc(s.title)}</h3><ul>${s.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+      tabs.querySelectorAll('.tab').forEach((b, n) => { b.classList.toggle('on', n === i); b.setAttribute('aria-selected', String(n === i)); });
     };
-    tabs.onclick = (e) => { const b = e.target.closest('.tab'); if (b) show(+b.dataset.i); };
     show(0);
-    // gentle auto-advance until the visitor interacts
-    let n = 0, t = setInterval(() => { n = (n + 1) % p.screens.length; show(n); }, 6000);
-    tabs.addEventListener('click', () => clearInterval(t), { once: true });
+    // turns by itself until the visitor picks a screen or pauses it
+    const ring = startShowcase(stage, p, { every: 4200, onShow: show });
+    const label = () => { toggle.innerHTML = svg(ring.paused ? 'play' : 'pause'); toggle.setAttribute('aria-label', ring.paused ? 'Play the tour' : 'Pause the tour'); };
+    label();
+    tabs.onclick = (e) => { const b = e.target.closest('.tab'); if (b) { ring.pause(true); ring.show(+b.dataset.i); label(); } };
+    toggle.parentElement.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.go, n = p.screens.length; if (d) { ring.pause(true); ring.show((now + d + n) % n); } else ring.pause(!ring.paused); label(); };
   }, 0);
   return html;
 }

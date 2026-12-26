@@ -11,6 +11,8 @@ Zero-dependency Node site. Run `node server.js`, then open http://localhost:4000
 | 3D models on the home page | `src/scene3d.js`; after a change run `npm install` once, then `npm run build:3d` |
 | Text sizes and spacing for the whole site | `public/size.css` |
 | Scroll motion, 3D stage and review styles | `public/motion.css`, `public/motion.js` |
+| Section colours and cards (all mixed from the theme) | `public/surfaces.css` |
+| Turning 3D ring of product screens | `public/showcase.js`, `public/showcase.css` |
 | Enquiries, waiting reviews and waitlist sign-ups | `data/submissions/*.json` (also visible in `/admin`) |
 | Pages | `public/*.html` (home, products, product, about, contact, privacy, terms, 404) |
 

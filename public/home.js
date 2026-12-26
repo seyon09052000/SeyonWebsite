@@ -9,6 +9,7 @@ function initProductExplorer(products) {
   const featuredProducts = document.getElementById('featuredProducts');
 
   motionToggle.addEventListener('click', () => {
+    setTimeout(() => dispatchEvent(new Event('zs:motion')));
     const paused = document.body.classList.toggle('motion-paused');
     const label = paused ? 'Play animations' : 'Pause animations';
     motionToggle.textContent = paused ? '▶ Play' : 'Ⅱ Pause';
@@ -49,7 +50,9 @@ function initProductExplorer(products) {
     const artwork = product.artwork
       ? `<img class="product-artwork" src="${esc(product.artwork)}" alt="${esc(productArtworkAlt(product))}" decoding="async">`
       : previewScreen && typeof screenHTML === 'function' ? screenHTML(product, previewScreen) : mock(product, true);
-    preview.innerHTML = `<div class="preview-window ${product.frame === 'phone' ? 'mobile-preview' : ''}">
+    const ring = product.screens && product.screens.length > 2 && typeof startShowcase === 'function';
+    if (ring) { preview.innerHTML = showcaseHTML(product); startShowcase(preview, product, { every: 3000 }); }
+    else preview.innerHTML = `<div class="preview-window ${product.frame === 'phone' ? 'mobile-preview' : ''}">
       <div class="preview-brand"><span class="preview-mark">${productLogoMarkup(product)}</span>
         <strong>${esc(product.name)}</strong><span>${esc(product.category)}</span></div>
       <div class="preview-screen product-art-${esc(product.slug)}">${artwork}</div>
@@ -73,7 +76,7 @@ function initProductExplorer(products) {
   next.disabled = products.length < 2;
   render(selected);
 
-  // On wide screens the preview moves on by itself every 5 seconds while it is in view.
+  // On wide screens the preview moves on by itself every 9 seconds while it is in view.
   // It stops for good once the visitor chooses a product, and waits while they point at it, use the keyboard in it, or pause animations.
   const area = switcher.closest('section');
   if (products.length < 2 || !matchMedia('(min-width: 1001px) and (prefers-reduced-motion: no-preference)').matches) return;
@@ -85,7 +88,7 @@ function initProductExplorer(products) {
   const sync = () => {
     clearTimeout(timer); const on = seen && !busy && !done && !document.hidden && !document.body.classList.contains('motion-paused');
     area.classList.toggle('auto-play', on); description.setAttribute('aria-live', on ? 'off' : 'polite');
-    if (on) timer = setTimeout(() => { render(selected + 1); sync(); }, 5000);
+    if (on) timer = setTimeout(() => { render(selected + 1); sync(); }, 9000);   // long enough for three of its screens
   };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: .35 }).observe(area);
   area.addEventListener('pointerenter', () => { busy = true; sync(); }); area.addEventListener('pointerleave', () => { busy = false; sync(); });
