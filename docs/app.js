@@ -105,7 +105,7 @@ const serviceMenuHTML = () => `<div class="mega" id="svcMenu" role="region" aria
 
 // Dropdown panels for Products, About and Contact (simple details at a glance).
 const productMenuHTML = (products) => `<div class="mega" id="menu-products" role="region" aria-label="Products"><div class="wrap mega-inner">
-  <div class="mega-grid mega-grid-3">${products.map((p) => `<a class="mega-item" href="/products/${esc(p.slug)}"><span class="mega-ic mega-logo"><img src="${esc(p.logo)}" alt="" loading="lazy"></span><span><b>${esc(p.name)}</b><small>${esc(p.summary || p.tagline)}</small></span></a>`).join('')}</div>
+  <div class="mega-grid mega-grid-3">${products.map((p) => `<a class="mega-item" href="/products/${esc(p.slug)}"><span class="mega-ic mega-logo">${productLogoMarkup(p)}</span><span><b>${esc(p.name)}</b><small>${esc(p.summary || p.tagline)}</small></span></a>`).join('')}</div>
   <div class="mega-foot"><span>${products.length} products for schools, shops, showrooms, gyms and sports venues</span><span class="mega-links"><a href="/products">Browse all products</a><a href="/#find">Find the right one ↗</a></span></div>
 </div></div>`;
 const ABOUT_MENU = [
@@ -150,7 +150,7 @@ function ensureHead() {
   const title = document.title, desc = document.querySelector('meta[name=description]')?.content || '';
   add('link[rel=icon]', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
   add('link[rel=manifest]', '<link rel="manifest" href="/site.webmanifest">');
-  add('meta[name=theme-color]', '<meta name="theme-color" content="#3b82f6">');
+  add('meta[name=theme-color]', '<meta name="theme-color" content="#ffffff">');
   add('meta[property="og:type"]', '<meta property="og:type" content="website">');
   add('meta[property="og:site_name"]', '<meta property="og:site_name" content="Zillion Software">');
   add('meta[property="og:title"]', `<meta property="og:title" content="${esc(title)}">`);
@@ -174,6 +174,19 @@ function buildLegalToc() {
   const links = new Map([...toc.querySelectorAll('a')].map((a) => [a.getAttribute('href').slice(1), a]));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => a.classList.remove('on')); links.get(e.target.id)?.classList.add('on'); } }), { rootMargin: '-20% 0px -70% 0px' });
   hs.forEach((h) => io.observe(h));
+}
+
+// Phones: an app-style tab bar with the five main pages.
+const TAB_ICONS = {
+  home: '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/>', products: '<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>',
+  services: '<rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 19h19"/>', about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>', contact: '<path d="M4 6.5A2.5 2.5 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z"/>'
+};
+function addTabBar(active) {
+  if (document.querySelector('.tabbar')) return;
+  const bar = document.createElement('nav'); bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Quick navigation');
+  bar.innerHTML = [['home', 'Home', '/'], ['products', 'Products', '/products'], ['services', 'Services', '/services'], ['about', 'About', '/about'], ['contact', 'Contact', '/contact']]
+    .map(([k, t, h]) => `<a href="${h}" ${active === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[k]}</svg>${t}</a>`).join('');
+  document.body.appendChild(bar);
 }
 
 async function layout(active) {
@@ -204,6 +217,7 @@ async function layout(active) {
     <div class="lb" id="lb"><img alt=""></div>`;
   if(!window.__fx){window.__fx=1;const s=document.createElement('script');s.src='/fx.js';document.body.appendChild(s);const q=document.createElement('script');q.src='/enquiry.js';document.body.appendChild(q);}
   wireDropdowns();
+  addTabBar(active);
   const menuButton = document.querySelector('#menuBtn');
   const menu = document.querySelector('#headerMenu');
   menuButton.onclick = () => {
@@ -270,6 +284,14 @@ function mock(p, small) {
   return `<div class="mk ${p.frame === 'phone' ? 'phone' : ''} ${small ? 'sm' : ''}" style="--a:${esc(p.accent)}" role="img" aria-label="Illustrative ${esc(p.name)} screen with sample data">${body}</div>`;
 }
 
+// Square app-style mark for a product (wide wordmarks are cropped to their emblem by CSS).
+function productLogoMarkup(product) {
+  const logo = product.slug === 'kadai' ? '/assets/products/kadai/logo-mark.svg' : product.logo;
+  return `<span class="product-symbol" data-product="${esc(product.slug)}">
+    <img src="${esc(logo)}" alt="" width="152" height="152">
+  </span>`;
+}
+
 function card(p) {
   const cardScreen = p.screens && p.screens.find((screen) => screen.kind === PRODUCT_ART_SCREENS[p.slug]);
   const media = p.artwork
@@ -277,7 +299,7 @@ function card(p) {
     : cardScreen && typeof screenHTML === 'function' ? screenHTML(p, cardScreen) : mock(p, true);
   const action = { live: 'View product', public_beta: 'View beta', private_beta: 'View beta', coming_soon: 'Get notified', in_development: 'Get notified' }[p.status] || 'Learn more';
   return `<a class="card" href="/products/${esc(p.slug)}" style="--a:${esc(p.accent || '#3b82f6')}"><div class="shot product-art-${esc(p.slug)}">${media}</div><div class="body">
-    <div class="row" style="gap:12px;flex-wrap:nowrap"><span class="clogo"><img src="${esc(p.logo)}" alt="${esc(p.name)} logo"></span><h3 style="font-size:1.3rem">${esc(p.name)}</h3></div><div>${badge(p.status)}</div>
+    <div class="row" style="gap:12px;flex-wrap:nowrap"><span class="clogo">${productLogoMarkup(p)}</span><h3 style="font-size:1.3rem">${esc(p.name)}</h3></div><div>${badge(p.status)}</div>
     <p>${esc(p.tagline)}</p>
     <div class="row"><span class="chip">${esc(p.category)}</span>${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>
     <span class="go">${action} →</span></div></a>`;

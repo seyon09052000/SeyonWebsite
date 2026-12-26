@@ -1,10 +1,3 @@
-function productLogoMarkup(product) {
-  const logo = product.slug === 'kadai' ? '/assets/products/kadai/logo-mark.svg' : product.logo;
-  return `<span class="product-symbol" data-product="${esc(product.slug)}">
-    <img src="${esc(logo)}" alt="" width="152" height="152">
-  </span>`;
-}
-
 function initProductExplorer(products) {
   const switcher = document.getElementById('productSwitcher');
   const preview = document.getElementById('heroVis');
@@ -37,7 +30,7 @@ function initProductExplorer(products) {
     <a class="featured-product" href="/products/${esc(product.slug)}"
       style="--product-accent:${esc(product.accent || '#6366f1')}">
       <span class="featured-icon">${productLogoMarkup(product)}</span>
-      <div><h3>${esc(product.name)}</h3><p>${esc(product.summary || product.tagline)}</p></div>
+      <div><h3>${esc(product.name)}</h3><p>${esc(product.category)}</p></div>
     </a>`).join('');
   switcher.innerHTML = products.map((product, index) => {
     return `<button type="button" class="product-choice" data-index="${index}"
@@ -59,7 +52,7 @@ function initProductExplorer(products) {
       ? `<img class="product-artwork" src="${esc(product.artwork)}" alt="${esc(productArtworkAlt(product))}" decoding="async">`
       : previewScreen && typeof screenHTML === 'function' ? screenHTML(product, previewScreen) : mock(product, true);
     preview.innerHTML = `<div class="preview-window ${product.frame === 'phone' ? 'mobile-preview' : ''}">
-      <div class="preview-brand"><img src="${esc(product.logo)}" alt="" width="100" height="54">
+      <div class="preview-brand"><span class="preview-mark">${productLogoMarkup(product)}</span>
         <strong>${esc(product.name)}</strong><span>${esc(product.category)}</span></div>
       <div class="preview-screen product-art-${esc(product.slug)}">${artwork}</div>
     </div>`;

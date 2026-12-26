@@ -9,18 +9,22 @@
     const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
   }, { passive: true });
 
+  // header gains a hairline once the page moves
+  const head = document.querySelector('.site-header');
+  if (head) { const edge = () => head.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', edge, { passive: true }); edge(); }
+
   // reveal on scroll + counters
   const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) return; e.target.classList.add('in'); setTimeout(() => e.target.classList.add('done'), 1300); io.unobserve(e.target);
     if (e.target.dataset.count) count(e.target);
-  }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+  }), { rootMargin: '100000px 0px -6% 0px', threshold: 0.05 });
   function count(el) {
     const n = +el.dataset.count; if (reduce || !n) { el.textContent = n; return; }
     const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
   }
   function scan() {
     document.querySelectorAll('.card,.hl>div,.quote,.callouts li,.contacts a,.stat2,.vision>div,main h2,section.s h2,.show>div,.feat li,.rec,.footer-cta').forEach((el) => {
-      if (el.dataset.fx) return; el.dataset.fx = 1; if (!reduce) el.classList.add('reveal'); io.observe(el);
+      if (el.dataset.fx) return; el.dataset.fx = 1; if (!reduce) { el.style.setProperty('--i', Math.min(5, [...el.parentElement.children].indexOf(el))); el.classList.add('reveal'); } io.observe(el);
     });
     document.querySelectorAll('[data-count]').forEach((el) => { if (!el.dataset.fx) { el.dataset.fx = 1; io.observe(el); } });
   }
@@ -36,6 +40,24 @@
       c.style.transform = `perspective(900px) rotateX(${((y / r.height) - .5) * -5}deg) rotateY(${((x / r.width) - .5) * 6}deg) translateY(-4px)`;
     });
     document.addEventListener('pointerout', (e) => { const c = e.target.closest && e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
+  }
+
+  // ---------- Glass highlight on whatever is pressed ----------
+  if (!reduce) {
+    const TAP = '.btn,.card,.mega-item,.mega-links a,.mega-btn,.nav-dd-btn,.header-nav > a,.header-tool,.header-call,.header-demo,.header-menu-toggle,.tabbar a,.product-logo-tile,.product-choice,.featured-product,.chipbtn,.preview-controls button,.contacts a,.both-card,.svc-card,.wa-float,.footer-back-top,.eq-x,details.box > summary,.tour-tab,[role=tab]';
+    let glass;
+    const release = () => { const g = glass; glass = null; if (!g) return; setTimeout(() => { g.classList.add('out'); setTimeout(() => g.remove(), 500); }, 140); };
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button) return; let el = e.target.closest && e.target.closest(TAP); if (!el || el.disabled) return; release();
+      if (el.matches('.product-choice')) el = el.querySelector('.product-logo-tile') || el;
+      if (el.matches('summary')) el = el.parentElement.open ? el : el.parentElement;
+      const r = el.getBoundingClientRect(), g = document.createElement('span'); g.className = 'glass-press'; g.setAttribute('aria-hidden', 'true');
+      g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(el).borderRadius}`;
+      g.style.setProperty('--gx', e.clientX - r.left + 'px'); g.style.setProperty('--gy', e.clientY - r.top + 'px');
+      document.body.appendChild(g); glass = g;
+    }, { passive: true });
+    ['pointerup', 'pointercancel', 'blur'].forEach((t) => addEventListener(t, release, { passive: true }));
+    addEventListener('scroll', release, { passive: true });
   }
 
   // ---------- Command palette (Ctrl/Cmd+K or "/") ----------
