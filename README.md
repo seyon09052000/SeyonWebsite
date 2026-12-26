@@ -1,4 +1,4 @@
-# Seyon Solutions website
+# Zillion Software website
 
 Zero-dependency Node site. Run `node server.js`, then open http://localhost:4000 (set `PORT` to change). Restart the server after editing `server.js`; HTML, CSS, JS and data edits show on refresh.
 

@@ -111,6 +111,8 @@ http.createServer(async (req, res) => {
   const p = decodeURIComponent(url.pathname);
   // Old VidyaOne address (was "aarambh") -> new one
   if (p === '/products/aarambh') { res.writeHead(301, { Location: '/products/vidyaone' }); return res.end(); }
+  // Old MotorHub address -> MotorKatha
+  if (p === '/products/motorhub') { res.writeHead(301, { Location: '/products/motorkatha' }); return res.end(); }
   const ip = (TRUST_PROXY && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress;
   try {
     // ---------- public API ----------

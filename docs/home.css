@@ -100,7 +100,7 @@
 .product-symbol[data-product=vidyaone] img, .product-symbol[data-product=kadai] img { padding: 0; }
 /* Show the existing emblem from each wide wordmark inside its square tile. */
 .product-symbol[data-product=invoicely] img { position: absolute; width: 379.31%; height: auto; max-width: none; left: -12.07%; top: -12.07%; padding: 0; }
-.product-symbol[data-product=motorhub] img { position: absolute; width: 423.08%; height: auto; max-width: none; left: -18.27%; top: -16.92%; padding: 0; }
+.product-symbol[data-product=motorkatha] img { padding: 0; background: #14187a; }
 .product-symbol[data-product=zenfit] img { position: absolute; width: 225.99%; height: auto; max-width: none; left: -6.21%; top: -5.65%; padding: 0; }
 .product-logo-name { color: var(--text); font-size: 1.12rem; font-weight: 700; line-height: 1.4; }
 .product-choice:hover .product-logo-tile { transform: translateY(-8px); border-color: var(--product-accent); box-shadow: 0 16px 26px -14px color-mix(in srgb, var(--product-accent) 45%, transparent); }

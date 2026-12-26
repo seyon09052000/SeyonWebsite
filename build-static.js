@@ -49,6 +49,8 @@ for (const p of products) {
 }
 // the old VidyaOne address
 write('products/aarambh/index.html', `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/products/vidyaone"><link rel="canonical" href="${ORIGIN}/products/vidyaone"><a href="/products/vidyaone">VidyaOne</a>`);
+// the old MotorHub address
+write('products/motorhub/index.html', `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/products/motorkatha"><link rel="canonical" href="${ORIGIN}/products/motorkatha"><a href="/products/motorkatha">MotorKatha</a>`);
 
 // 6) crawler files, custom domain, and "do not run Jekyll"
 const urls = ['/', '/products', '/services', '/about', '/contact', '/privacy', '/terms', ...products.map((x) => '/products/' + x.slug)];

@@ -21,7 +21,7 @@ function productArtworkNote(p) {
 const PRODUCT_ART_SCREENS = {
   vidyaone: 'cal',
   invoicely: 'list',
-  motorhub: 'kanban',
+  motorkatha: 'kanban',
   kadai: 'form',
   arenabook: 'slots',
   zenfit: 'qr'
@@ -109,7 +109,7 @@ const productMenuHTML = (products) => `<div class="mega" id="menu-products" role
   <div class="mega-foot"><span>${products.length} products for schools, shops, showrooms, gyms and sports venues</span><span class="mega-links"><a href="/products">Browse all products</a><a href="/#find">Find the right one ↗</a></span></div>
 </div></div>`;
 const ABOUT_MENU = [
-  ['🏢', 'Who we are', 'Seyon Solutions, what we build and why.', '/about'],
+  ['🏢', 'Who we are', 'Zillion Software, what we build and why.', '/about'],
   ['🎯', 'Our vision', 'Dependable software for every growing business.', '/about#our-vision'],
   ['🧭', 'Our mission', 'Replace paper registers and guesswork with clear screens.', '/about#our-mission'],
   ['✨', 'What we stand for', 'Simple for staff, built for India, your data stays yours.', '/about#stand-for'],
@@ -118,7 +118,7 @@ const ABOUT_MENU = [
 ];
 const aboutMenuHTML = () => `<div class="mega" id="menu-about" role="region" aria-label="About"><div class="wrap mega-inner">
   <div class="mega-grid mega-grid-3">${ABOUT_MENU.map(([ic, t, d, h]) => `<a class="mega-item" href="${h}"><span class="mega-ic" aria-hidden="true">${ic}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join('')}</div>
-  <div class="mega-foot"><span>Seyon Solutions builds simple, dependable software for Indian businesses</span><span class="mega-links"><a href="/about">About us</a><a href="/services">Our IT services ↗</a></span></div>
+  <div class="mega-foot"><span>Zillion Software builds simple, dependable software for Indian businesses</span><span class="mega-links"><a href="/about">About us</a><a href="/services">Our IT services ↗</a></span></div>
 </div></div>`;
 const contactMenuHTML = (site) => `<div class="mega" id="menu-contact" role="region" aria-label="Contact"><div class="wrap mega-inner"><div class="mega-grid mega-grid-3">
   <a class="mega-item mega-call" href="${telHref(site.whatsapp_display)}"><span class="mega-ic mega-callic" aria-hidden="true">📞</span><span><b>Call us</b><small>${esc(site.whatsapp_display)} · tap to call</small></span></a>
@@ -152,10 +152,10 @@ function ensureHead() {
   add('link[rel=manifest]', '<link rel="manifest" href="/site.webmanifest">');
   add('meta[name=theme-color]', '<meta name="theme-color" content="#3b82f6">');
   add('meta[property="og:type"]', '<meta property="og:type" content="website">');
-  add('meta[property="og:site_name"]', '<meta property="og:site_name" content="Seyon Solutions">');
+  add('meta[property="og:site_name"]', '<meta property="og:site_name" content="Zillion Software">');
   add('meta[property="og:title"]', `<meta property="og:title" content="${esc(title)}">`);
   if (desc) add('meta[property="og:description"]', `<meta property="og:description" content="${esc(desc)}">`);
-  add('meta[property="og:image"]', `<meta property="og:image" content="${location.origin}/assets/brand/seyon.png">`);
+  add('meta[property="og:image"]', `<meta property="og:image" content="${location.origin}/assets/brand/zillion-share.png">`);
   add('meta[name="twitter:card"]', '<meta name="twitter:card" content="summary_large_image">');
   add('link[rel=canonical]', `<link rel="canonical" href="${location.origin}${location.pathname}">`);
 }
@@ -183,7 +183,7 @@ async function layout(active) {
   // The services list is managed in the admin dashboard (data/services.json); fall back to the built-in list if missing.
   if (services && services.items) { SERVICES.length = 0; services.items.forEach((s) => SERVICES.push([s.id, s.icon, s.title, s.description, s.group])); window.SERVICE_GROUPS = services.groups || {}; }
   document.querySelector('#nav').innerHTML = `<nav class="top site-header" aria-label="Main navigation"><div class="wrap header-inner">
-    <div class="header-branding"><a class="brand" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop header-logo"><img src="/assets/brand/seyon.png" alt="${esc(site.company)}"><span class="brand-tag">${esc(site.brand_tagline || '')}</span></span></a>
+    <div class="header-branding"><a class="brand" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop header-logo"><img src="/assets/brand/zillion.png" alt="Zillion Software: Beyond the Impossible"></span></a>
       <a class="header-partner" href="/services" aria-label="${esc(site.partner)} (IT services)" title="${esc(site.partner)}"><span class="hp-label">Supporting partner</span><img src="/assets/brand/lapuptech.png" alt="${esc(site.partner)}"></a></div>
     <button type="button" class="header-menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="headerMenu"><span class="menu-glyph" aria-hidden="true"></span>Menu</button>
     <div class="header-menu" id="headerMenu">
@@ -196,7 +196,7 @@ async function layout(active) {
     <nav class="footer-products" aria-label="Product links"><h3>Our software</h3><div>${products.map(product => `<a href="/products/${esc(product.slug)}"><span class="footer-product-dot" style="--product-accent:${esc(product.accent || '#73d6dc')}" aria-hidden="true"></span>${esc(product.name)}</a>`).join('')}</div></nav>
     <nav class="footer-links" aria-label="Footer"><h3>Quick links</h3><a href="/products">All products <span aria-hidden="true">↗</span></a><a href="/services">IT services</a><a href="/about">About us</a><a href="/contact">Contact</a>${site.contact_email ? `<a href="mailto:${esc(site.contact_email)}">${esc(site.contact_email)}</a>` : ''}<a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></nav></div>
     </div><div class="footer-bottom">
-      <a class="footer-signature" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop"><img src="/assets/brand/seyon-light.png" alt="${esc(site.company)}"></span><span class="brand-tag">${esc(site.brand_tagline || '')}</span></a>
+      <a class="footer-signature" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop"><img src="/assets/brand/zillion-light.png" alt="Zillion Software: Beyond the Impossible"></span></a>
       <p>© ${new Date().getFullYear()}, ${esc(site.company)}. All rights reserved.</p>
       <a class="footer-back-top" href="#nav">Back to top <span aria-hidden="true">↑</span></a>
     </div></footer>

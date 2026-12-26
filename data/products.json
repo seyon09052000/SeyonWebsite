@@ -821,8 +821,8 @@
       ]
     },
     {
-      "slug": "motorhub",
-      "name": "MotorHub",
+      "slug": "motorkatha",
+      "name": "MotorKatha",
       "summary": "Manage vehicle sales, workshop jobs, spare parts and customer follow-ups.",
       "tagline": "Dealer management for two-wheeler & auto dealers",
       "category": "Automotive",
@@ -835,7 +835,7 @@
       "industries": [
         "Vehicle dealerships"
       ],
-      "logo": "/assets/products/motorhub/logo.png",
+      "logo": "/assets/products/motorkatha/logo.png",
       "artwork": "",
       "artwork_type": "illustration",
       "screenshots": [],
@@ -868,24 +868,24 @@
       "demo_url": "",
       "faqs": [
         {
-          "q": "Who is MotorHub for?",
-          "a": "MotorHub is built for vehicle dealerships. Manage vehicle sales, workshop jobs, spare parts and customer follow-ups."
+          "q": "Who is MotorKatha for?",
+          "a": "MotorKatha is built for vehicle dealerships. Manage vehicle sales, workshop jobs, spare parts and customer follow-ups."
         },
         {
-          "q": "Which devices and platforms does MotorHub support?",
-          "a": "MotorHub is available on Web. Runs as a Node.js server (Node 22.13 or newer) with a SQLite database; used from a browser."
+          "q": "Which devices and platforms does MotorKatha support?",
+          "a": "MotorKatha is available on Web. Runs as a Node.js server (Node 22.13 or newer) with a SQLite database; used from a browser."
         },
         {
-          "q": "Does MotorHub work with GST?",
-          "a": "MotorHub lists support for GST-ready billing. Some of these are optional add-ons; see the full feature list on this page."
+          "q": "Does MotorKatha work with GST?",
+          "a": "MotorKatha lists support for GST-ready billing. Some of these are optional add-ons; see the full feature list on this page."
         },
         {
-          "q": "Is MotorHub available now?",
-          "a": "We are still confirming the launch status of MotorHub. Message us on WhatsApp or send an enquiry and we will tell you where it stands and what to expect."
+          "q": "Is MotorKatha available now?",
+          "a": "We are still confirming the launch status of MotorKatha. Message us on WhatsApp or send an enquiry and we will tell you where it stands and what to expect."
         },
         {
-          "q": "How can I see MotorHub before I decide?",
-          "a": "Book a free demo and we will walk you through MotorHub using your own business as the example. You can also ask any question through the enquiry form or WhatsApp."
+          "q": "How can I see MotorKatha before I decide?",
+          "a": "Book a free demo and we will walk you through MotorKatha using your own business as the example. You can also ask any question through the enquiry form or WhatsApp."
         }
       ],
       "frame": "browser",

@@ -73,8 +73,8 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:1.7rem;display:block}.stat span{color:var(--muted);font-size:.85rem}
 .empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* Seyon Solutions logo: crop the image's white margins; --w is the visible width */
-.logo-crop{--w:190px;display:inline-block;position:relative;width:var(--w);height:calc(var(--w)*.2554);overflow:hidden;background:#fff;border-radius:8px;flex:none}
+/* Zillion Software logo (990x190 transparent PNG); --w is the visible width */
+.logo-crop{--w:190px;display:inline-block;position:relative;width:var(--w);height:calc(var(--w)*.192);overflow:hidden;background:#fff;border-radius:8px;flex:none}
 .logo-crop img{position:absolute;width:100%;max-width:none;left:0;top:0}
 .hero-logo{--w:min(420px,80vw);margin-bottom:28px;box-shadow:0 6px 30px var(--glow)}
 /* ---------- Illustrative product screens ---------- */
