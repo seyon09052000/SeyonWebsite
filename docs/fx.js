@@ -42,6 +42,12 @@
     document.addEventListener('pointerout', (e) => { const c = e.target.closest && e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
   }
 
+  // ---------- Hero ribbon follows the pointer a little ----------
+  const stage = document.querySelector('.hero-main');
+  if (stage && fine && !reduce) stage.addEventListener('pointermove', (e) => {
+    stage.style.setProperty('--rx', ((e.clientX / innerWidth - .5) * -36).toFixed(1) + 'px'); stage.style.setProperty('--ry', ((e.clientY / innerHeight - .5) * -26).toFixed(1) + 'px');
+  }, { passive: true });
+
   // ---------- Glass highlight on whatever is pressed ----------
   if (!reduce) {
     const TAP = '.btn,.card,.mega-item,.mega-links a,.mega-btn,.nav-dd-btn,.header-nav > a,.header-tool,.header-call,.header-demo,.header-menu-toggle,.tabbar a,.product-logo-tile,.product-choice,.featured-product,.chipbtn,.preview-controls button,.contacts a,.both-card,.svc-card,.wa-float,.footer-back-top,.eq-x,details.box > summary,.tour-tab,[role=tab]';
