@@ -99,3 +99,4 @@ h1, h2 { word-spacing: .08em; }
 @media (min-width: 621px) and (max-width: 1000px) { .home #productSwitcher.product-switcher:not(#x) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .home .biz-tab:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 1000px) { .home .has-keypad .featured-product:last-child:nth-child(3n+1) { grid-column: 2; } }
+.product-visual.product-art-zillion-arena .slab-face img:not(#x):not(#y) { width: 100%; height: auto; min-height: 0; aspect-ratio: 1024 / 500; object-fit: cover; }   /* the whole banner, not a crop */

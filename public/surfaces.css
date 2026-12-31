@@ -76,7 +76,7 @@
 /* ---------- Product cards: every preview sits whole inside the same 16:9 window ---------- */
 .card .shot:not(#x) { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: auto; aspect-ratio: 16 / 10; padding: 0; }
 .shot-frame { width: 88%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 14px 34px rgba(8, 16, 48, .2); }
-.product-art-arenabook .shot-frame { background: linear-gradient(160deg, #0d4424, #1c8a4b); }
+.product-art-zillion-arena .shot-frame { background: linear-gradient(160deg, #0d4424, #1c8a4b); }
 .card .shot-frame > img.product-artwork:not(#x) { display: block; width: 100%; height: 100%; padding: 0; object-fit: contain; }
 .card .shot-frame > .mk:not(#x) { display: flex; flex-direction: column; width: 100%; max-width: none; height: 100%; margin: 0; border-radius: 0; box-shadow: none; font-size: 10px; }
 .shot-frame .mk-bar { flex: none; padding-block: 6px; } .shot-frame .mk-body { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 8px; }

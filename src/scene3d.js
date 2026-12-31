@@ -48,7 +48,7 @@ function logoTexture(product, redraw) {
     const crop = CROPS[product.slug], S = 512;
     if (crop) ctx.drawImage(img, crop[1] * S, crop[2] * S, crop[0] * S, crop[0] * S * crop[3]);
     else {
-      const pad = ['vidyaone', 'kadai', 'motorkatha', 'zilliontrip'].includes(product.slug) ? 0 : 44, a = (img.naturalWidth / img.naturalHeight) || 1, box = S - pad * 2;
+      const pad = ['vidyaone', 'kadai', 'motorkatha', 'zilliontrip', 'zillion-arena'].includes(product.slug) ? 0 : 44, a = (img.naturalWidth / img.naturalHeight) || 1, box = S - pad * 2;
       const w = a >= 1 ? box : box * a, h = a >= 1 ? box / a : box; ctx.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
     }
     tex.needsUpdate = true; redraw();

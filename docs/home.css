@@ -63,7 +63,7 @@
 .preview-screen img.product-artwork { width: 100%; height: auto; border-radius: 12px; }
 .preview-screen.product-art-zenfit { display: flex; justify-content: center; background: #eef8f9; }
 .preview-screen.product-art-zenfit img.product-artwork { width: auto; max-width: 100%; max-height: 350px; object-fit: contain; }
-.preview-screen.product-art-arenabook { background: #124d45; }
+.preview-screen.product-art-zillion-arena { background: #124d45; }
 .home .hero-vis .mk { max-width: none; margin: 0; border-radius: 10px; box-shadow: 0 0 0 1px #e5e7ef; font-size: 14px; pointer-events: none; animation: none; }
 .home .hero-vis .mk-body { gap: 8px; padding: 10px; }
 .home .hero-vis .mk-bar { padding: 8px 10px; }
@@ -97,7 +97,7 @@
 .product-logo-tile { display: grid; place-items: center; width: min(100%, 152px); aspect-ratio: 1; border: 1px solid #dce1e8; border-radius: 32px; background: #fff; box-shadow: 0 8px 22px -14px #101b3940; transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s, border-color .3s; }
 .product-symbol { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
 .product-symbol img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 12px; }
-.product-symbol[data-product=vidyaone] img, .product-symbol[data-product=zilliontrip] img, .product-symbol[data-product=kadai] img { padding: 0; }
+.product-symbol[data-product=vidyaone] img, .product-symbol:is([data-product=zilliontrip], [data-product=zillion-arena]) img, .product-symbol[data-product=kadai] img { padding: 0; }
 /* Show the existing emblem from each wide wordmark inside its square tile. */
 .product-symbol[data-product=invoicely] img { position: absolute; width: 379.31%; height: auto; max-width: none; left: -12.07%; top: -12.07%; padding: 0; }
 .product-symbol[data-product=motorkatha] img { padding: 0; background: #14187a; }

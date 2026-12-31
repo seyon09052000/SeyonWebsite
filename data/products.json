@@ -1703,8 +1703,8 @@
       ]
     },
     {
-      "slug": "arenabook",
-      "name": "ArenaBook",
+      "slug": "zillion-arena",
+      "name": "Zillion Arena",
       "summary": "Manage turf bookings, available slots and payments in one place.",
       "tagline": "Turf booking app",
       "category": "Sports & Fitness",
@@ -1719,9 +1719,9 @@
       "industries": [
         "Sports venues"
       ],
-      "logo": "/assets/products/arenabook/logo.webp",
-      "share_image": "/assets/products/arenabook/feature-graphic.png",
-      "artwork": "/assets/products/arenabook/feature-graphic.webp",
+      "logo": "/assets/products/zillion-arena/logo.png",
+      "share_image": "/assets/products/zillion-arena/feature-graphic.png",
+      "artwork": "/assets/products/zillion-arena/feature-graphic.png",
       "artwork_type": "promotional",
       "screenshots": [],
       "overview": "A turf booking app where players browse turfs, pick hourly slots and pay online or at the venue, while owners and admins manage turfs, bookings, payments and reports.",
@@ -1751,24 +1751,24 @@
       "demo_url": "",
       "faqs": [
         {
-          "q": "Who is ArenaBook for?",
-          "a": "ArenaBook is built for sports venues. Manage turf bookings, available slots and payments in one place."
+          "q": "Who is Zillion Arena for?",
+          "a": "Zillion Arena is built for sports venues. Manage turf bookings, available slots and payments in one place."
         },
         {
-          "q": "Which devices and platforms does ArenaBook support?",
-          "a": "ArenaBook is available on Android, iPhone and the web."
+          "q": "Which devices and platforms does Zillion Arena support?",
+          "a": "Zillion Arena is available on Android, iPhone and the web."
         },
         {
-          "q": "Does ArenaBook work with Razorpay and UPI?",
-          "a": "ArenaBook lists support for online payments through Razorpay and UPI payments. Some of these are optional add-ons; see the full feature list on this page."
+          "q": "Does Zillion Arena work with Razorpay and UPI?",
+          "a": "Zillion Arena lists support for online payments through Razorpay and UPI payments. Some of these are optional add-ons; see the full feature list on this page."
         },
         {
-          "q": "Is ArenaBook available now?",
-          "a": "Yes, ArenaBook is live. Book a free demo or message us on WhatsApp to get started."
+          "q": "Is Zillion Arena available now?",
+          "a": "Yes, Zillion Arena is live. Book a free demo or message us on WhatsApp to get started."
         },
         {
-          "q": "How can I see ArenaBook before I decide?",
-          "a": "Book a free demo and we will walk you through ArenaBook using your own business as the example. You can also ask any question through the enquiry form or WhatsApp."
+          "q": "How can I see Zillion Arena before I decide?",
+          "a": "Book a free demo and we will walk you through Zillion Arena using your own business as the example. You can also ask any question through the enquiry form or WhatsApp."
         }
       ],
       "frame": "phone",

@@ -25,7 +25,7 @@ const PRODUCT_ART_SCREENS = {
   invoicely: 'list',
   motorkatha: 'kanban',
   kadai: 'form',
-  arenabook: 'slots',
+  'zillion-arena': 'slots',
   zenfit: 'qr',
   zilliontrip: 'kanban'
 };

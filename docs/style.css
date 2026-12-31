@@ -35,10 +35,10 @@ h2{font-size:1.8rem;margin:0 0 8px;letter-spacing:-.01em}.sub{color:var(--muted)
 .product-detail-artwork{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px var(--glow)}
 .card .shot.product-art-zenfit{background:#e8f7f8}
 .card .shot.product-art-zenfit img.product-artwork{object-fit:contain;padding:7px}
-.card .shot.product-art-arenabook{background:#124d45}
+.card .shot.product-art-zillion-arena{background:#124d45}
 .product-visual.product-art-zenfit{display:flex;justify-content:center}
 .product-visual.product-art-zenfit .product-detail-artwork{width:auto;max-width:100%;height:min(72vh,620px);aspect-ratio:auto;object-fit:contain}
-.product-visual.product-art-arenabook{padding:12px;border-radius:16px;background:#124d45}
+.product-visual.product-art-zillion-arena{padding:12px;border-radius:16px;background:#124d45}
 .card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{margin:0;font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.93rem}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}

@@ -44,7 +44,7 @@
 @media (prefers-reduced-motion: no-preference) { .slab { animation: slab-sway 9s ease-in-out infinite alternate; } @keyframes slab-sway { from { transform: rotateY(-19deg) rotateX(5deg); } to { transform: rotateY(19deg) rotateX(-3deg); } }
   /* product cards: the picture tips up to face you as it scrolls in */
 }
-.slab:has(img) { width: 100%; } .product-visual.product-art-arenabook:has(.slab):not(#x) { padding: 0; background: none; }
+.slab:has(img) { width: 100%; } .product-visual.product-art-zillion-arena:has(.slab):not(#x) { padding: 0; background: none; }
 :root[data-theme=dark] .product-explorer:not(#x):not(#y) { background: linear-gradient(135deg, color-mix(in srgb, var(--product-accent, var(--brand)) 27%, var(--card)), color-mix(in srgb, var(--product-accent, var(--brand)) 10%, var(--card)) 70%); }
 :root[data-theme=dark] .product-explorer :is(.preview-note, .preview-caption div > span):not(#x) { color: var(--text2); }
 /* where the product runs: listed under the picture, never on top of it */
