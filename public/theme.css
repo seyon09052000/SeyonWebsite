@@ -218,7 +218,7 @@ details.box summary { cursor: pointer; }
   font-weight: 800; font-size: 1rem; color: var(--brand); background: var(--card); border: 1.5px solid color-mix(in srgb, var(--brand) 38%, transparent); transition: transform .2s, background .2s, border-color .2s;
 }
 .site-header .header-call:hover { background: color-mix(in srgb, var(--brand) 9%, var(--card)); border-color: var(--brand); transform: translateY(-2px); }
-.header-call .call-glyph { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--btn-chip); font-size: .9rem; line-height: 1; animation: ring 3.2s ease-in-out infinite; }
+.header-call .call-glyph { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--btn-chip); font-size: .9rem; line-height: 1; }
 @keyframes ring { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-14deg); } 94% { transform: rotate(14deg); } 97% { transform: rotate(-8deg); } }
 .mega-callic { background: linear-gradient(135deg, #ffe9c9, #fff4e2) !important; }
 .mega-call b { color: var(--brand); }

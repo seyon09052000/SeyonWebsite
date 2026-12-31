@@ -20,9 +20,9 @@
   --st1: #1f1b68; --st2: #0e1038; --st3: #070920; --st4: #0a0d2a; --st-accent: #a9b4ff;
   --emph: linear-gradient(95deg, #6fc3ff, #a58bff 55%, #e29bff); --contact: linear-gradient(115deg, #1b3df0 0%, #4a2ff0 48%, #7a22e6 100%);
 }
-body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "DM Sans", "Segoe UI", Arial, sans-serif; font-weight: 400; color: var(--text); }
+body { font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 400; color: var(--text); }
 body::before { background: var(--bg) !important; }
-h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "DM Sans", "Segoe UI", Arial, sans-serif; font-weight: 700; text-wrap: balance; }
+h1, h2, h3 { font-family: Sora, Manrope, system-ui, sans-serif; font-weight: 700; text-wrap: balance; }
 ::selection { background: color-mix(in srgb, var(--brand) 20%, transparent); }
 .progress { display: none; }
 .sub, .note, .card p, .svc-card p, .both-card p, .vm-card p, .mega-item small, .featured-grid p { color: var(--muted); }

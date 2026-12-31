@@ -1,5 +1,5 @@
 <!doctype html><html lang="en" data-theme="light" data-color="violet"><head><meta charset="utf-8"><script>window.SEYON_STATIC=true</script><script src="/theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Zillion"><meta name="mobile-web-app-capable" content="yes">
-<title>Product</title><meta name="description" content=""><link rel="canonical" href="">
+<title>Product</title><meta name="twitter:card" content="summary_large_image"><meta name="description" content=""><link rel="canonical" href="">
 <meta property="og:type" content="website"><meta property="og:title" content=""><meta property="og:description" content=""><meta property="og:image" content="">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/size.css"><link rel="stylesheet" href="/surfaces.css"><link rel="stylesheet" href="/showcase.css"></head><body>
 <div id="nav"></div><main id="main"><div class="wrap"><p class="sub" style="padding:60px 0">Loading…</p></div></main><div id="foot"></div>
@@ -9,10 +9,10 @@
 const slug=location.pathname.split('/').filter(Boolean).pop();const p=products.find(x=>x.slug===slug);
 const m=document.getElementById('main');
 if(!p){document.title='Product not found';m.innerHTML='<div class="wrap"><div class="empty" style="margin:60px 0">Product not found. <a href="/products">Back to all products</a></div></div>';return;}
-m.style.setProperty('--product-accent',p.accent||'#087f8c');
+m.style.setProperty('--product-accent',p.accent||'#087f8c');m.classList.add('product-page');document.body.style.setProperty('--product-accent',p.accent||'#087f8c');document.body.classList.add('on-product');
 document.title=`${p.name} — ${p.tagline}`;const set=(s,v)=>document.querySelector(s).setAttribute('content',v);
 set('meta[name=description]',p.overview.slice(0,155));set('meta[property="og:title"]',p.name);set('meta[property="og:description"]',p.tagline);
-set('meta[property="og:image"]',location.origin+(p.artwork||p.screenshots[0]?.src||p.logo));document.querySelector('link[rel=canonical]').href=location.origin+'/products/'+p.slug;
+set('meta[property="og:image"]',location.origin+(p.share_image||'/assets/brand/zillion-share.jpg'));document.querySelector('link[rel=canonical]').href=location.origin+'/products/'+p.slug;
 const ok=u=>/^(https?:\/\/|\/assets\/)/i.test(u||'');
 const st=p.status,launched=st==='live',beta=st==='public_beta'||st==='private_beta',upcoming=st==='coming_soon'||st==='in_development';
 // Only real, filled-in links produce buttons.
@@ -22,9 +22,9 @@ if(launched||st==='public_beta'){ if(ok(p.app_url))acts.push(`<a class="btn prim
 if(ok(p.demo_url))acts.push(`<a class="btn primary" href="${esc(p.demo_url)}" target="_blank" rel="noopener">Try demo <span aria-hidden="true">→</span></a>`);
 acts.push(`<a class="btn wa" href="${waLink(site,'Hello, I would like to know more about '+p.name+'.')}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
 if(ok(p.docs_url))acts.push(`<a class="btn" href="${esc(p.docs_url)}" target="_blank" rel="noopener">${esc(p.docs_label||"Documentation")}</a>`);
-const eqType=beta?'beta':upcoming?'waitlist':'demo';acts.push(`<button type="button" class="btn ${acts.length?'':'primary'}" data-enquiry="${eqType}" data-product="${esc(p.slug)}">${beta?'Request beta access':upcoming?'Get notified':'Try demo'}</button>`);
-const list=(t,a)=>a&&a.length?`<section class="s"><div class="wrap"><h2>${t}</h2><ul class="feat">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></section>`:'';
-const related=products.filter(x=>x.slug!==p.slug&&x.category===p.category);
+const eqType=beta?'beta':upcoming?'waitlist':'demo';acts.push(`<button type="button" class="btn ${acts.length?'':'primary'}" data-enquiry="${eqType}" data-product="${esc(p.slug)}">${beta?'Request beta access':upcoming?'Get notified':'Book a demo'}</button>`);
+// the overview already says who it is for and where it runs, and the page has its own demo button
+const faqs=(p.faqs||[]).filter(f=>!/^(Who is|Which devices|How can I see)/.test(f.q));
 const side=`<div class="box" style="text-align:center"><h3 style="margin-top:0">Interested in ${esc(p.name)}?</h3><p class="sub" style="margin-bottom:16px">${upcoming?'Join the waitlist and we will tell you when it launches.':beta?'Ask for beta access and we will be in touch.':'Book a free demo or ask us anything.'}</p><div class="btns" style="justify-content:center"><button type="button" class="btn primary" data-enquiry="${eqType}" data-product="${esc(p.slug)}">${beta?'Request beta access':upcoming?'Get notified':'Book a free demo'}</button><button type="button" class="btn" data-enquiry="question" data-product="${esc(p.slug)}">Ask a question</button></div></div>`;
 const detailScreen=p.screens?.find(s=>s.kind===PRODUCT_ART_SCREENS[p.slug])||p.screens?.[0];
 const detailVisual=p.artwork?`<img class="product-artwork product-detail-artwork" src="${esc(p.artwork)}" alt="${esc(productArtworkAlt(p))}" decoding="async">`:detailScreen?screenHTML(p,detailScreen):mock(p);
@@ -32,22 +32,18 @@ m.innerHTML=`<section class="pstage"><div class="wrap pstage-in"><div class="pst
   <span class="phead-mark">${productLogoMarkup(p)}</span>
   <h1><span class="hw"><i>${esc(p.name)}</i></span></h1><p class="pstage-tag">${esc(p.tagline)}</p>
   <div class="btns">${acts.join('')}</div>
-  <div class="pstage-meta">${badge(st)}${st==='draft'?'<span>Launch status for this product has not been confirmed yet.</span>':''}${upcoming?'<span>Planned features may change before release.</span>':''}${p.launch_date?`<span>Launch: ${esc(p.launch_date)}</span>`:''}</div></div>
-  <div class="pstage-visual"><div class="product-visual product-art-${esc(p.slug)}"><div class="slab"><i></i><i></i><i></i><i></i><i></i><div class="slab-face">${detailVisual}</div><div class="slab-tags" aria-hidden="true">${p.platforms.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div><p class="note">${p.artwork?esc(productArtworkNote(p)):'Illustrative screen using product sample data.'}</p></div></div></section>
-${p.mock?.callouts?.length?`<section class="s"><div class="wrap"><h2>At a glance</h2><ol class="glance">${p.mock.callouts.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div></section>`:''}
-<div class="wrap" style="display:none"></div>
+  <div class="pstage-meta">${badge(st)}${upcoming?'<span>Planned features may change before release.</span>':''}${p.launch_date?`<span>Launch: ${esc(p.launch_date)}</span>`:''}</div></div>
+  <div class="pstage-visual"><div class="product-visual product-art-${esc(p.slug)}"><div class="slab-turn"><div class="slab"><i></i><i></i><i></i><i></i><i></i><div class="slab-face">${detailVisual}</div><div class="slab-back" aria-hidden="true">${productLogoMarkup(p)}</div></div></div></div><div class="stage-tags" aria-hidden="true">${p.platforms.map(x=>`<span>${esc(platformName(x))}</span>`).join('')}</div><p class="note">${p.artwork?esc(productArtworkNote(p)):'Illustrative screen using product sample data.'}</p></div></div></section>
 <section class="s"><div class="wrap two"><div><h2>Overview</h2><p>${esc(p.overview)}</p>
-  <p><b>Platforms:</b> ${p.platforms.map(esc).join(', ')}<br><b>Category:</b> ${esc(p.category)}${p.industries?.length?`<br><b>Built for:</b> ${p.industries.map(esc).join(', ')}`:''}</p>
+  <p><b>Platforms:</b> ${p.platforms.map(x=>esc(platformName(x))).join(', ')}<br>${p.industries?.length?`<b>Built for:</b> ${p.industries.map(esc).join(', ')}`:''}</p>
   ${p.requirements?`<p><b>Requirements:</b> ${esc(p.requirements)}</p>`:''}${p.pricing_info?`<p><b>Pricing:</b> ${esc(p.pricing_info)}</p>`:''}</div>
   <div id="contact">${side}</div></div></section>
 ${featureTour(p)}
 ${p.screenshots?.length?`<section class="s"><div class="wrap"><h2>Screenshots</h2><p class="sub">Real screens from ${esc(p.name)}, shown with sample data. Tap an image to enlarge.</p><div class="gallery">${p.screenshots.map(s=>`<img src="${esc(s.src)}" alt="${esc(s.alt||p.name+' screenshot')}" loading="lazy" decoding="async">`).join('')}</div></div></section>`:''}
-${p.highlights?.length?`<section class="s alt"><div class="wrap"><h2>Highlights</h2><p class="sub">Why teams choose ${esc(p.name)}.</p><div class="hl">${p.highlights.map(h=>`<div><div class="ic">${h[0]}</div><h3>${esc(h[1])}</h3><p>${esc(h[2])}</p></div>`).join('')}</div></div></section>`:''}
-${list(upcoming?'Planned features':'Everything included',p.features).replace('class="feat"','class="feat big"')}
-<section id="productReviews" hidden></section>
-${p.faqs?.length?`<section class="s"><div class="wrap"><h2>FAQ</h2>${p.faqs.map(f=>`<details class="box" style="margin-bottom:8px"><summary><b>${esc(f.q)}</b></summary><p>${esc(f.a)}</p></details>`).join('')}</div></section>`:''}
-${related.length?`<section class="s alt"><div class="wrap"><h2>Related products</h2><div class="grid">${related.map(card).join('')}</div></div></section>`:''}`;
-initLogoModel([p]);
+${p.highlights?.length?`<section class="s alt"><div class="wrap"><h2>Highlights</h2><div class="hl">${p.highlights.map(h=>`<div><div class="ic">${h[0]}</div><h3>${esc(h[1])}</h3><p>${esc(h[2])}</p></div>`).join('')}</div></div></section>`:''}
+${p.features?.length?`<section class="s"><div class="wrap"><details class="box all-feat"><summary><b>${upcoming?'Planned features':'All features'} (${p.features.length})</b></summary><ul class="feat">${p.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>${faqs.map(f=>`<details class="box"><summary><b>${esc(f.q)}</b></summary><p>${esc(f.a)}</p></details>`).join('')}</div></section>`:''}
+<section id="productReviews" hidden></section>`;
+initLogoModel([p]);initSlab();
 loadReviews().then(r=>{const h=productReviews(p,r,products),el=document.getElementById('productReviews');if(h)el.outerHTML=h;else el.remove();});
 })();
 </script></body></html>

@@ -250,7 +250,7 @@ http.createServer(async (req, res) => {
           .replace('<link rel="canonical" href="">', () => `<link rel="canonical" href="${origin}/products/${prod.slug}">`)
           .replace('<meta property="og:title" content="">', () => `<meta property="og:title" content="${a(prod.name)}">`)
           .replace('<meta property="og:description" content="">', () => `<meta property="og:description" content="${a(prod.tagline)}">`)
-          .replace('<meta property="og:image" content="">', () => `<meta property="og:image" content="${origin}${a(prod.artwork || prod.logo)}">`);
+          .replace('<meta property="og:image" content="">', () => `<meta property="og:image" content="${origin}${a(prod.share_image || '/assets/brand/zillion-share.jpg')}">`);
       }
       return send(res, prod ? 200 : 404, html, TYPES['.html']);
     } else if (p === '/about' || p === '/contact' || p === '/services' || p === '/review') file = path.join(PUB, p.slice(1) + '.html');

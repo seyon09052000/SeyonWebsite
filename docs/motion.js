@@ -18,6 +18,10 @@
     hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(), p = panel.getBoundingClientRect(); set(lim((e.clientX - p.left - p.width / 2) / (r.width / 2)), lim((e.clientY - p.top - p.height / 2) / (r.height / 2)), panel.matches(':hover') ? 1 : 0); }, { passive: true });
     hero.addEventListener('pointerleave', () => set(0, 0, 0));
   }
+  // endless loops run only while they can be seen, and one at a time at the top of the page
+  const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('off-view', !e.isIntersecting)));
+  document.querySelectorAll('.rs-track, .slab').forEach((el) => seen.observe(el));
+  const tray = document.querySelector('.home .hero-main'); if (tray) new IntersectionObserver(([e]) => document.body.classList.toggle('tray-in-view', e.intersectionRatio > .45), { threshold: [0, .45, .5] }).observe(tray);
   // section headings: wrap each word so it can rise into place. Coloured parts stay whole.
   document.querySelectorAll('section h2').forEach((h) => {
     if (h.closest('.featured-products, .legal') || h.classList.contains('split')) return; let n = 0;

@@ -40,14 +40,26 @@
 
 /* ---------- Product page, top: the picture is a solid panel that sways by itself ---------- */
 .slab { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; transform-style: preserve-3d; } .slab > i { border-radius: 24px; } .slab > .slab-face { position: relative; transform: translateZ(8px); }
-.pstage-visual .product-visual:has(.slab) { transform-style: preserve-3d; overflow: visible; } .slab .slab-face > :is(img, .mk):not(#x) { display: block; margin: 0; box-shadow: none; } .slab-tags { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-.slab-tags span { position: absolute; padding: 9px 16px; border-radius: 999px; background: #fff; color: #0b1030; font-size: .92rem; font-weight: 650; box-shadow: 0 14px 30px rgba(0, 0, 0, .32); }
-.slab-tags span:nth-child(1) { right: -14px; top: 11%; transform: translateZ(80px); } .slab-tags span:nth-child(2) { left: -20px; bottom: 25%; transform: translateZ(110px); } .slab-tags span:nth-child(3) { right: -8px; bottom: 7%; transform: translateZ(60px); }
+.pstage-visual .product-visual:has(.slab) { transform-style: preserve-3d; overflow: visible; } .slab .slab-face > :is(img, .mk):not(#x) { display: block; margin: 0; box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) { .slab { animation: slab-sway 9s ease-in-out infinite alternate; } @keyframes slab-sway { from { transform: rotateY(-19deg) rotateX(5deg); } to { transform: rotateY(19deg) rotateX(-3deg); } }
   /* product cards: the picture tips up to face you as it scrolls in */
-  @supports (animation-timeline: view()) { .card .shot { perspective: 900px; } .card .shot > * { animation: shot-up linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; transform-origin: 50% 100%; } @keyframes shot-up { from { rotate: x 38deg; scale: .86; } } }
 }
-@media (max-width: 700px) { .slab-tags span { font-size: .84rem; padding: 7px 12px; } .slab-tags span:nth-child(1) { right: -4px; } .slab-tags span:nth-child(2) { left: -6px; } .slab-tags span:nth-child(3) { right: 0; } }
 .slab:has(img) { width: 100%; } .product-visual.product-art-arenabook:has(.slab):not(#x) { padding: 0; background: none; }
 :root[data-theme=dark] .product-explorer:not(#x):not(#y) { background: linear-gradient(135deg, color-mix(in srgb, var(--product-accent, var(--brand)) 27%, var(--card)), color-mix(in srgb, var(--product-accent, var(--brand)) 10%, var(--card)) 70%); }
 :root[data-theme=dark] .product-explorer :is(.preview-note, .preview-caption div > span):not(#x) { color: var(--text2); }
+/* where the product runs: listed under the picture, never on top of it */
+.stage-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 34px; }
+.stage-tags span { padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .15); color: #fff; font-size: .9rem; font-weight: 600; }
+.pstage-visual .stage-tags + .note { margin-top: 12px; }
+/* every tour screen fills its panel, however little is on it */
+.p3-front .mk:not(.phone), .p3-front .mk-in { display: flex; flex-direction: column; } .p3-front .mk-body { flex: 1; grid-template-rows: auto; }
+.p3-front .mk-body:has(> :nth-child(2)) { grid-template-rows: auto 1fr; } .p3-front .mk-body:has(> :nth-child(3)) { grid-template-rows: auto auto 1fr; } .p3-front .mk-body:has(> .mk-btn) { grid-template-rows: 1fr auto; } .p3-front .mk-body:has(> .mk-qr + .mk-form) { grid-template-rows: 1fr auto auto; }
+.p3-front .mk-body > .rel:last-child, .p3-front .mk-form { display: grid; } .p3-front .mk-form .ln { align-items: center; } .p3-front .mk-form .ln:last-child { border-bottom: 0; }
+.p3-front .mk-chat { align-content: space-evenly; } .p3-front .mk-qr { display: grid; place-content: center; } .p3-front .mk-cal i { display: grid; place-items: center; }
+/* ---------- 360° ---------- */
+.find-box .spin360:not(#x):not(#y), .preview-controls .spin360:not(#x):not(#y) { background: var(--card); color: var(--text); box-shadow: 0 0 0 1px var(--edge); } .find-box .spin360:not(#x):not(#y) { right: 0; top: 0; } .preview-controls .spin360:not(#x):not(#y) { height: 46px; }
+.find-box, .home .featured-products:has(> .spin360) { position: relative; }
+.p3-ring.round { transition: transform 2.4s cubic-bezier(.45, 0, .3, 1); }
+.slab-turn { transform-style: preserve-3d; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .slab-turn.held { cursor: grabbing; } .slab-turn.held .slab { animation-play-state: paused; } .slab-turn.round { transition: transform 2.4s cubic-bezier(.45, 0, .3, 1); }
+.slab > .slab-face { backface-visibility: hidden; } .slab-back { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 22px; transform: rotateY(180deg) translateZ(8px); backface-visibility: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--product-accent) 82%, #fff), color-mix(in srgb, var(--product-accent) 70%, #10132b)); } .slab-back .product-symbol { width: 110px; height: 110px; border-radius: 26px; overflow: hidden; }
+.home .explorer-top { flex-wrap: wrap; gap: 12px 16px; } .preview-label, .home #motionToggle { flex: none; white-space: nowrap; } .preview-controls .spin360 { flex: none; }

@@ -3,10 +3,10 @@
 
 /* ---------- How strong the page tints are ---------- */
 :root[data-theme=light][data-color] {
-  --bg: color-mix(in srgb, var(--solid) 7%, #fff); --bg2: var(--bg); --soft-bg: color-mix(in srgb, var(--solid) 13%, #fff);
+  --bg: color-mix(in srgb, var(--solid) 2%, #fff); --bg2: var(--bg); --soft-bg: color-mix(in srgb, var(--solid) 10%, #fff);
   --band: color-mix(in srgb, var(--violet) 15%, #fff); --band2: color-mix(in srgb, var(--solid) 23%, #fff);
   --surface-soft: var(--soft-bg); --surface-warm: var(--band); --fill: var(--soft-bg); --field: color-mix(in srgb, var(--solid) 6%, #fff);
-  --nav: color-mix(in srgb, color-mix(in srgb, var(--solid) 7%, #fff) 82%, transparent);
+  --nav: color-mix(in srgb, color-mix(in srgb, var(--solid) 2%, #fff) 86%, transparent);
   --muted: color-mix(in srgb, var(--solid) 16%, #454a5e); --text2: color-mix(in srgb, var(--solid) 14%, #363b4f);
   --brand: color-mix(in srgb, var(--solid) 80%, #0b0d22); /* text and links: a shade deeper, so they stay readable on the tints */
   --edge: color-mix(in srgb, var(--solid) 17%, transparent);
@@ -17,10 +17,10 @@
   --band: color-mix(in srgb, var(--violet) 20%, #10121a); --band2: color-mix(in srgb, var(--solid) 30%, #11131b); --edge: rgba(255, 255, 255, .09);
   --lift: inset 0 0 0 1.5px color-mix(in srgb, var(--on-dark) 55%, transparent), 0 24px 56px rgba(0, 0, 0, .5); }
 
-/* ---------- Sections: light tint, second colour, stronger tint, repeating ---------- */
+/* ---------- Sections: near-white and tinted, in turn ---------- */
 :root body main > section.s:not(.sec-vision, #x) { background: var(--bg); }
 :root body main > section.s:not(.sec-vision, #x):nth-of-type(even) { background: linear-gradient(180deg, var(--soft-bg), var(--band)); }
-:root body main > section.s:not(.sec-vision, #x):nth-of-type(4n+1) { background: linear-gradient(180deg, var(--bg), var(--soft-bg)); }
+:root body main > section.s:not(.sec-vision, #x):nth-of-type(4n+1) { background: var(--bg); }
 :root body.home section#find:not(#x) { background: var(--bg); }
 :root body.home section.sec-both:not(#x) { background: linear-gradient(165deg, var(--soft-bg), var(--band)); }
 :root body.home section:is(.sec-3d, .sec-proof):not(#x) { background: var(--bg); }
@@ -73,3 +73,45 @@
 :root body main > :is(.page-hero, .pstage) + section.s:not(#x):not(#x) { background: linear-gradient(180deg, var(--bg), var(--soft-bg) 60%, var(--band)); }
 :root body main > .page-hero + section.sec-contact:not(#x) .contacts a { background: var(--card); box-shadow: var(--soft); }
 .tour:not(#x) { box-shadow: var(--soft); }
+/* ---------- Product cards: every preview sits whole inside the same 16:9 window ---------- */
+.card .shot:not(#x) { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: auto; aspect-ratio: 16 / 10; padding: 0; }
+.shot-frame { width: 88%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 14px 34px rgba(8, 16, 48, .2); }
+.product-art-arenabook .shot-frame { background: linear-gradient(160deg, #0d4424, #1c8a4b); }
+.card .shot-frame > img.product-artwork:not(#x) { display: block; width: 100%; height: 100%; padding: 0; object-fit: contain; }
+.card .shot-frame > .mk:not(#x) { display: flex; flex-direction: column; width: 100%; max-width: none; height: 100%; margin: 0; border-radius: 0; box-shadow: none; font-size: 10px; }
+.shot-frame .mk-bar { flex: none; padding-block: 6px; } .shot-frame .mk-body { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 8px; }
+.shot-frame :is(.mk-cal, .mk-kan, .mk-qr) { flex: 1; min-height: 0; }
+.shot-frame .mk-cal { grid-auto-rows: 1fr; gap: 3px; padding: 6px; } .shot-frame .mk-cal > * { display: grid; place-items: center; padding: 0; } .shot-frame .mk-cal ~ .note { display: none; }
+.shot-frame .mk-qr { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 8px; } .shot-frame .mk-qr .qr { width: auto; height: 100%; max-height: 120px; aspect-ratio: 1; margin: 0; } .shot-frame .mk-qr p { margin: 0; font-size: 12px; }
+
+/* ---------- Product pages: buttons, icons, tabs and ticks wear the product's colour ---------- */
+.product-page { --solid: color-mix(in srgb, var(--product-accent) 64%, #0b0d22); --solid-hover: color-mix(in srgb, var(--product-accent) 50%, #0b0d22); --brand: var(--solid); --brand-hover: var(--solid-hover); --accent: var(--solid); --action: var(--solid); --action-hover: var(--solid-hover); --btn-bg: var(--solid); --btn-bg-hover: var(--solid-hover); --edge: color-mix(in srgb, var(--product-accent) 26%, transparent); }
+:root[data-theme=dark] .product-page { --brand: color-mix(in srgb, var(--product-accent) 60%, #fff); --accent: var(--brand); }
+
+/* ---------- LapupTech: on the hardware card and in the footer ---------- */
+.both-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.both-partner { width: auto; height: 58px; padding: 4px 9px; border-radius: 14px; background: #fff; }
+.site-footer .footer-partner { align-items: center; gap: 12px; color: #c6c7d1; font-size: .85rem; font-weight: 600; text-decoration: none; } .site-footer .footer-partner .partner-logo { width: auto; height: 52px; padding: 4px 8px; }
+
+/* ---------- Reviews: one slim strip until there are three ---------- */
+:root body.home section.sec-proof:not(#x) { background: linear-gradient(180deg, var(--soft-bg), var(--band)); }
+.sec-reviews.rv-few:not(#x) { padding-block: 40px; } .sec-reviews.rv-few > .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } .rv-none .rv-head { display: none; }
+.rv-few .rv-invite:not(#x) { order: 9; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 20px 28px; border-radius: 26px; } .rv-few .rv-invite:empty { display: none; }
+.rv-few .rv-invite h3 { margin: 0; font-size: 1.25rem; } .rv-few .rv-invite p { flex: 1 1 200px; margin: 0; font-size: 1rem; } .rv-few .rv-invite fieldset { margin: 0; } .rv-few .rv-invite legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .rv-few .rv-invite .rv-shared:empty { display: none; }
+.rv-few .rv-invite .rv-pick svg { width: 28px; height: 28px; } .rv-few .rv-invite .rv-pick label:not(#x) { width: 44px; }
+/* product pages: the sections are tinted with the product's colour too */
+:root[data-theme=light] body.on-product { --bg: color-mix(in srgb, var(--product-accent) 2%, #fff); --soft-bg: color-mix(in srgb, var(--product-accent) 8%, #fff); --band: color-mix(in srgb, var(--product-accent) 15%, #fff); }
+:root[data-theme=dark] body.on-product { --bg: color-mix(in srgb, var(--product-accent) 6%, #0a0b11); --soft-bg: color-mix(in srgb, var(--product-accent) 11%, #11131b); --band: color-mix(in srgb, var(--product-accent) 15%, #10121a); --card: color-mix(in srgb, var(--product-accent) 10%, #1b1d28); }
+
+/* ---------- Marigold: only for booking a demo ---------- */
+:root :is(.btn.primary[data-enquiry=demo], .header-demo):not(#x):not(#y) { background: #ffb020; color: #0b1030; box-shadow: 0 8px 22px rgba(255, 176, 32, .28); } :root :is(.btn.primary[data-enquiry=demo], .header-demo):not(#x):not(#y):hover { background: #ffc24d; }
+:root :is(.btn.primary[data-enquiry=demo], .header-demo):not(#x):not(#y) span { color: inherit !important; }
+
+/* ---------- Business picker: heading beside the small 3D tray ---------- */
+@media (min-width: 1001px) { .find-head:has(.find-tray) { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: center; gap: 32px; margin-bottom: 8px; } .find-head:has(.find-tray) :is(h2, p):not(#x) { text-align: left; margin-inline: 0; } }
+.find-tray { width: 100%; height: 250px; opacity: 0; transition: opacity .8s; touch-action: pan-y; } .find-tray.ready { opacity: 1; }
+/* room under the dark 3D panel, now that the next section is tinted */
+.sec-3d:not(#x) { padding-bottom: 64px; }
+.product-page { --fill: color-mix(in srgb, var(--product-accent) 15%, var(--card)); }
+.find-head p { margin: 0 0 26px; color: var(--muted); font-size: 1.06rem; text-align: center; }
+.shot-frame .mk-qr ~ .mk-form { display: none; } /* the small card shows just the code */

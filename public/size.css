@@ -51,3 +51,29 @@ footer.site-footer { padding-top: 26px; }
 .site-footer .wrap, .site-footer .footer-bottom { width: min(1276px, 100% - 36px); max-width: none; margin-inline: auto; padding-inline: 0; }
 @media (min-width: 701px) and (max-width: 1460px) { .site-footer .footer-bottom { padding-right: 72px; } } /* clear of the floating WhatsApp button */
 @media (max-width: 700px) { .site-footer .footer-links a[href^="mailto"] { order: 1; } }
+
+/* Type scale, matched to lapuptech.com: Sora for headings and buttons, Manrope for everything else.
+   Page title 30-46px, section title 27-40px, card title 17px, text 16px, card text 15px. */
+@media (min-width: 901px) { html { font-size: 16px; } }
+body { line-height: 1.65; }
+h1, h2, h3, h4, .btn, .header-demo, .proof-item strong, .biz-tab b, details.box summary, .preview-caption strong { font-family: Sora, Manrope, system-ui, sans-serif; }
+.home .hero h1:not(#x), .page-hero h1:not(#x), .pstage h1:not(#x) { font-size: clamp(1.85rem, 3.6vw, 2.85rem); line-height: 1.14; letter-spacing: -.03em; font-weight: 800; }
+section.s h2:not(#x), .product-logo-section h2:not(#x), .home .sec-contact h2:not(#x), .rv-head h2:not(#x), .home .sec-proof .section-heading h2:not(#x) { font-size: clamp(1.7rem, 3vw, 2.5rem) !important; line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+section.s :is(.vm-card, .svc-cta) h2:not(#x) { font-size: 1.35rem !important; }
+.s3-copy h3:not(#x), .product-explorer .preview-caption strong:not(#x) { font-size: clamp(1.5rem, 2.3vw, 2rem); letter-spacing: -.025em; font-weight: 800; }
+.both-card h3:not(#x), .svc-group-title:not(#x) { font-size: 1.35rem; font-weight: 700; }
+.hl h3:not(#x), .svc-card h3:not(#x), .proof-item strong:not(#x), .box h3:not(#x), .card h3:not(#x) { font-size: 1.05rem !important; letter-spacing: -.01em; font-weight: 700; }
+.home .hero p.lead:not(#x), .page-hero p:not(#x), .s3-copy p, .sub, .vm-card p:not(#x), .product-explorer .preview-caption div > span:not(#x) { font-size: 1rem; }
+.pstage-tag:not(#x) { font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
+.hl p, .svc-card p, .card p, .proof-item span:not(.proof-ic), .both-card li, .feat li { font-size: .93rem; }
+.site-header .header-nav a, .site-header .nav-dd-btn, .site-header .header-call { font-size: .92rem; }
+html .btn:not(#x), .site-header .header-demo:not(#x) { font-size: .92rem; font-weight: 700; }
+
+/* Shorter pages */
+.home .proof-strip:not(#x) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home section.sec-3d:not(#x) { padding-top: 40px !important; }
+details.box { margin-bottom: 8px; } .all-feat .feat { margin-top: 14px; }
+@media (max-width: 760px) { .home .proof-strip:not(#x) { grid-template-columns: 1fr; } }
+h1, h2 { word-spacing: .08em; }
+@media (min-width: 901px) { body:not(.home) .sec-contact > .wrap { max-width: 1340px; } }
+@media (max-width: 760px) { .home .sec-contact .contacts a:last-child:nth-child(odd) { grid-column: 1 / -1; } }

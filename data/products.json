@@ -27,9 +27,9 @@
       "artwork": "",
       "artwork_type": "illustration",
       "screenshots": [],
-      "overview": "A web app where many schools each get their own private space for students, staff, parents, attendance, timetables, homework, quizzes, exams, fees, messaging and more. School data is kept separate with Postgres row-level security.",
+      "overview": "A web app where many schools each get their own private space for students, staff, parents, attendance, timetables, homework, quizzes, exams, fees, messaging and more. Each school's data is kept separate from every other school's.",
       "features": [
-        "Separate private space for every school, with Postgres row-level security",
+        "A separate, private space for every school",
         "Roles: platform admin, school admin, teacher, accountant, parent and student",
         "Attendance, timetables, calendar and substitutions",
         "Homework, quizzes, lesson plans and syllabus tracking",
@@ -49,7 +49,7 @@
         "Audit log, backups and data checks",
         "Works as an installable app; attendance can be marked offline"
       ],
-      "requirements": "Web: any modern browser.",
+      "requirements": "Any modern web browser.",
       "app_url": "",
       "download_url": "",
       "demo_url": "",
@@ -60,7 +60,7 @@
         },
         {
           "q": "Which devices and platforms does VidyaOne support?",
-          "a": "VidyaOne is available on Web and Mobile. Web: any modern browser."
+          "a": "VidyaOne is available on web and mobile. On the web, it works in any modern browser."
         },
         {
           "q": "Does VidyaOne work with WhatsApp, Razorpay and offline?",
@@ -409,14 +409,14 @@
       "industries": [
         "Retail"
       ],
-      "logo": "/assets/products/invoicely/logo.png",
+      "logo": "/assets/products/invoicely/logo.webp",
       "artwork": "/assets/products/invoicely/invoice-preview.svg",
       "artwork_type": "illustration",
       "screenshots": [],
       "overview": "Billing and stock software where every shop's bills, stock and settings are stored by shop. A super admin creates shops, and each shop signs in to its own data only.",
       "features": [
         "Dashboard, new bill, bills list, customers, stock and reports",
-        "Invoice view with PDF generated in the browser",
+        "Invoice view with a ready-made PDF",
         "Share invoices on WhatsApp",
         "Record payments against a bill and track customer dues",
         "Stock import from an Excel register",
@@ -428,7 +428,7 @@
         "Super admin creates shops and resets passwords",
         "Each shop sees only its own data"
       ],
-      "requirements": "Web: any modern browser.",
+      "requirements": "Any modern web browser.",
       "app_url": "",
       "download_url": "",
       "demo_url": "",
@@ -439,7 +439,7 @@
         },
         {
           "q": "Which devices and platforms does Invoicely support?",
-          "a": "Invoicely is available on Web. Web: any modern browser."
+          "a": "Invoicely works in any modern web browser."
         },
         {
           "q": "Does Invoicely work with WhatsApp and GST?",
@@ -522,7 +522,7 @@
         [
           "🧾",
           "Quick GST billing",
-          "New bill screen with PDF invoices generated in the browser."
+          "New bill screen with ready-made PDF invoices."
         ],
         [
           "📦",
@@ -548,7 +548,7 @@
           "caption": "Quick GST billing",
           "points": [
             "Itemised bill with tax",
-            "PDF generated in the browser",
+            "PDF invoice made for you",
             "Bill number in your own format"
           ],
           "data": {
@@ -804,7 +804,7 @@
               ],
               [
                 "Bill format",
-                "{PREFIX}-{SEQ}"
+                "INV-0001"
               ],
               [
                 "Default tax",
@@ -835,7 +835,7 @@
       "industries": [
         "Vehicle dealerships"
       ],
-      "logo": "/assets/products/motorkatha/logo.png",
+      "logo": "/assets/products/motorkatha/logo.webp",
       "artwork": "",
       "artwork_type": "illustration",
       "screenshots": [],
@@ -856,12 +856,12 @@
         "Daybook with cash closing, cash book and offers",
         "Customer feedback with ratings",
         "Reports, sales analysis, team performance and leaderboard",
-        "Multi-branch access and roles; separate database per showroom",
+        "Multi-branch access and roles; each showroom's data kept separate",
         "Branded PDF, Word and print documents; Excel, PDF and CSV exports",
         "English, Hindi, Kannada, Tamil, Malayalam and Telugu",
         "Audit log and JSON backup/restore"
       ],
-      "requirements": "Runs as a Node.js server (Node 22.13 or newer) with a SQLite database; used from a browser.",
+      "requirements": "Any modern web browser.",
       "pricing_info": "Plans: Silver (sales, service, billing and spares for one showroom), Gold (adds finance & EMI, cash book, offers, up to 3 branches, exports and bulk WhatsApp) and Premium (everything, plus reports, team performance and the audit log). Prices are not published here.",
       "app_url": "",
       "download_url": "",
@@ -873,7 +873,7 @@
         },
         {
           "q": "Which devices and platforms does MotorKatha support?",
-          "a": "MotorKatha is available on Web. Runs as a Node.js server (Node 22.13 or newer) with a SQLite database; used from a browser."
+          "a": "MotorKatha works in any modern web browser."
         },
         {
           "q": "Does MotorKatha work with GST?",
@@ -1258,7 +1258,7 @@
       "artwork": "/assets/products/kadai/checkout-preview.svg",
       "artwork_type": "illustration",
       "screenshots": [],
-      "overview": "Billing, stock and grocery management for supermarkets and shops with many branches. One installation serves many shops; each shop has its own owner, managers, cashiers and branches.",
+      "overview": "Billing, stock and grocery management for supermarkets and shops with many branches. One system covers many shops; each shop has its own owner, managers, cashiers and branches.",
       "features": [
         "Billing with GST rates and HSN codes; PDF invoices",
         "Camera barcode scanning and quick item lookup",
@@ -1280,7 +1280,7 @@
         "Daily automatic backups; sample catalogues to get started",
         "Login lockout and per-shop data isolation"
       ],
-      "requirements": "Any modern browser (Chrome or Edge recommended), served over HTTPS.",
+      "requirements": "Any modern browser (Chrome or Edge recommended).",
       "app_url": "",
       "download_url": "",
       "demo_url": "",
@@ -1291,7 +1291,7 @@
         },
         {
           "q": "Which devices and platforms does Kadai support?",
-          "a": "Kadai is available on Web and PWA. Any modern browser (Chrome or Edge recommended), served over HTTPS."
+          "a": "Kadai works in any modern browser (Chrome or Edge recommended), and you can install it like an app."
         },
         {
           "q": "Does Kadai work with WhatsApp, GST and offline?",
@@ -1389,7 +1389,7 @@
         [
           "🏬",
           "Many shops & branches",
-          "One installation serves many shops, each with its own team."
+          "One system covers many shops, each with its own team."
         ]
       ],
       "screens": [
@@ -1718,15 +1718,16 @@
       "industries": [
         "Sports venues"
       ],
-      "logo": "/assets/products/arenabook/logo.png",
-      "artwork": "/assets/products/arenabook/feature-graphic.png",
+      "logo": "/assets/products/arenabook/logo.webp",
+      "share_image": "/assets/products/arenabook/feature-graphic.png",
+      "artwork": "/assets/products/arenabook/feature-graphic.webp",
       "artwork_type": "promotional",
       "screenshots": [],
       "overview": "A turf booking app where players browse turfs, pick hourly slots and pay online or at the venue, while owners and admins manage turfs, bookings, payments and reports.",
       "features": [
         "Browse and search turfs by name, area and sport; sort by name, rating, price or distance",
         "Live availability; booked and past slots greyed out",
-        "Double booking prevented on the server, even for simultaneous requests",
+        "No double bookings, even when two people book at the same moment",
         "Multi-hour bookings (consecutive slots) and weekly bookings up to 8 weeks",
         "Pay online (UPI, cards, netbanking, wallets via Razorpay) or pay at the venue",
         "Automatic refunds on cancellation of paid bookings, with per-turf cancellation policy",
@@ -1740,10 +1741,10 @@
         "Turf management with up to 6 photos each, hours, amenities and map position",
         "Walk-in bookings and blocked hours for repairs or events",
         "Turf owner accounts with earnings, commission and settlements",
-        "Activity log and daily database backups",
+        "Activity log and daily backups",
         "Android, iOS and web from one codebase"
       ],
-      "requirements": "Built with React Native (Expo) and a Node.js API.",
+      "requirements": "An Android phone, iPhone or web browser.",
       "app_url": "",
       "download_url": "",
       "demo_url": "",
@@ -1754,7 +1755,7 @@
         },
         {
           "q": "Which devices and platforms does ArenaBook support?",
-          "a": "ArenaBook is available on Android, iOS and Web. Built with React Native (Expo) and a Node.js API."
+          "a": "ArenaBook is available on Android, iPhone and the web."
         },
         {
           "q": "Does ArenaBook work with Razorpay and UPI?",
@@ -1837,7 +1838,7 @@
         [
           "📅",
           "Live slot booking",
-          "Booked and past slots are greyed out; double booking is blocked on the server."
+          "Booked and past slots are greyed out; double bookings are blocked."
         ],
         [
           "💳",
@@ -2107,7 +2108,7 @@
       "industries": [
         "Gyms and fitness studios"
       ],
-      "logo": "/assets/products/zenfit/logo.png",
+      "logo": "/assets/products/zenfit/logo.webp",
       "artwork": "",
       "artwork_type": "illustration",
       "screenshots": [],
@@ -2134,7 +2135,7 @@
         "Light and dark themes, six languages; Android, iPhone and web",
         "Audit log and data export"
       ],
-      "requirements": "Android, iPhone or web browser.",
+      "requirements": "An Android phone, iPhone or web browser.",
       "app_url": "",
       "download_url": "",
       "demo_url": "",
@@ -2145,7 +2146,7 @@
         },
         {
           "q": "Which devices and platforms does Zenfit support?",
-          "a": "Zenfit is available on Android, iOS and Web. Android, iPhone or web browser."
+          "a": "Zenfit is available on Android, iPhone and the web."
         },
         {
           "q": "Does Zenfit work with WhatsApp, UPI and QR?",
@@ -2259,6 +2260,7 @@
           ],
           "data": {
             "caption": "Scan to check in or out",
+            "rows": [["Checked in today", "38"], ["Last check-in", "Member A"]],
             "button": "Share QR"
           }
         },

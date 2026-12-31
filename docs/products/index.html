@@ -1,17 +1,14 @@
 <!doctype html><html lang="en" data-theme="light" data-color="violet"><head><meta charset="utf-8"><script>window.SEYON_STATIC=true</script><script src="/theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Zillion"><meta name="mobile-web-app-capable" content="yes">
-<title>Products | Zillion Software</title><meta name="description" content="Browse every Zillion Software software product by category, status, platform and industry.">
+<title>Products | Zillion Software</title><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://zillionsoftware.com/assets/brand/zillion-share.jpg"><meta name="description" content="Browse every Zillion Software software product by category, status, platform and industry.">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/size.css"><link rel="stylesheet" href="/surfaces.css"><link rel="stylesheet" href="/showcase.css"></head><body>
 <div id="nav"></div>
-<section class="page-hero" data-model="software"><div class="wrap"><span class="eyebrow">Our software</span><h1><span class="hw"><i style="--n:0">Software</i></span> <span class="hw"><i style="--n:1">directory</i></span></h1><p>Search and filter every product by category, status, platform and industry.</p></div></section>
+<section class="page-hero" data-model="software"><div class="wrap"><span class="eyebrow">Our software</span><h1><span class="hw"><i style="--n:0">Software</i></span> <span class="hw"><i style="--n:1">directory</i></span></h1><p>Pick the one made for your business.</p></div></section>
 <section class="s"><div class="wrap">
 <div class="filters">
   <input id="q" type="search" placeholder="Search products…" aria-label="Search">
   <select id="fc" aria-label="Category"><option value="">All categories</option></select>
-  <select id="fs" aria-label="Status"><option value="">All statuses</option></select>
-  <select id="fp" aria-label="Platform"><option value="">All platforms</option></select>
-  <select id="fi" aria-label="Industry"><option value="">All industries</option></select>
 </div>
-<div class="row" style="margin-bottom:18px;align-items:center;gap:12px;flex-wrap:wrap"><label for="so" style="margin:0">Sort</label><select id="so" style="width:auto"><option value="featured">Featured first</option><option value="name">Name A–Z</option><option value="status">Status</option></select><button type="button" id="clearFilters" class="btn" style="padding-block:8px;padding-inline:14px">Clear filters</button><span class="chip" id="count" aria-live="polite"></span></div>
+<p class="sr" id="count" aria-live="polite"></p>
 <div class="grid" id="list"></div></div></section>
 <div id="foot"></div>
 <script src="/icons.js"></script><script src="/app.js"></script><script src="/screens.js"></script>
@@ -19,29 +16,20 @@
 (async()=>{await layout('products');const {products}=await catalog();
 const uniq=a=>[...new Set(a)].sort();
 const fill=(id,vals,lab)=>{document.getElementById(id).insertAdjacentHTML('beforeend',vals.map(v=>`<option value="${esc(v)}">${esc(lab?lab(v):v)}</option>`).join(''))};
-fill('fc',uniq(products.map(p=>p.category)));fill('fs',uniq(products.map(p=>p.status)),s=>(STATUS[s]||[s])[0]);
-fill('fp',uniq(products.flatMap(p=>p.platforms)));fill('fi',uniq(products.flatMap(p=>p.industries||[])));
+fill('fc',uniq(products.map(p=>p.category)));
 const params=new URLSearchParams(location.search);if(params.get('category'))fc.value=params.get('category');
-const rank={live:0,public_beta:1,private_beta:2,coming_soon:3,in_development:4,draft:5,deprecated:6};
 function render(){const q=document.getElementById('q').value.toLowerCase();
-let r=products.filter(p=>(!q||(p.name+p.tagline+p.overview).toLowerCase().includes(q))&&(!fc.value||p.category===fc.value)&&(!fs.value||p.status===fs.value)&&(!fp.value||p.platforms.includes(fp.value))&&(!fi.value||(p.industries||[]).includes(fi.value)));
-const s=so.value;r.sort((a,b)=>s==='name'?a.name.localeCompare(b.name):s==='status'?rank[a.status]-rank[b.status]:(b.featured-a.featured)||a.name.localeCompare(b.name));
+let r=products.filter(p=>(!q||(p.name+p.tagline+p.overview+(p.industries||[]).join(' ')).toLowerCase().includes(q))&&(!fc.value||p.category===fc.value));
+r.sort((a,b)=>(b.featured-a.featured)||a.name.localeCompare(b.name));
 count.textContent=r.length+' product'+(r.length===1?'':'s');
 list.innerHTML=r.length?r.map(card).join(''):'<div class="empty" style="grid-column:1/-1">No products match these filters.</div>';
 if (window.seyonAnalytics) {
   window.seyonAnalytics.track('product_search', {
     query: q,
     category: fc.value || null,
-    status: fs.value || null,
-    platform: fp.value || null,
-    industry: fi.value || null,
     results: r.length
   });
 }}
-['q','fc','fs','fp','fi','so'].forEach(i=>document.getElementById(i).addEventListener('input',render));
-document.getElementById('clearFilters').addEventListener('click',()=>{
-  ['q','fc','fs','fp','fi','so'].forEach((id)=>{const el=document.getElementById(id); if (el.tagName === 'SELECT') el.value=''; else el.value='';});
-  render();
-});
+['q','fc'].forEach(i=>document.getElementById(i).addEventListener('input',render));
 render();})();
 </script></body></html>

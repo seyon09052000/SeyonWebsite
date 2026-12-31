@@ -36,7 +36,8 @@
     const { products } = await catalog();
     const type = TITLES[opts.type] ? opts.type : 'demo';
     const [title, sub, cta] = TITLES[type];
-    const prod = products.find((p) => p.slug === opts.product);
+    const here = (location.pathname.match(/\/products\/([^/]+)/) || [])[1];   // on a product page, start with that product
+    const prod = products.find((p) => p.slug === (opts.product || here));
     lastFocus = document.activeElement;
     root = document.createElement('div'); root.className = 'eq';
     root.innerHTML = `<div class="eq-card" role="dialog" aria-modal="true" aria-labelledby="eq-t">

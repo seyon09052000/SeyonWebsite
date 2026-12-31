@@ -29,11 +29,13 @@
     const box = document.getElementById('reviewList'); if (!box) return;
     const { products } = await catalog(), reviews = await loadReviews(), filter = document.getElementById('reviewFilter'), summary = document.getElementById('reviewSummary');
     const invite = document.getElementById('reviewInvite');
-    invite.innerHTML = `<h3>${reviews.length ? 'Using something from us?' : 'Be the first to review us.'}</h3><p>${reviews.length ? 'Tell other owners how it is going.' : 'We only publish words from real customers, so this space is waiting for yours.'}</p><fieldset><legend>How is it going so far?</legend>${pickHTML('rv-quick', 0)}</fieldset><button type="button" class="btn primary" data-review="">Write a review</button> <button type="button" class="btn" data-share-review>Share review link</button><span class="rv-shared" role="status"></span>`;
+    invite.innerHTML = `<h3>${reviews.length ? 'Using something from us?' : 'Be the first to review us.'}</h3><p>${reviews.length ? 'Tell other owners how it is going.' : 'We only publish words from real customers.'}</p><fieldset><legend>How is it going so far?</legend>${pickHTML('rv-quick', 0)}</fieldset><button type="button" class="btn primary" data-review="">Write a review</button> <button type="button" class="btn" data-share-review>Share review link</button><span class="rv-shared" role="status"></span>`;
     invite.addEventListener('change', (e) => openReview({ rating: +e.target.value }));
-    if (!reviews.length) { box.hidden = filter.hidden = true; document.getElementById('reviews').classList.add('rv-none'); return; }
+    // under three reviews the invitation is one slim strip, and there is no average yet
+    const sec = document.getElementById('reviews'); sec.classList.toggle('rv-none', !reviews.length); sec.classList.toggle('rv-few', reviews.length < 3);
+    if (!reviews.length) { box.hidden = filter.hidden = true; return; }
     const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
-    summary.innerHTML = `<b>${avg.toFixed(1)}</b><span>${stars(Math.round(avg))}<small>from ${reviews.length} customer review${reviews.length > 1 ? 's' : ''}</small></span>`;
+    if (reviews.length >= 3) summary.innerHTML = `<b>${avg.toFixed(1)}</b><span>${stars(Math.round(avg))}<small>from ${reviews.length} customer review${reviews.length > 1 ? 's' : ''}</small></span>`;
     const areas = Object.keys(AREAS).filter((a) => reviews.some((r) => areaOf(r) === a)); let cur = 'all';
     const draw = () => {
       filter.innerHTML = [['all', 'All'], ...areas.map((a) => [a, AREAS[a]])].map(([k, t]) => `<button type="button" class="chipbtn ${k === cur ? 'on' : ''}" data-k="${k}" aria-pressed="${k === cur}">${t}</button>`).join('');

@@ -26,7 +26,8 @@ function initProductExplorer(products) {
     return;
   }
 
-  let selected = 0;
+  let selected = 0, turning = null;
+  motionToggle.before(spinButton(() => { if (turning) turning.around(); }));
   featuredProducts.innerHTML = products.map((product, index) => `
     <a class="featured-product" href="/products/${esc(product.slug)}"
       style="--n:${index};--product-accent:${esc(product.accent || '#6366f1')}">
@@ -51,7 +52,7 @@ function initProductExplorer(products) {
       ? `<img class="product-artwork" src="${esc(product.artwork)}" alt="${esc(productArtworkAlt(product))}" decoding="async">`
       : previewScreen && typeof screenHTML === 'function' ? screenHTML(product, previewScreen) : mock(product, true);
     const ring = product.screens && product.screens.length > 2 && typeof startShowcase === 'function';
-    if (ring) { preview.innerHTML = showcaseHTML(product); startShowcase(preview, product, { every: 3000 }); }
+    if (ring) { preview.innerHTML = showcaseHTML(product); turning = startShowcase(preview, product, { every: 3000 }); }
     else preview.innerHTML = `<div class="preview-window ${product.frame === 'phone' ? 'mobile-preview' : ''}">
       <div class="preview-brand"><span class="preview-mark">${productLogoMarkup(product)}</span>
         <strong>${esc(product.name)}</strong><span>${esc(product.category)}</span></div>
@@ -61,6 +62,7 @@ function initProductExplorer(products) {
     link.href = '/products/' + product.slug;
     link.innerHTML = `Explore ${esc(product.name)} <span aria-hidden="true">↗</span>`;
     link.setAttribute('aria-label', 'View ' + product.name);
+    window.zsChosen = product.slug; dispatchEvent(new CustomEvent('zs:chosen', { detail: product.slug }));   // the 3D trays press this product's key (stage.js)
     switcher.querySelectorAll('button').forEach((button, buttonIndex) => {
       button.setAttribute('aria-pressed', String(buttonIndex === selected));
     });

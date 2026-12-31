@@ -6,7 +6,7 @@ import {
   ShaderMaterial, Points, TubeGeometry, Curve, HemisphereLight, DirectionalLight, PointLight, Color, Object3D, Raycaster, Vector2, Vector3, PCFShadowMap, ShadowMaterial, AdditiveBlending
 } from 'three';
 
-const FONT = '"DM Sans", "Segoe UI", Arial, sans-serif';
+const FONT = '"Sora", "Segoe UI", Arial, sans-serif';
 const ease = (from, to, rate, dt) => from + (to - from) * (1 - Math.exp(-rate * dt));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -238,7 +238,7 @@ function logo({ products, redraw }) {
 }
 
 /* ---------- The stage ---------- */
-export function mountStage({ canvas, products, sharp = 2, start = 'software', onHover, onOpen, calm }) {
+export function mountStage({ canvas, products, sharp = 2, start = 'software', onHover, onOpen, calm, zoom = 1 }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   const scene = new Scene(), camera = new PerspectiveCamera(30, 1, .1, 60);
@@ -253,7 +253,7 @@ export function mountStage({ canvas, products, sharp = 2, start = 'software', on
   const recolour = () => { const css = getComputedStyle(document.documentElement), get = (n, d) => css.getPropertyValue(n).trim() || d; mats.board.color.set(get('--solid', '#3b35e6')); const a = get('--st-accent', '#a9b4ff'); mats.node.color.set(a); mats.node.emissive.set(get('--solid', '#3b35e6')); mats.wire.color.set(a); mats.spark.color.set('#fff').lerp(new Color(a), .35); glow.color.set(get('--violet', '#7436f5')); Object.values(mods).forEach((m) => m.recolour && m.recolour()); redraw(); };
 
   const make = { software, ai, hardware, ribbon, chat, home, logo }, mods = {};
-  let name = '', now = null, old = null, frame = 0, last = 0, clock = 1.2, visible = false, paused = !!calm, hot = null, spin = 0, spinTo = 0, lean = 0, leanTo = 0, grab = null, dead = false;
+  let name = '', now = null, old = null, frame = 0, last = 0, clock = 1.2, visible = false, paused = !!calm, hot = null, chosen = null, spin = 0, spinTo = 0, lean = 0, leanTo = 0, tip = 0, tipTo = 0, round = 0, grab = null, dead = false;
   const ctx = { products, tint: (k) => mats[k], tone: (n, d) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d, redraw: () => redraw() };
   function redraw() { if (!frame && visible && !dead) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function show(next) {
@@ -261,32 +261,35 @@ export function mountStage({ canvas, products, sharp = 2, start = 'software', on
     if (!mods[next]) { mods[next] = make[next](ctx); mods[next].k = 0; scene.add(mods[next].root); }
     if (old && old !== mods[next]) old.root.visible = false;
     old = now; now = mods[next]; now.root.visible = true; now.k = paused || !old ? now.k : 0; if (paused) { now.k = 1; if (old) { old.root.visible = false; old = null; } }
-    now.enter && now.enter(); spinTo = spin = 0; redraw();
+    now.enter && now.enter(); spinTo = spin = tipTo = tip = round = 0; redraw();
   }
-  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 800 ? 1.75 : sharp)); renderer.setSize(w, h, false); camera.aspect = w / h; const d = clamp(15.2 / Math.min(camera.aspect / 1.16, 1), 15.2, 27); camera.position.set(0, d * .5, d * .87); camera.lookAt(0, .45, 0); camera.updateProjectionMatrix(); redraw(); }
-  function place(m, k, away) { const e = 1 - Math.pow(1 - k, 3), s = .72 + .28 * e; m.root.scale.setScalar(Math.max(.001, away ? 1 - e : s * (k > 0 ? 1 : 0))); m.root.position.y = m.lift + (m === mods.ai ? .55 : 0) + (away ? -e * 1.2 : (1 - e) * 1.6); if (m.side) { m.root.position.x = Math.min(m.side, camera.aspect * 1.72); m.pad.scale.setScalar(1.12 * clamp(camera.aspect / 2.45, .6, 1)); } const yaw = spin + (away ? e : e - 1) * 1.1 + Math.sin(clock * .45) * .17; if (m.pad) { m.pad.rotation.y = yaw; m.root.rotation.y = m.yaw; } else m.root.rotation.y = m.yaw + yaw; m.root.rotation.x = (m === mods.ai ? -.46 : m.tilt || 0) + lean; }
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 800 ? 1.75 : sharp)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.zoom = zoom; const d = clamp(15.2 / Math.min(camera.aspect / 1.16, 1), 15.2, 27); camera.position.set(0, d * .5, d * .87); camera.lookAt(0, .45, 0); camera.updateProjectionMatrix(); redraw(); }
+  function place(m, k, away) { const e = 1 - Math.pow(1 - k, 3), s = .72 + .28 * e; m.root.scale.setScalar(Math.max(.001, away ? 1 - e : s * (k > 0 ? 1 : 0))); m.root.position.y = m.lift + (m === mods.ai ? .55 : 0) + (away ? -e * 1.2 : (1 - e) * 1.6); if (m.side) { m.root.position.x = Math.min(m.side, camera.aspect * 1.72); m.pad.scale.setScalar(1.12 * clamp(camera.aspect / 2.45, .6, 1)); } const yaw = spin + turned() + (away ? e : e - 1) * 1.1 + Math.sin(clock * .45) * .17; if (m.pad) { m.pad.rotation.x = tip; m.pad.rotation.y = yaw; m.root.rotation.y = m.yaw; } else m.root.rotation.y = m.yaw + yaw; m.root.rotation.x = (m === mods.ai ? -.46 : m.tilt || 0) + lean + (m.pad ? 0 : tip); }
+  // one full turn, slow at both ends
+  const turned = () => round * round * (3 - 2 * round) * Math.PI * 2;
   function tick(ts) {
     frame = 0; const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; if (!paused) clock += dt;
-    spin = ease(spin, spinTo, 9, dt); lean = ease(lean, leanTo, 6, dt);
-    if (now) { now.k = paused ? 1 : Math.min(1, now.k + dt / 1.05); place(now, now.k); now.update(clock, dt, hot, paused); floor.position.y = now === mods.ai ? -2.6 : now.lift - .02; glow.intensity = now.pad ? 0 : 60; floor.visible = now !== mods.ai && !now.floorless; }
+    spin = ease(spin, spinTo, 9, dt); lean = ease(lean, leanTo, 6, dt); tip = ease(tip, tipTo, 9, dt); if (round) { round += dt / 2.4; if (round >= 1) round = 0; }
+    if (now) { now.k = paused ? 1 : Math.min(1, now.k + dt / 1.05); place(now, now.k); now.update(clock, dt, hot || chosen, paused); floor.position.y = now === mods.ai ? -2.6 : now.lift - .02; glow.intensity = now.pad ? 0 : 60; floor.visible = now !== mods.ai && !now.floorless && Math.abs(tip) < .12; }
     if (old) { old.gone = (old.gone || 0) + dt / .45; if (old.gone >= 1) { old.root.visible = false; old.gone = 0; old = null; } else place(old, old.gone, true); }
     renderer.render(scene, camera);
-    const settling = Math.abs(spin - spinTo) > .001 || Math.abs(lean - leanTo) > .001 || (now && now.keys && now.keys.some((k) => Math.abs(k.userData.press - (hot === k ? 1 : 0)) > .01));
+    const settling = round > 0 || Math.abs(tip - tipTo) > .001 || Math.abs(spin - spinTo) > .001 || Math.abs(lean - leanTo) > .001 || (now && now.keys && now.keys.some((k) => Math.abs(k.userData.press - ((hot || chosen) === k ? 1 : 0)) > .01));
     if (visible && (!paused || settling)) frame = requestAnimationFrame(tick);
   }
 
-  // pointer: turn by dragging, press a key by hovering, open a product by clicking it
+  // pointer: turn by dragging (any direction with a mouse; sideways by touch, so the page can still scroll), double-click to set it straight, press a key by hovering, open a product by clicking it
   const ray = new Raycaster(), xy = new Vector2();
   function pick(e) { if (!now || !now.targets) return null; const r = canvas.getBoundingClientRect(); xy.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(xy, camera); const hit = ray.intersectObjects(now.targets, false)[0]; return hit ? hit.object.userData.key : null; }
   function setHot(k) { if (k === hot) return; hot = k; canvas.style.cursor = k ? 'pointer' : ''; onHover && onHover(k ? k.userData.product : null); redraw(); }
-  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; grab = { x: e.clientX, y: e.clientY, from: spinTo, moved: false, id: e.pointerId }; if (e.pointerType !== 'mouse') setHot(pick(e)); });
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; grab = { x: e.clientX, y: e.clientY, from: spinTo, tip: tipTo, moved: false, id: e.pointerId }; if (e.pointerType !== 'mouse') setHot(pick(e)); });
   canvas.addEventListener('pointermove', (e) => {
-    if (grab) { const dx = e.clientX - grab.x; if (!grab.moved && Math.abs(dx) > 6) { grab.moved = true; setHot(null); try { canvas.setPointerCapture(grab.id); } catch {} } if (grab.moved) { spinTo = grab.from + dx * .009; redraw(); } return; }
+    if (grab) { const dx = e.clientX - grab.x, dy = e.pointerType === 'touch' ? 0 : e.clientY - grab.y; if (!grab.moved && Math.hypot(dx, dy) > 6) { grab.moved = true; setHot(null); try { canvas.setPointerCapture(grab.id); } catch {} } if (grab.moved) { spinTo = grab.from + dx * .009; tipTo = grab.tip + dy * .009; redraw(); } return; }
     if (e.pointerType !== 'mouse') return; setHot(pick(e)); if (!paused) { const r = canvas.getBoundingClientRect(); leanTo = ((e.clientY - r.top) / r.height - .5) * .16; redraw(); }
   });
   const drop = (e) => { const g = grab; grab = null; if (g && !g.moved && e.type === 'pointerup') { const k = pick(e); if (k && onOpen) onOpen(k.userData.product); } if (e.pointerType !== 'mouse') setHot(null); };
   canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
   canvas.addEventListener('pointerleave', () => { if (!grab) { setHot(null); leanTo = 0; redraw(); } });
+  canvas.addEventListener('dblclick', () => { spinTo = Math.round(spinTo / Math.PI / 2) * Math.PI * 2; tipTo = 0; redraw(); });
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; });
   canvas.addEventListener('webglcontextrestored', () => { dead = false; redraw(); });
 
@@ -294,5 +297,8 @@ export function mountStage({ canvas, products, sharp = 2, start = 'software', on
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; redraw(); }).observe(canvas);
   new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-color'] });
   recolour(); show(start); size();
-  return { show, turn(by) { spinTo += by; redraw(); }, press(slug) { setHot((now && now.keys && now.keys.find((k) => k.userData.product.slug === slug)) || null); }, point(x, y) { if (now && now.point && !paused) { now.point(x, y); redraw(); } }, pause(on) { paused = on; redraw(); } };
+  return { show, turn(by) { spinTo += by; redraw(); }, press(slug) { setHot((now && now.keys && now.keys.find((k) => k.userData.product.slug === slug)) || null); }, // keep one product's key down and turn the tray towards it
+    choose(slug) { chosen = (now && now.keys && now.keys.find((k) => k.userData.product.slug === slug)) || null; if (chosen && !grab) { spinTo = Math.round(spinTo / Math.PI / 2) * Math.PI * 2 - chosen.position.x * .16; tipTo = 0; } redraw(); },
+    around() { if (!round) round = .001; redraw(); },
+    point(x, y) { if (now && now.point && !paused) { now.point(x, y); redraw(); } }, pause(on) { paused = on; redraw(); } };
 }

@@ -24,6 +24,10 @@ const pages = fs.readdirSync(OUT).filter((f) => f.endsWith('.html'));
 for (const f of pages) {
   const p = path.join(OUT, f); let s = fs.readFileSync(p, 'utf8');
   if (!s.includes('SEYON_STATIC')) s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + flag);
+  // link previews (WhatsApp and others) do not run scripts and need full addresses, so the share tags are written into the page
+  s = s.replace(/(<meta property="og:image" content=")\//, `$1${ORIGIN}/`);
+  if (!s.includes('property="og:image"')) s = s.replace('</title>', `</title><meta property="og:image" content="${ORIGIN}/assets/brand/zillion-share.jpg">`);
+  if (!s.includes('twitter:card')) s = s.replace('</title>', '</title><meta name="twitter:card" content="summary_large_image">');
   fs.writeFileSync(p, s);
 }
 
@@ -45,7 +49,7 @@ for (const p of products) {
     .replace('<link rel="canonical" href="">', () => `<link rel="canonical" href="${ORIGIN}/products/${p.slug}">`)
     .replace('<meta property="og:title" content="">', () => `<meta property="og:title" content="${esc(p.name)}">`)
     .replace('<meta property="og:description" content="">', () => `<meta property="og:description" content="${esc(p.tagline)}">`)
-    .replace('<meta property="og:image" content="">', () => `<meta property="og:image" content="${ORIGIN}${esc(p.artwork || p.logo)}">`);
+    .replace('<meta property="og:image" content="">', () => `<meta property="og:image" content="${ORIGIN}${esc(p.share_image || '/assets/brand/zillion-share.jpg')}">`);
   write(`products/${p.slug}/index.html`, html);
 }
 // the old VidyaOne address

@@ -14,7 +14,7 @@ function screenHTML(p, s) {
     body = `<div class="mk-slots">${d.slots.map((x) => `<div class="sl ${x[1]}"><b>${esc(x[0])}</b><span>${x[1] === 'free' ? 'Free' : x[1] === 'booked' ? 'Booked' : 'Past'}</span></div>`).join('')}</div><div class="mk-btn">Continue</div>`;
   } else if (s.kind === 'qr') {
     let cells = ''; for (let i = 0; i < 169; i++) { const x = i % 13, y = (i / 13) | 0; const eye = (x < 4 && y < 4) || (x > 8 && y < 4) || (x < 4 && y > 8); cells += `<i class="${eye || ((x * 7 + y * 13 + x * y) % 3 === 0) ? 'on' : ''}"></i>`; }
-    body = `<div class="mk-qr"><div class="qr">${cells}</div><p>${esc(d.caption)}</p></div><div class="mk-btn">${esc(d.button)}</div>`;
+    body = `<div class="mk-qr"><div class="qr">${cells}</div><p>${esc(d.caption)}</p></div>${d.rows ? `<div class="mk-form">${d.rows.map((l) => `<div class="ln"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')}</div>` : ''}<div class="mk-btn">${esc(d.button)}</div>`;
   } else if (s.kind === 'cal') {
     const marks = new Set(d.marks || []); let days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((x) => `<b>${x}</b>`).join('');
     for (let i = 1; i <= 30; i++) days += `<i class="${marks.has(i) ? 'on' : ''}">${i}</i>`;
@@ -33,13 +33,13 @@ function featureTour(p) {
   if (!p.screens || !p.screens.length) return '';
   const id = 'tour-' + p.slug;
   const html = `<section class="s"><div class="wrap"><h2>Feature <span class="gt">tour</span></h2><p class="sub">Drag to turn it, or pick a screen. All illustrations use sample data.</p>
-    <div class="tabs" id="${id}-tabs" role="tablist">${p.screens.map((s, i) => `<button role="tab" class="tab ${i ? '' : 'on'}" data-i="${i}" style="--c:${['#0a84ff', '#34c759', '#ff9f0a', '#ff375f', '#af52de', '#5ac8fa'][i % 6]}">${esc(s.tab)}</button>`).join('')}</div>
+    <div class="tabs" id="${id}-tabs" role="tablist">${p.screens.map((s, i) => `<button role="tab" class="tab ${i ? '' : 'on'}" data-i="${i}" style="--c:var(--product-accent)">${esc(s.tab)}</button>`).join('')}</div>
     <div class="tour" id="${id}-stage"></div></div></section>`;
   setTimeout(() => {
     const stage = document.getElementById(id + '-stage'), tabs = document.getElementById(id + '-tabs'); if (!stage) return;
     const icon = { prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', pause: '<path d="M9 6v12M15 6v12"/>', play: '<path d="M8 5l11 7-11 7z"/>' }, svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg>`;
     stage.classList.add('tour3');
-    stage.innerHTML = `<div class="tour-screen">${showcaseHTML(p)}</div><div><div class="tour-text"></div><div class="p3-tools"><button type="button" data-go="-1" aria-label="Previous screen">${svg('prev')}</button><button type="button" data-go="1" aria-label="Next screen">${svg('next')}</button><button type="button" data-go="0"></button></div></div>`;
+    stage.innerHTML = `<div class="tour-screen">${showcaseHTML(p)}</div><div><div class="tour-text"></div><div class="p3-tools"><button type="button" data-go="-1" aria-label="Previous screen">${svg('prev')}</button><button type="button" data-go="1" aria-label="Next screen">${svg('next')}</button><button type="button" data-go="0"></button><button type="button" class="spin360" data-go="360" aria-label="Turn 360 degrees">${SPIN_INNER}</button></div></div>`;
     const text = stage.querySelector('.tour-text'), toggle = stage.querySelector('[data-go="0"]'); let now = 0;
     const show = (i) => {
       const s = p.screens[i]; now = i;
@@ -52,7 +52,7 @@ function featureTour(p) {
     const label = () => { toggle.innerHTML = svg(ring.paused ? 'play' : 'pause'); toggle.setAttribute('aria-label', ring.paused ? 'Play the tour' : 'Pause the tour'); };
     label();
     tabs.onclick = (e) => { const b = e.target.closest('.tab'); if (b) { ring.pause(true); ring.show(+b.dataset.i); label(); } };
-    toggle.parentElement.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.go, n = p.screens.length; if (d) { ring.pause(true); ring.show((now + d + n) % n); } else ring.pause(!ring.paused); label(); };
+    toggle.parentElement.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.go, n = p.screens.length; if (d === 360) { ring.pause(true); ring.around(); } else if (d) { ring.pause(true); ring.show((now + d + n) % n); } else ring.pause(!ring.paused); label(); };
   }, 0);
   return html;
 }

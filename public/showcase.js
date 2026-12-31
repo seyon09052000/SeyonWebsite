@@ -44,5 +44,18 @@ function startShowcase(root, p, opts = {}) {
   box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
   document.addEventListener('visibilitychange', queue); addEventListener('zs:motion', queue);
   draw();
-  return { show: (i) => { near(i); queue(); }, pause: (v) => { paused = v; queue(); }, get paused() { return paused; } };
+  return { around: () => { ring.classList.add('round'); go(Math.round(pos) + n); setTimeout(() => ring.classList.remove('round'), 2500); queue(); }, show: (i) => { near(i); queue(); }, pause: (v) => { paused = v; queue(); }, get paused() { return paused; } };
+}
+// Product pages: the picture at the top is a solid slab. Drag it any way (sideways by touch), press 360° for a full turn, double-click to set it straight.
+function initSlab() {
+  const turn = document.querySelector('.slab-turn'); if (!turn) return; let x = 0, y = 0, grab = null;
+  const draw = () => { turn.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`; };
+  const slow = (on) => { turn.classList.toggle('round', on); };
+  turn.addEventListener('dragstart', (e) => e.preventDefault());
+  turn.addEventListener('pointerdown', (e) => { if (e.button) return; grab = { px: e.clientX, py: e.clientY, x, y }; slow(false); turn.classList.add('held'); turn.setPointerCapture(e.pointerId); });
+  turn.addEventListener('pointermove', (e) => { if (!grab) return; y = grab.y + (e.clientX - grab.px) * .55; if (e.pointerType !== 'touch') x = grab.x - (e.clientY - grab.py) * .55; draw(); });
+  ['pointerup', 'pointercancel'].forEach((t) => turn.addEventListener(t, () => { grab = null; turn.classList.remove('held'); }));
+  turn.addEventListener('dblclick', () => { slow(true); x = Math.round(x / 360) * 360; y = Math.round(y / 360) * 360; draw(); });
+  const tags = document.querySelector('.stage-tags');
+  tags.before(spinButton(() => { slow(true); y += 360; draw(); dispatchEvent(new Event('zs:around')); }, 'under-slab'));   // the logo block turns with it
 }
