@@ -222,7 +222,7 @@ async function layout(active) {
     </div></div></nav>`;
   document.querySelector('#foot').innerHTML = `<footer class="site-footer"><div class="wrap">
     <div class="footer-top">
-    <nav class="footer-links" aria-label="Footer"><h3>Quick links</h3><a href="/products">All products <span aria-hidden="true">↗</span></a><a href="/services">IT services</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/#reviews">Customer reviews</a>${site.contact_email ? `<a href="mailto:${esc(site.contact_email)}">${esc(site.contact_email)}</a>` : ''}<a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></nav></div>
+    <nav class="footer-links" aria-label="Footer"><h3>Quick links</h3><a href="/products">All products <span aria-hidden="true">↗</span></a><a href="/services">IT services</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/#faq">FAQ</a><a href="/#reviews">Customer reviews</a>${site.contact_email ? `<a href="mailto:${esc(site.contact_email)}">${esc(site.contact_email)}</a>` : ''}<a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></nav></div>
     </div><div class="footer-bottom">
       <a class="footer-signature" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop"><img src="/assets/brand/zillion-light.webp" alt="Zillion Software: Beyond the Impossible"></span></a>
       <a class="footer-partner" href="/services"><span>Hardware partner</span><img class="partner-logo" src="/assets/brand/lapuptech.webp" alt="${esc(site.partner)}" width="570" height="503" loading="lazy"></a>

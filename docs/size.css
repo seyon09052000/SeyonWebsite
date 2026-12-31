@@ -77,3 +77,15 @@ details.box { margin-bottom: 8px; } .all-feat .feat { margin-top: 14px; }
 h1, h2 { word-spacing: .08em; }
 @media (min-width: 901px) { body:not(.home) .sec-contact > .wrap { max-width: 1340px; } }
 @media (max-width: 760px) { .home .sec-contact .contacts a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* Home: contact details in the top section, and the questions */
+.hero-contact { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.hero-contact a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #fff; text-decoration: none; } .hero-contact a[hidden] { display: none; }
+.hero-contact svg { flex: none; width: 42px; height: 42px; padding: 10px; border-radius: 13px; background: rgba(255, 255, 255, .13); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: background .3s; }
+.hero-contact #hcWa svg { background: #12813a; } .hero-contact a:hover svg { background: var(--brand); }
+.hero-contact small { display: block; color: rgba(255, 255, 255, .74); font-size: .82rem; line-height: 1.35; } .hero-contact b { display: block; font-size: 1.05rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.hero-contact a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+#faq { scroll-margin-top: 84px; } .home .sec-faq:not(#x) { padding-bottom: 32px !important; }
+.sec-faq h2 { margin-bottom: 26px; } .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; align-items: start; } .faq-list details.box { margin: 0; } .faq-list p { margin: 10px 0 2px; color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) { .faq-list { grid-template-columns: 1fr; } .hero-contact { gap: 12px 22px; } }
+@media (max-width: 430px) { .hero-contact #hcMail b { font-size: 3.55vw; white-space: nowrap; } }
