@@ -89,3 +89,13 @@ h1, h2 { word-spacing: .08em; }
 .sec-faq h2 { margin-bottom: 26px; } .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; align-items: start; } .faq-list details.box { margin: 0; } .faq-list p { margin: 10px 0 2px; color: var(--muted); font-size: .95rem; }
 @media (max-width: 760px) { .faq-list { grid-template-columns: 1fr; } .hero-contact { gap: 12px 22px; } }
 @media (max-width: 430px) { .hero-contact #hcMail b { font-size: 3.55vw; white-space: nowrap; } }
+.both-zillion:not(#x) { display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 8px 12px; } .both-zillion .logo-crop { --w: 150px; }
+:root body.home section.sec-proof:not(#x):not(#y) { background: var(--bg); }
+:root body.home section.sec-faq:not(#x):not(#y) { background: linear-gradient(180deg, var(--soft-bg), var(--band)); padding-bottom: 64px !important; }
+
+/* Seven products */
+.find-head :is(h2, p):not(#x) { text-align: left; } .find-head h2:not(#x) { margin: 0 0 10px; } .find-head p:not(#x) { margin: 0; }
+@media (min-width: 1001px) { .home .hero .featured-grid:not(#x) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .home #productSwitcher.product-switcher:not(#x) { grid-template-columns: repeat(7, minmax(0, 1fr)); } .home .biz-tab { padding-inline: 14px; } }
+@media (min-width: 621px) and (max-width: 1000px) { .home #productSwitcher.product-switcher:not(#x) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .home .biz-tab:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 1000px) { .home .has-keypad .featured-product:last-child:nth-child(3n+1) { grid-column: 2; } }

@@ -26,7 +26,8 @@ const PRODUCT_ART_SCREENS = {
   motorkatha: 'kanban',
   kadai: 'form',
   arenabook: 'slots',
-  zenfit: 'qr'
+  zenfit: 'qr',
+  zilliontrip: 'kanban'
 };
 
 let _catalog;
@@ -125,7 +126,7 @@ const serviceMenuHTML = () => `<div class="mega" id="svcMenu" role="region" aria
 // Dropdown panels for Products, About and Contact (simple details at a glance).
 const productMenuHTML = (products) => `<div class="mega" id="menu-products" role="region" aria-label="Products"><div class="wrap mega-inner">
   <div class="mega-grid mega-grid-3">${products.map((p) => `<a class="mega-item" href="/products/${esc(p.slug)}"><span class="mega-ic mega-logo">${productLogoMarkup(p)}</span><span><b>${esc(p.name)}</b><small>${esc(p.summary || p.tagline)}</small></span></a>`).join('')}</div>
-  <div class="mega-foot"><span>${products.length} products for schools, shops, showrooms, gyms and sports venues</span><span class="mega-links"><a href="/products">Browse all products</a><a href="/#find">Find the right one ↗</a></span></div>
+  <div class="mega-foot"><span>${products.length} products for schools, shops, showrooms, gyms, sports venues and travel operators</span><span class="mega-links"><a href="/products">Browse all products</a><a href="/#find">Find the right one ↗</a></span></div>
 </div></div>`;
 const ABOUT_MENU = [
   ['🏢', 'Who we are', 'What we build and why.', '/about'],

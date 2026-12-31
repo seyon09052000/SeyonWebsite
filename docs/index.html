@@ -64,17 +64,10 @@
 
 <section class="s sec-both" id="both" aria-labelledby="bothHeading"><div class="wrap"><div class="section-heading"><div><h2 id="bothHeading">Software and hardware, from one team</h2></div></div>
   <div class="both-grid">
-    <article class="both-card both-sw"><span class="both-ic" aria-hidden="true">🧠</span><h3>Software</h3><ul><li>School management</li><li>Shop and supermarket billing</li><li>Showroom and dealership management</li><li>Turf bookings and gym memberships</li></ul><a class="both-link" href="/products">Explore our software <span aria-hidden="true">→</span></a></article>
+    <article class="both-card both-sw"><span class="both-top"><span class="both-ic" aria-hidden="true">🧠</span><span class="both-partner both-zillion"><span class="logo-crop"><img src="/assets/brand/zillion.webp" alt="Zillion Software" loading="lazy"></span></span></span><h3>Software</h3><ul><li>School management</li><li>Shop and supermarket billing</li><li>Showroom and dealership management</li><li>Turf, gym and travel management</li></ul><a class="both-link" href="/products">Explore our software <span aria-hidden="true">→</span></a></article>
     <div class="both-plus" aria-hidden="true">+</div>
     <article class="both-card both-hw"><span class="both-top"><span class="both-ic" aria-hidden="true">🖥️</span><img class="both-partner" src="/assets/brand/lapuptech.webp" alt="LapupTech, our hardware partner" width="570" height="503" loading="lazy"></span><h3>Hardware and IT</h3><ul><li>New and refurbished laptops and desktops</li><li>Custom gaming PCs and workstations</li><li>Repair, servicing and spare parts</li><li>Doorstep service and remote support</li></ul><a class="both-link" href="/services">Explore hardware and services <span aria-hidden="true">→</span></a></article>
   </div>
-  </div></section>
-
-<section class="s sec-3d" id="in-3d" aria-labelledby="stageHeading"><h2 class="sr" id="stageHeading">AI and hardware in 3D</h2>
-  <div class="s3" id="stage3d"><canvas aria-hidden="true"></canvas>
-    <div class="s3-side"><div class="s3-tabs" role="tablist" aria-label="3D models"><button type="button" role="tab" id="s3-ai" data-mod="ai" aria-controls="s3-panel">AI</button><button type="button" role="tab" id="s3-hardware" data-mod="hardware" aria-controls="s3-panel">Hardware</button></div>
-      <div class="s3-copy" id="s3-panel" role="tabpanel"></div></div>
-    <div class="s3-foot"><p class="s3-hint"></p><div class="s3-tools"><button type="button" class="turn" data-s3="left" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button type="button" class="turn" data-s3="right" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><button type="button" data-s3="pause" aria-label="Pause 3D motion"></button></div></div>
   </div></section>
 
 <section class="s alt sec-proof" aria-labelledby="proofHeading"><div class="wrap">
@@ -89,7 +82,7 @@
 <section class="s sec-faq" id="faq" aria-labelledby="faqHeading"><div class="wrap">
   <h2 id="faqHeading">Frequently asked questions</h2>
   <div class="faq-list">
-    <details class="box"><summary><b>Who is your software for?</b></summary><p>Schools, shops and supermarkets, vehicle showrooms, sports venues and gyms. Each has its own product.</p></details>
+    <details class="box"><summary><b>Who is your software for?</b></summary><p>Schools, shops and supermarkets, vehicle showrooms, sports venues, gyms and travel operators. Each has its own product.</p></details>
     <details class="box"><summary><b>Can I see it before I decide?</b></summary><p>Yes. Book a free demo and we will walk you through it using your own business as the example.</p></details>
     <details class="box"><summary><b>Does it work on a phone?</b></summary><p>Every product works on the web. Some also have mobile apps; each product page lists where it runs.</p></details>
     <details class="box"><summary><b>Do you also sell and repair computers?</b></summary><p>Yes. Through our partner LapupTech we supply laptops, desktops, custom PCs and spare parts, and handle repair and servicing.</p></details>
@@ -118,8 +111,8 @@
 <script>
 (async()=>{await layout('home');const {products,site}=await catalog();
 const $=id=>document.getElementById(id);
-$('lead').textContent='For schools, shops, showrooms, gyms and sports venues.';
-initProductExplorer(products);initStage(products,site);initHeroKeypad(products);initPickerTray(products);initReviews();
+$('lead').textContent='For schools, shops, showrooms, gyms, sports venues and travel operators.';
+initProductExplorer(products);initHeroKeypad(products);initReviews();
 const hc=(id,href,text)=>{const a=$(id);a.hidden=!text;a.href=href;a.querySelector('b').textContent=text||''};hc('hcCall',telHref(site.whatsapp_display),site.whatsapp_display);hc('hcWa',waLink(site,'Hello, I would like to know more about your software products.'),site.whatsapp_display);hc('hcMail','mailto:'+site.contact_email,site.contact_email);
 $('contacts').innerHTML=site.contacts.map(c=>`<a href="${telHref(c.phone)}"><span>${esc(c.name)}</span><b>${esc(c.phone)}</b></a>`).join('');
 const w=waLink(site,'Hello, I would like to know more about your software products.');$('waMain').href=w;$('waNum').textContent=site.whatsapp_display;$('callMain').href=telHref(site.whatsapp_display);$('callNum').textContent=site.whatsapp_display;

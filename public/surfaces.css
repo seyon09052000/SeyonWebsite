@@ -108,8 +108,6 @@
 :root :is(.btn.primary[data-enquiry=demo], .header-demo):not(#x):not(#y) span { color: inherit !important; }
 
 /* ---------- Business picker: heading beside the small 3D tray ---------- */
-@media (min-width: 1001px) { .find-head:has(.find-tray) { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: center; gap: 32px; margin-bottom: 8px; } .find-head:has(.find-tray) :is(h2, p):not(#x) { text-align: left; margin-inline: 0; } }
-.find-tray { width: 100%; height: 250px; opacity: 0; transition: opacity .8s; touch-action: pan-y; } .find-tray.ready { opacity: 1; }
 /* room under the dark 3D panel, now that the next section is tinted */
 .sec-3d:not(#x) { padding-bottom: 64px; }
 .product-page { --fill: color-mix(in srgb, var(--product-accent) 15%, var(--card)); }

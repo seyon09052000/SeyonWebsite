@@ -292,7 +292,7 @@ input, select, textarea { background-color: var(--soft-bg); border: 0; border-ra
 .product-symbol img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .card .clogo, .mega .mega-logo { padding: 0 !important; overflow: hidden; border-radius: 23%; }
 :is(.card .clogo, .mega .mega-logo, .phead-mark, .preview-mark) .product-symbol img { padding: 5px; max-width: none; max-height: none; }
-:is(.card .clogo, .mega .mega-logo, .phead-mark, .preview-mark) .product-symbol:is([data-product=vidyaone], [data-product=kadai], [data-product=motorkatha]) img { padding: 0; }
+:is(.card .clogo, .mega .mega-logo, .phead-mark, .preview-mark) .product-symbol:is([data-product=vidyaone], [data-product=kadai], [data-product=motorkatha], [data-product=zilliontrip]) img { padding: 0; }
 .product-symbol[data-product=motorkatha] img { background: #14187a; }
 :is(.card .clogo, .mega .mega-logo, .phead-mark, .preview-mark) .product-symbol[data-product=invoicely] img { position: absolute; width: 379.31%; height: auto; left: -12.07%; top: -12.07%; padding: 0; }
 :is(.card .clogo, .mega .mega-logo, .phead-mark, .preview-mark) .product-symbol[data-product=zenfit] img { position: absolute; width: 225.99%; height: auto; left: -6.21%; top: -5.65%; padding: 0; }

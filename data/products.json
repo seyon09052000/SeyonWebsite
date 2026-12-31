@@ -4,7 +4,8 @@
     "Education",
     "Retail & Billing",
     "Automotive",
-    "Sports & Fitness"
+    "Sports & Fitness",
+    "Travel & Transport"
   ],
   "products": [
     {
@@ -50,7 +51,7 @@
         "Works as an installable app; attendance can be marked offline"
       ],
       "requirements": "Any modern web browser.",
-      "app_url": "",
+      "app_url": "https://vidyaone.lapuptech.com",
       "download_url": "",
       "demo_url": "",
       "faqs": [
@@ -429,7 +430,7 @@
         "Each shop sees only its own data"
       ],
       "requirements": "Any modern web browser.",
-      "app_url": "",
+      "app_url": "https://invoicelyseyon.lapuptech.com/login",
       "download_url": "",
       "demo_url": "",
       "faqs": [
@@ -863,7 +864,7 @@
       ],
       "requirements": "Any modern web browser.",
       "pricing_info": "Plans: Silver (sales, service, billing and spares for one showroom), Gold (adds finance & EMI, cash book, offers, up to 3 branches, exports and bulk WhatsApp) and Premium (everything, plus reports, team performance and the audit log). Prices are not published here.",
-      "app_url": "",
+      "app_url": "https://motorkatha.lapuptech.com",
       "download_url": "",
       "demo_url": "",
       "faqs": [
@@ -2136,7 +2137,7 @@
         "Audit log and data export"
       ],
       "requirements": "An Android phone, iPhone or web browser.",
-      "app_url": "",
+      "app_url": "https://zenfit.lapuptech.com",
       "download_url": "",
       "demo_url": "",
       "faqs": [
@@ -2260,7 +2261,16 @@
           ],
           "data": {
             "caption": "Scan to check in or out",
-            "rows": [["Checked in today", "38"], ["Last check-in", "Member A"]],
+            "rows": [
+              [
+                "Checked in today",
+                "38"
+              ],
+              [
+                "Last check-in",
+                "Member A"
+              ]
+            ],
             "button": "Share QR"
           }
         },
@@ -2520,6 +2530,396 @@
               "Community",
               "More"
             ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "zilliontrip",
+      "name": "ZillionTrip",
+      "summary": "Bookings, fleet, drivers, invoices and profit for travel operators.",
+      "tagline": "Manage every trip. Maximize every mile.",
+      "category": "Travel & Transport",
+      "status": "live",
+      "published": true,
+      "featured": true,
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "industries": [
+        "Travel agencies",
+        "Cab operators"
+      ],
+      "logo": "/assets/products/zilliontrip/logo.png",
+      "artwork": "",
+      "artwork_type": "illustration",
+      "screenshots": [],
+      "overview": "One place for travel agencies, cab operators and fleet owners to run bookings, vehicles, drivers and GST invoices, and to see the profit on every trip.",
+      "features": [
+        "Bookings from enquiry to quotation, confirmation and completed trip",
+        "Vehicle and driver allocation that blocks double booking",
+        "Suggested vehicle and driver for each trip",
+        "Vehicle calendar showing which vehicle is free on which day",
+        "Trip expenses and profit, with a fare calculator",
+        "GST invoices, payments, advances and overdue tracking",
+        "Private bill and quotation links to share on WhatsApp",
+        "Enquiry inbox for WhatsApp and phone enquiries",
+        "Driver pages in English and Tamil: trips, live location and expense receipts",
+        "Live map of vehicles on a trip",
+        "Private tracking link for customers",
+        "Expense review with duplicate and missing-receipt flags",
+        "Renewal reminders for insurance, permit, fitness, PUC and licences",
+        "Maintenance history and next service dates",
+        "Return-trip suggestions to fill the way back",
+        "Demand forecast for the next four weeks",
+        "Partner portal for outsourced trips",
+        "Corporate portal with approvals and monthly statements",
+        "Automatic reminders and trip briefings",
+        "Roles for owner, operations and accounts"
+      ],
+      "requirements": "Any modern browser. Live location needs a phone with location turned on.",
+      "app_url": "https://trip.zillionsoftware.com",
+      "download_url": "",
+      "demo_url": "",
+      "faqs": [
+        {
+          "q": "Who is ZillionTrip for?",
+          "a": "ZillionTrip is built for travel agencies, cab operators and fleet owners."
+        },
+        {
+          "q": "Which devices and platforms does ZillionTrip support?",
+          "a": "ZillionTrip works in any modern browser, on a computer or a phone, and can be installed like an app."
+        },
+        {
+          "q": "Does ZillionTrip work with WhatsApp and GST?",
+          "a": "Yes. It makes GST invoices, and prepared messages open in WhatsApp with one click. Receiving WhatsApp messages inside ZillionTrip is an optional setup."
+        },
+        {
+          "q": "Is ZillionTrip available now?",
+          "a": "Yes, ZillionTrip is live. Book a free demo or message us on WhatsApp to get started."
+        },
+        {
+          "q": "How can I see ZillionTrip before I decide?",
+          "a": "Book a free demo and we will walk you through ZillionTrip using your own business as the example."
+        }
+      ],
+      "frame": "browser",
+      "accent": "#2f80ed",
+      "mock": {
+        "title": "Trips today",
+        "hero": [
+          "Profit this month",
+          "₹1,84,000",
+          [
+            30,
+            42,
+            38,
+            55,
+            61,
+            72,
+            84
+          ]
+        ],
+        "stats": [
+          [
+            "Trips",
+            "18"
+          ],
+          [
+            "Vehicles",
+            "12"
+          ],
+          [
+            "Due",
+            "4"
+          ]
+        ],
+        "rows": [
+          [
+            "A",
+            "Airport drop",
+            "Vehicle and driver set",
+            "Ready"
+          ],
+          [
+            "B",
+            "Outstation, 2 days",
+            "On trip",
+            "Live"
+          ],
+          [
+            "C",
+            "Corporate pickup",
+            "Needs a driver",
+            "Assign"
+          ]
+        ],
+        "tabs": [
+          "Bookings",
+          "Fleet",
+          "Invoices",
+          "Reports"
+        ],
+        "callouts": [
+          "Every trip and its status",
+          "Profit on each trip",
+          "Vehicles and drivers in one view",
+          "Bills and dues tracked"
+        ]
+      },
+      "highlights": [
+        [
+          "📅",
+          "No double booking",
+          "A vehicle or driver already on a confirmed trip cannot be booked again."
+        ],
+        [
+          "📊",
+          "Profit on every trip",
+          "Fuel, bata, tolls and more, set against the fare."
+        ],
+        [
+          "🧭",
+          "Live tracking",
+          "See vehicles on a map and send customers a private link."
+        ],
+        [
+          "🧾",
+          "GST invoices",
+          "Bill from the booking and share it on WhatsApp."
+        ]
+      ],
+      "screens": [
+        {
+          "tab": "Bookings",
+          "kind": "kanban",
+          "title": "Trip board",
+          "caption": "Bookings & allocation",
+          "points": [
+            "Enquiry to completed trip",
+            "Double booking is blocked"
+          ],
+          "data": {
+            "cols": [
+              [
+                "Enquiry",
+                [
+                  "Airport drop",
+                  "Temple tour"
+                ]
+              ],
+              [
+                "Confirmed",
+                [
+                  "Outstation trip"
+                ]
+              ],
+              [
+                "On trip",
+                [
+                  "Corporate pickup",
+                  "Wedding trip"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "tab": "Calendar",
+          "kind": "cal",
+          "title": "Vehicle calendar",
+          "caption": "Fleet calendar",
+          "points": [
+            "See which vehicle is free",
+            "Same rules as the booking check"
+          ],
+          "data": {
+            "marks": [
+              3,
+              4,
+              5,
+              11,
+              12,
+              18,
+              19,
+              20,
+              26
+            ]
+          }
+        },
+        {
+          "tab": "Profit",
+          "kind": "form",
+          "title": "Trip profit",
+          "caption": "Expenses & profit",
+          "points": [
+            "Record fuel, bata, tolls and permits",
+            "Profit and margin for each trip"
+          ],
+          "data": {
+            "lines": [
+              [
+                "Fare",
+                "₹ 12,000"
+              ],
+              [
+                "Fuel",
+                "₹ 4,200"
+              ],
+              [
+                "Driver bata",
+                "₹ 1,000"
+              ],
+              [
+                "Tolls & parking",
+                "₹ 800"
+              ]
+            ],
+            "total": [
+              "Profit",
+              "₹ 6,000"
+            ],
+            "button": "Create invoice"
+          }
+        },
+        {
+          "tab": "Fleet",
+          "kind": "list",
+          "title": "Fleet & renewals",
+          "caption": "Vehicles & documents",
+          "points": [
+            "Insurance, permit and PUC reminders",
+            "Next service dates"
+          ],
+          "data": {
+            "hero": [
+              "Vehicles",
+              "12",
+              [
+                8,
+                9,
+                9,
+                10,
+                11,
+                12,
+                12
+              ]
+            ],
+            "stats": [
+              [
+                "On trip",
+                "5"
+              ],
+              [
+                "Free",
+                "6"
+              ],
+              [
+                "Service",
+                "1"
+              ]
+            ],
+            "rows": [
+              [
+                "A",
+                "Vehicle A",
+                "Insurance due soon",
+                "Soon"
+              ],
+              [
+                "B",
+                "Vehicle B",
+                "Documents valid",
+                "OK"
+              ],
+              [
+                "C",
+                "Vehicle C",
+                "Service due",
+                "Due"
+              ]
+            ],
+            "tabs": [
+              "Fleet",
+              "Drivers",
+              "Service",
+              "Live"
+            ]
+          }
+        },
+        {
+          "tab": "Income",
+          "kind": "bars",
+          "title": "Income by vehicle",
+          "caption": "Reports",
+          "points": [
+            "Month revenue, profit and dues",
+            "Demand forecast for four weeks"
+          ],
+          "data": {
+            "total": [
+              "This month",
+              "₹6.4 L"
+            ],
+            "bars": [
+              [
+                "Car A",
+                82,
+                "₹1.6L"
+              ],
+              [
+                "Car B",
+                64,
+                "₹1.2L"
+              ],
+              [
+                "Van C",
+                90,
+                "₹1.8L"
+              ],
+              [
+                "Van D",
+                52,
+                "₹1.0L"
+              ],
+              [
+                "Bus E",
+                40,
+                "₹0.8L"
+              ]
+            ]
+          }
+        },
+        {
+          "tab": "Invoices",
+          "kind": "form",
+          "title": "GST invoice",
+          "caption": "Billing",
+          "points": [
+            "Invoice from the booking",
+            "Advance counted automatically"
+          ],
+          "data": {
+            "lines": [
+              [
+                "Trip fare",
+                "₹ 12,000"
+              ],
+              [
+                "GST 5%",
+                "₹ 600"
+              ],
+              [
+                "Advance paid",
+                "₹ 3,000"
+              ]
+            ],
+            "total": [
+              "Balance",
+              "₹ 9,600"
+            ],
+            "button": "Share on WhatsApp"
           }
         }
       ]

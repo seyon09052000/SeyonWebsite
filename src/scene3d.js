@@ -40,7 +40,7 @@ const cast = (m, receive = true) => { m.castShadow = true; m.receiveShadow = rec
 // The same crops the page uses for wide logos: [width, left, top, height/width] as parts of the tile.
 const CROPS = { invoicely: [3.7931, -.1207, -.1207, 1 / 3], zenfit: [2.2599, -.0621, -.0565, .5] };
 function logoTexture(product, redraw) {
-  const bg = product.slug === 'motorkatha' ? '#14187a' : '#ffffff';
+  const bg = { motorkatha: '#14187a', zilliontrip: '#2f80ed' }[product.slug] || '#ffffff';
   let ctx;
   const tex = paint(512, 512, (c) => { ctx = c; c.fillStyle = bg; c.fillRect(0, 0, 512, 512); });
   const img = new Image();
@@ -48,7 +48,7 @@ function logoTexture(product, redraw) {
     const crop = CROPS[product.slug], S = 512;
     if (crop) ctx.drawImage(img, crop[1] * S, crop[2] * S, crop[0] * S, crop[0] * S * crop[3]);
     else {
-      const pad = ['vidyaone', 'kadai', 'motorkatha'].includes(product.slug) ? 0 : 44, a = (img.naturalWidth / img.naturalHeight) || 1, box = S - pad * 2;
+      const pad = ['vidyaone', 'kadai', 'motorkatha', 'zilliontrip'].includes(product.slug) ? 0 : 44, a = (img.naturalWidth / img.naturalHeight) || 1, box = S - pad * 2;
       const w = a >= 1 ? box : box * a, h = a >= 1 ? box / a : box; ctx.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
     }
     tex.needsUpdate = true; redraw();
@@ -57,7 +57,8 @@ function logoTexture(product, redraw) {
   return tex;
 }
 function software({ products, tint, redraw }) {
-  const root = new Group(), keys = [], targets = [], hitBox = new BoxGeometry(1.6, .85, 1.6), SIZE = 1.5, STEP = 1.72, cols = 3, rows = Math.ceil(products.length / cols);
+  const outer = new Group(), root = new Group(), keys = [], targets = [], hitBox = new BoxGeometry(1.6, .85, 1.6), SIZE = 1.5, STEP = 1.72, cols = products.length > 6 ? 4 : 3, rows = Math.ceil(products.length / cols);
+  outer.add(root); if (cols > 3) root.scale.setScalar(.86);   // four across, kept inside the same space
   const board = cast(new Mesh(slab(cols * STEP + .34, rows * STEP + .34, .42, .5, .09), tint('board'))); root.add(board);
   const well = new Mesh(plate(cols * STEP + .02, rows * STEP + .02, .42), std('#0b0e2a', .8)); well.rotation.x = -Math.PI / 2; well.position.y = .425; well.receiveShadow = true; root.add(well);
   const cap = slab(SIZE, SIZE, .52, .34, .1), face = plate(SIZE - .2, SIZE - .2, .25);
@@ -71,7 +72,7 @@ function software({ products, tint, redraw }) {
     const t = new Mesh(hitBox); t.visible = false; t.position.set(g.position.x, g.position.y + .3, g.position.z); t.userData.key = g; targets.push(t); root.add(t);
   });
   let age = 0;
-  return { root, keys, targets, yaw: -.5, lift: -.35, enter() { age = 0; },
+  return { root: outer, keys, targets, yaw: -.5, lift: -.35, enter() { age = 0; },
     update(t, dt, hot, still) {
       age = still ? 9 : age + dt;
       // a slow wave runs over the keys; the one under the pointer goes down
