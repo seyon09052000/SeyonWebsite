@@ -15,7 +15,7 @@ function startShowcase(root, p, opts = {}) {
     for (let t = 0; t < 3; t++) { mk.style.setProperty('--mw', W / k + 'px'); mk.style.setProperty('--mh', 'auto'); const h = mk.offsetHeight; if (h * k <= H + 1) break; k = Math.max(.5, Math.min(k * .97, H / h)); }
     mk.style.setProperty('--mw', W / k + 'px'); mk.style.setProperty('--mh', H / k + 'px'); mk.style.setProperty('--mk', k);
   });
-  const size = () => { if (box.clientWidth) box.style.setProperty('--k', Math.min(1.25, box.clientWidth / (p.frame === 'phone' ? 470 : 560)).toFixed(3)); };
+  const size = () => { if (box.clientWidth) box.style.setProperty('--k', Math.min(p.frame === 'phone' ? .84 : 1.1, box.clientWidth / (p.frame === 'phone' ? 470 : 560)).toFixed(3)); };
   size(); const ro = new ResizeObserver(size); ro.observe(box);
   let pos = 0, timer = 0, seen = false, busy = false, paused = opts.auto === false || still;
   const at = () => ((Math.round(pos) % n) + n) % n;

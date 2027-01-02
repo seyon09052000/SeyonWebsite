@@ -36,8 +36,8 @@ function initProductExplorer(products) {
     </a>`).join('');
   switcher.innerHTML = products.map((product, index) => {
     // The logos are already at the top of the page, so this list is about the visitor's business instead.
-    return `<button type="button" class="biz-tab" data-index="${index}" aria-pressed="false" aria-controls="heroVis">
-      <b>${esc((product.industries || []).join(', ') || product.category)}</b><span>${esc(product.name)}</span>
+    return `<button type="button" class="biz-tab" style="--product-accent:${esc(product.accent || '#6366f1')}" data-index="${index}" aria-pressed="false" aria-controls="heroVis">
+      <span class="biz-logo preview-mark">${productLogoMarkup(product)}</span><b>${esc((product.industries || []).join(', ') || product.category)}</b><span>${esc(product.name)}</span>
     </button>`;
   }).join('');
 

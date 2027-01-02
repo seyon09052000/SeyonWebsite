@@ -98,6 +98,7 @@ window.seyonAnalytics = {
 
 (async () => {
   const analyticsReady = () => window.seyonAnalytics && window.seyonAnalytics.track;
+  if (document.prerendering) await new Promise((r) => document.addEventListener('prerenderingchange', r, { once: true }));   // a page prepared ahead counts only once it is opened
   if (analyticsReady()) {
     window.seyonAnalytics.track('page_view', { referrer: document.referrer || null });
   }
@@ -213,7 +214,7 @@ async function layout(active) {
   // The services list is managed in the admin dashboard (data/services.json); fall back to the built-in list if missing.
   if (services && services.items) { SERVICES.length = 0; services.items.forEach((s) => SERVICES.push([s.id, s.icon, s.title, s.description, s.group])); window.SERVICE_GROUPS = services.groups || {}; }
   document.querySelector('#nav').innerHTML = `<nav class="top site-header" aria-label="Main navigation"><div class="wrap header-inner">
-    <div class="header-branding"><a class="brand" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop header-logo"><img src="/assets/brand/zillion.webp" alt="Zillion Software: Beyond the Impossible"></span></a></div>
+    <div class="header-branding"><a class="brand" href="/" aria-label="${esc(site.company)} home"><span class="logo-crop header-logo"><img src="/assets/brand/zillion-light.webp" alt="Zillion Software: Beyond the Impossible"></span></a></div>
     ${themePickerHTML()}
     <button type="button" class="header-menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="headerMenu"><span class="menu-glyph" aria-hidden="true"></span>Menu</button>
     <div class="header-menu" id="headerMenu">
@@ -232,7 +233,7 @@ async function layout(active) {
     </div></footer>
     <a class="wa-float" href="${waLink(site)}" target="_blank" rel="noopener">💬 WhatsApp us</a>
     <div class="lb" id="lb"><img alt=""></div>`;
-  if(!window.__fx){window.__fx=1;const s=document.createElement('script');s.src='/fx.js';document.body.appendChild(s);const q=document.createElement('script');q.src='/enquiry.js';document.body.appendChild(q);const m=document.createElement('script');m.src='/motion.js';document.body.appendChild(m);if(document.querySelector('[data-model]')){const h=document.createElement('script');h.src='/stage.js';h.onload=()=>initHeroModel(products);document.body.appendChild(h);}}
+  if(!window.__fx){window.__fx=1;const s=document.createElement('script');s.src='/fx.js';document.body.appendChild(s);const q=document.createElement('script');q.src='/enquiry.js';document.body.appendChild(q);const m=document.createElement('script');m.src='/motion.js';document.body.appendChild(m);const x=document.createElement('script');x.src='/luxe.js';document.body.appendChild(x);if(document.querySelector('[data-model]')){const h=document.createElement('script');h.src='/stage.js';h.onload=()=>initHeroModel(products);document.body.appendChild(h);}}
   wireDropdowns();
   wireThemePicker();
   addTabBar(active);

@@ -26,7 +26,7 @@
   }]
 }
 </script>
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/size.css"><link rel="stylesheet" href="/surfaces.css"><link rel="stylesheet" href="/showcase.css"></head><body class="home">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/ios.css"><link rel="stylesheet" href="/screens.css"><link rel="stylesheet" href="/color.css"><link rel="stylesheet" href="/bg.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/themes.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/size.css"><link rel="stylesheet" href="/surfaces.css"><link rel="stylesheet" href="/showcase.css"><link rel="stylesheet" href="/luxe.css"></head><body class="home">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div id="nav"></div>
 <header id="main-content" class="hero"><div class="wrap hero-main">
@@ -62,12 +62,19 @@
   </div>
 </div></section>
 
-<section class="s sec-both" id="both" aria-labelledby="bothHeading"><div class="wrap"><div class="section-heading"><div><h2 id="bothHeading">Software and hardware, from one team</h2></div></div>
-  <div class="both-grid">
-    <article class="both-card both-sw"><span class="both-top"><span class="both-ic" aria-hidden="true">🧠</span><span class="both-partner both-zillion"><span class="logo-crop"><img src="/assets/brand/zillion.webp" alt="Zillion Software" loading="lazy"></span></span></span><h3>Software</h3><ul><li>School management</li><li>Shop and supermarket billing</li><li>Showroom and dealership management</li><li>Turf, gym and travel management</li></ul><a class="both-link" href="/products">Explore our software <span aria-hidden="true">→</span></a></article>
-    <div class="both-plus" aria-hidden="true">+</div>
-    <article class="both-card both-hw"><span class="both-top"><span class="both-ic" aria-hidden="true">🖥️</span><img class="both-partner" src="/assets/brand/lapuptech.webp" alt="LapupTech, our hardware partner" width="570" height="503" loading="lazy"></span><h3>Hardware and IT</h3><ul><li>New and refurbished laptops and desktops</li><li>Custom gaming PCs and workstations</li><li>Repair, servicing and spare parts</li><li>Doorstep service and remote support</li></ul><a class="both-link" href="/services">Explore hardware and services <span aria-hidden="true">→</span></a></article>
-  </div>
+<section class="s sec-bill" id="try" aria-labelledby="billHeading"><div class="wrap"><h2 id="billHeading">Make a bill, right here</h2><p class="sub">A small taste of how our billing software works. Sample items, prices and tax rates.</p>
+  <div class="bill" id="billDemo"></div>
+  <p class="bill-more">See the full versions: <a href="/products/invoicely">Invoicely for shops</a> and <a href="/products/kadai">Kadai for supermarkets</a></p>
+</div></section>
+
+<section class="s sec-duo" id="both" aria-labelledby="bothHeading"><div class="wrap"><h2 id="bothHeading">Software and hardware, from one team</h2></div>
+  <div class="duo">
+    <article class="duo-half duo-sw"><header><h3>Software</h3><img src="/assets/brand/zillion-light.webp" alt="Zillion Software" loading="lazy"></header>
+      <ul><li><b>School management</b><span class="duo-apps" data-apps="vidyaone"></span></li><li><b>Shop and supermarket billing</b><span class="duo-apps" data-apps="invoicely kadai"></span></li><li><b>Showroom and dealership management</b><span class="duo-apps" data-apps="motorkatha"></span></li><li><b>Turf, gym and travel management</b><span class="duo-apps" data-apps="zillion-arena zenfit zilliontrip"></span></li></ul>
+      <a class="duo-go" href="/products">Explore our software <span aria-hidden="true">→</span></a></article>
+    <article class="duo-half duo-hw"><header><h3>Hardware and IT</h3><img src="/assets/brand/lapuptech.webp" alt="LapupTech, our hardware partner" width="570" height="503" loading="lazy"></header>
+      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H5zM2.5 19h19L19 15H5z"/></svg><b>New and refurbished laptops and desktops</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 10h6"/><circle cx="12" cy="16" r="2"/></svg><b>Custom gaming PCs and workstations</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4.5 4.5 0 0 1 5.6-1.2l-3 3 1.6 1.6 3-3a4.5 4.5 0 0 1-6 5.7L8 20.300a2.100 2.100 0 0 1-3-3l7.700-7.700a4.500 4.500 0 0 1 1.800-3.100z"/></svg><b>Repair, servicing and spare parts</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM9.500 20v-6h5v6"/></svg><b>Doorstep service and remote support</b></li></ul>
+      <a class="duo-go" href="/services">Explore hardware and services <span aria-hidden="true">→</span></a></article>
   </div></section>
 
 <section class="s alt sec-proof" aria-labelledby="proofHeading"><div class="wrap">
@@ -106,13 +113,13 @@
 <div id="foot"></div>
 <script src="/icons.js"></script><script src="/app.js"></script>
 <script src="/screens.js"></script><script src="/showcase.js"></script>
-<script src="/home.js"></script>
+<script src="/home.js"></script><script src="/bill.js"></script>
 <script src="/stage.js"></script><script src="/reviews.js"></script>
 <script>
 (async()=>{await layout('home');const {products,site}=await catalog();
 const $=id=>document.getElementById(id);
 $('lead').textContent='For schools, shops, showrooms, gyms, sports venues and travel operators.';
-initProductExplorer(products);initHeroKeypad(products);initReviews();
+initProductExplorer(products);initHeroKeypad(products);initBill(site);document.querySelectorAll('[data-apps]').forEach(e=>{e.innerHTML=e.dataset.apps.split(' ').map(k=>products.find(p=>p.slug===k)).filter(Boolean).map(p=>'<a href="/products/'+esc(p.slug)+'"><span class="biz-logo preview-mark">'+productLogoMarkup(p)+'</span>'+esc(p.name)+'</a>').join('')});initReviews();
 const hc=(id,href,text)=>{const a=$(id);a.hidden=!text;a.href=href;a.querySelector('b').textContent=text||''};hc('hcCall',telHref(site.whatsapp_display),site.whatsapp_display);hc('hcWa',waLink(site,'Hello, I would like to know more about your software products.'),site.whatsapp_display);hc('hcMail','mailto:'+site.contact_email,site.contact_email);
 $('contacts').innerHTML=site.contacts.map(c=>`<a href="${telHref(c.phone)}"><span>${esc(c.name)}</span><b>${esc(c.phone)}</b></a>`).join('');
 const w=waLink(site,'Hello, I would like to know more about your software products.');$('waMain').href=w;$('waNum').textContent=site.whatsapp_display;$('callMain').href=telHref(site.whatsapp_display);$('callNum').textContent=site.whatsapp_display;

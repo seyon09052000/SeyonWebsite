@@ -1,10 +1,11 @@
 // The 3D stage on the home page. Source file: after a change run `npm run build:3d`, which writes public/scene3d.js.
 // One canvas, three modules: software (a keypad of products), ai (papers in, draft out), hardware (laptop and parts).
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, LineSegments,
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, MeshStandardMaterial, MeshBasicMaterial, MeshLambertMaterial, LineBasicMaterial, LineSegments,
   Shape, ShapeGeometry, ExtrudeGeometry, SphereGeometry, BoxGeometry, PlaneGeometry, BufferGeometry, Float32BufferAttribute, CanvasTexture, SRGBColorSpace,
-  ShaderMaterial, Points, TubeGeometry, Curve, HemisphereLight, DirectionalLight, PointLight, Color, Object3D, Raycaster, Vector2, Vector3, PCFShadowMap, ShadowMaterial, AdditiveBlending
+  ShaderMaterial, Points, TubeGeometry, Curve, HemisphereLight, DirectionalLight, PointLight, Color, Object3D, Raycaster, Vector2, Vector3, PCFShadowMap, ShadowMaterial, AdditiveBlending, PMREMGenerator
 } from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const FONT = '"Sora", "Segoe UI", Arial, sans-serif';
 const ease = (from, to, rate, dt) => from + (to - from) * (1 - Math.exp(-rate * dt));
@@ -49,7 +50,8 @@ function logoTexture(product, redraw) {
     if (crop) ctx.drawImage(img, crop[1] * S, crop[2] * S, crop[0] * S, crop[0] * S * crop[3]);
     else {
       const pad = ['vidyaone', 'kadai', 'motorkatha', 'zilliontrip', 'zillion-arena'].includes(product.slug) ? 0 : 44, a = (img.naturalWidth / img.naturalHeight) || 1, box = S - pad * 2;
-      const w = a >= 1 ? box : box * a, h = a >= 1 ? box / a : box; ctx.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+      const w = a >= 1 ? box : box * a, h = a >= 1 ? box / a : box; const put = () => ctx.drawImage(img, (S - w) / 2, (S - h) / 2, w, h); put();
+      if (!pad) { const [r, g, b, a] = ctx.getImageData(S / 2, 14, 1, 1).data; if (a) { ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.fillRect(0, 0, S, S); put(); } }   // the logo's own colour fills its rounded corners
     }
     tex.needsUpdate = true; redraw();
   };
@@ -60,13 +62,13 @@ function software({ products, tint, redraw }) {
   const outer = new Group(), root = new Group(), keys = [], targets = [], hitBox = new BoxGeometry(1.6, .85, 1.6), SIZE = 1.5, STEP = 1.72, cols = products.length > 6 ? 4 : 3, rows = Math.ceil(products.length / cols);
   outer.add(root); if (cols > 3) root.scale.setScalar(.86);   // four across, kept inside the same space
   const board = cast(new Mesh(slab(cols * STEP + .34, rows * STEP + .34, .42, .5, .09), tint('board'))); root.add(board);
-  const well = new Mesh(plate(cols * STEP + .02, rows * STEP + .02, .42), std('#0b0e2a', .8)); well.rotation.x = -Math.PI / 2; well.position.y = .425; well.receiveShadow = true; root.add(well);
+  const well = new Mesh(plate(cols * STEP + .02, rows * STEP + .02, .42), new MeshLambertMaterial({ color: '#15171d' })); well.rotation.x = -Math.PI / 2; well.position.y = .425; well.receiveShadow = true; root.add(well);
   const cap = slab(SIZE, SIZE, .52, .34, .1), face = plate(SIZE - .2, SIZE - .2, .25);
   products.forEach((product, i) => {
     const inRow = Math.min(cols, products.length - Math.floor(i / cols) * cols), g = new Group();
     g.position.set((i % cols - (inRow - 1) / 2) * STEP, .5, (Math.floor(i / cols) - (rows - 1) / 2) * STEP);
-    g.add(cast(new Mesh(cap, std(new Color(product.accent || '#6366f1'), .38))));
-    const f = new Mesh(face, new MeshStandardMaterial({ map: logoTexture(product, redraw), roughness: .5 })); f.rotation.x = -Math.PI / 2; f.position.y = .523; f.receiveShadow = true; g.add(f);
+    g.add(cast(new Mesh(cap, std('#3a3e48', .26, .92))));   // dark anodised metal; the logo carries the colour
+    const f = new Mesh(face, new MeshBasicMaterial({ map: logoTexture(product, redraw), toneMapped: false })); f.rotation.x = -Math.PI / 2; f.position.y = .523; f.receiveShadow = true; g.add(f);
     g.userData = { product, press: 0, home: g.position.y, i }; keys.push(g); root.add(g);
     // the pointer tests a still, hidden box: the key itself moves, and would slip out from under the pointer
     const t = new Mesh(hitBox); t.visible = false; t.position.set(g.position.x, g.position.y + .3, g.position.z); t.userData.key = g; targets.push(t); root.add(t);
@@ -125,7 +127,7 @@ function ai({ tint }) {
 
 /* ---------- Hardware: a laptop that opens, with memory and storage beside it ---------- */
 function hardware({ tint }) {
-  const root = new Group(), metal = std('#c9cddb', .36, .35), dark = std('#171a2e', .6);
+  const root = new Group(), metal = std('#8b909c', .34, .9), dark = std('#171a2e', .6);
   root.add(cast(new Mesh(slab(4.3, 2.9, .17, .24, .05), metal)));
   const deck = new Mesh(plate(3.8, 1.42, .1), dark); deck.rotation.x = -Math.PI / 2; deck.position.set(0, .173, -.42); deck.receiveShadow = true; root.add(deck);
   const pad = new Mesh(plate(1.35, .78, .08), std('#b4b9ca', .42, .3)); pad.rotation.x = -Math.PI / 2; pad.position.set(0, .173, .88); pad.receiveShadow = true; root.add(pad);
@@ -206,7 +208,7 @@ function flow({ tone }) {
         vec2 to = m - p.xy; float pull = exp(-dot(to, to) * .16); p.z += pull * 1.5; p.xy -= to * pull * .16;
         vx = p.x / 12. + .5; vk = abs(k) * 2.; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); gl_Position.z = gl_Position.w * .9999; }`,
     fragmentShader: `uniform vec3 a; uniform vec3 b; varying float vx; varying float vk;
-      void main() { gl_FragColor = vec4(mix(a, b, clamp(vx, 0., 1.)), .34 + .3 * vk); }` }));
+      void main() { gl_FragColor = vec4(mix(a, b, clamp(vx, 0., 1.)), (.15 + .2 * vk)); }` }));
   mesh.frustumCulled = false; root.add(mesh);
   const N = 170, q = []; for (let i = 0; i < N; i++) { const r = (n) => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); }; q.push((r(1) - .5) * 26, (r(2) - .5) * 11, (r(3) - .5) * 9); }
   const dust = new BufferGeometry(); dust.setAttribute('position', new Float32BufferAttribute(q, 3));
@@ -214,7 +216,7 @@ function flow({ tone }) {
     vertexShader: `uniform float t; varying float v; void main() { vec3 p = position; p.y += sin(t * .35 + p.x * 2.) * .5; p.x += cos(t * .22 + p.z * 3.) * .5; v = .35 + .65 * abs(sin(t * .7 + p.x * 9.)); vec4 e = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * e; gl_Position.z = gl_Position.w * .9999; gl_PointSize = 58. / -e.z; }`,
     fragmentShader: `uniform vec3 b; varying float v; void main() { float d = length(gl_PointCoord - .5); gl_FragColor = vec4(mix(b, vec3(1.), .55), smoothstep(.5, .05, d) * v * .7); }` }));
   points.frustumCulled = false; root.add(points);
-  const recolour = () => { uni.a.value.set(tone('--blue', '#2563ff')).lerp(new Color('#fff'), .08); uni.b.value.set(tone('--violet', '#7436f5')).lerp(new Color('#fff'), .08); }; recolour();
+  const recolour = () => { uni.a.value.set(tone('--blue', '#2563ff')).lerp(new Color('#fff'), .24); uni.b.value.set(tone('--violet', '#7436f5')).lerp(new Color('#fff'), .24); }; recolour();
   const aim = new Vector2(); let turn = 0;
   return { root, recolour, yaw: 0, point(x, y) { aim.set(x * 9 - 3, -y * 4.4); turn = x; },
     update(t, dt) { uni.t.value = t; uni.m.value.lerp(aim, 1 - Math.exp(-4 * dt)); this.yaw = ease(this.yaw, turn * .16, 3, dt); root.rotation.y = this.yaw; } };
@@ -223,7 +225,7 @@ function flow({ tone }) {
 /* ---------- Home, top of the page: the product keypad floating in front of the ribbon ---------- */
 function home(ctx) {
   const root = new Group(), back = flow(ctx), front = software(ctx), pad = new Group();
-  back.root.rotation.x = -.45; back.root.position.set(0, .7, -2.6); front.root.rotation.y = front.yaw; pad.add(front.root); pad.scale.setScalar(1.12); pad.position.y = .15; root.add(back.root, pad);
+  back.root.rotation.x = -.45; back.root.position.set(0, .7, -2.6); front.root.rotation.y = front.yaw; pad.add(front.root); pad.scale.setScalar(1.02); pad.position.y = .5; root.add(back.root, pad);
   return { root, keys: front.keys, targets: front.targets, pad, recolour: back.recolour, yaw: 0, lift: 0, side: 4.55, floorless: true, enter: front.enter, point: back.point,
     update(t, dt, hot, still) { back.update(t, dt); front.update(t, dt, hot, still); } };
 }
@@ -231,8 +233,8 @@ function home(ctx) {
 /* ---------- Product pages: the product's own key, turning ---------- */
 function logo({ products, redraw }) {
   const root = new Group(), p = products[0], spin = new Group(), tex = logoTexture(p, redraw);
-  const block = cast(new Mesh(slab(4.6, 4.6, 1.15, 1.05, .24), std(new Color(p.accent || '#6366f1'), .34))); block.rotation.x = Math.PI / 2; block.position.z = -.575; spin.add(block);
-  [1, -1].forEach((s) => { const f = new Mesh(plate(3.95, 3.95, .8), new MeshStandardMaterial({ map: tex, roughness: .5 })); f.position.z = s * .582; if (s < 0) f.rotation.y = Math.PI; spin.add(f); });
+  const block = cast(new Mesh(slab(4.6, 4.6, 1.15, 1.05, .24), std('#2a2d35', .28, .9))); block.rotation.x = Math.PI / 2; block.position.z = -.575; spin.add(block);
+  [1, -1].forEach((s) => { const f = new Mesh(plate(3.95, 3.95, .8), new MeshBasicMaterial({ map: tex, toneMapped: false })   /* unlit: logos keep their exact colours */); f.position.z = s * .582; if (s < 0) f.rotation.y = Math.PI; spin.add(f); });
   root.add(spin); let age = 0;
   return { root, yaw: 0, lift: .75, tilt: -.42, floorless: true, enter() { age = 0; },
     update(t, dt, hot, still) { age = still ? 9 : age + dt; const e = 1 - Math.pow(1 - clamp(age / 1.9, 0, 1), 4); spin.rotation.y = (e - 1) * Math.PI * 2 + (still ? -.35 : Math.sin(t * .7) * .55); spin.rotation.x = .1 + Math.sin(t * .9) * .07; spin.position.y = Math.sin(t * 1.1) * .1; } };
@@ -243,15 +245,16 @@ export function mountStage({ canvas, products, sharp = 2, start = 'software', on
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   const scene = new Scene(), camera = new PerspectiveCamera(30, 1, .1, 60);
-  scene.add(new HemisphereLight('#dfe4ff', '#1a1440', 1.5));
+  scene.add(new HemisphereLight('#eef0f6', '#14151a', .7));
+  const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .95; pm.dispose();   // soft studio light for the metal to reflect
   const key = new DirectionalLight('#ffffff', 2.7); key.position.set(-3.5, 8, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.normalBias = .03;
   Object.assign(key.shadow.camera, { left: -5.5, right: 9, top: 5.5, bottom: -5.5, near: 1, far: 20 }); scene.add(key);
-  const glow = new PointLight('#7436f5', 60, 20); glow.position.set(5, 2.5, -4); scene.add(glow);
+  const glow = new PointLight('#b79bff', 40, 20); glow.position.set(5, 2.5, -4); scene.add(glow);
   const floor = new Mesh(new PlaneGeometry(30, 30), new ShadowMaterial({ opacity: .34 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
   // materials that follow the visitor's colour theme
-  const mats = { board: std('#3b35e6', .42), node: std('#ffffff', .3, 0, { emissiveIntensity: .55 }), wire: new LineBasicMaterial({ transparent: true, opacity: .38 }), spark: new MeshBasicMaterial({ blending: AdditiveBlending, transparent: true, toneMapped: false }) };
-  const recolour = () => { const css = getComputedStyle(document.documentElement), get = (n, d) => css.getPropertyValue(n).trim() || d; mats.board.color.set(get('--solid', '#3b35e6')); const a = get('--st-accent', '#a9b4ff'); mats.node.color.set(a); mats.node.emissive.set(get('--solid', '#3b35e6')); mats.wire.color.set(a); mats.spark.color.set('#fff').lerp(new Color(a), .35); glow.color.set(get('--violet', '#7436f5')); Object.values(mods).forEach((m) => m.recolour && m.recolour()); redraw(); };
+  const mats = { board: std('#1b1d23', .32, .92), node: std('#ffffff', .3, 0, { emissiveIntensity: .55 }), wire: new LineBasicMaterial({ transparent: true, opacity: .38 }), spark: new MeshBasicMaterial({ blending: AdditiveBlending, transparent: true, toneMapped: false }) };
+  const recolour = () => { const css = getComputedStyle(document.documentElement), get = (n, d) => css.getPropertyValue(n).trim() || d; mats.board.color.set(get('--board', '#1b1d23')); const a = get('--st-accent', '#a9b4ff'); mats.node.color.set(a); mats.node.emissive.set(get('--solid', '#3b35e6')); mats.wire.color.set(a); mats.spark.color.set('#fff').lerp(new Color(a), .35); glow.color.set(get('--violet', '#7436f5')); Object.values(mods).forEach((m) => m.recolour && m.recolour()); redraw(); };
 
   const make = { software, ai, hardware, ribbon, chat, home, logo }, mods = {};
   let name = '', now = null, old = null, frame = 0, last = 0, clock = 1.2, visible = false, paused = !!calm, hot = null, chosen = null, spin = 0, spinTo = 0, lean = 0, leanTo = 0, tip = 0, tipTo = 0, round = 0, grab = null, dead = false;
@@ -265,7 +268,7 @@ export function mountStage({ canvas, products, sharp = 2, start = 'software', on
     now.enter && now.enter(); spinTo = spin = tipTo = tip = round = 0; redraw();
   }
   function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 800 ? 1.75 : sharp)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.zoom = zoom; const d = clamp(15.2 / Math.min(camera.aspect / 1.16, 1), 15.2, 27); camera.position.set(0, d * .5, d * .87); camera.lookAt(0, .45, 0); camera.updateProjectionMatrix(); redraw(); }
-  function place(m, k, away) { const e = 1 - Math.pow(1 - k, 3), s = .72 + .28 * e; m.root.scale.setScalar(Math.max(.001, away ? 1 - e : s * (k > 0 ? 1 : 0))); m.root.position.y = m.lift + (m === mods.ai ? .55 : 0) + (away ? -e * 1.2 : (1 - e) * 1.6); if (m.side) { m.root.position.x = Math.min(m.side, camera.aspect * 1.72); m.pad.scale.setScalar(1.12 * clamp(camera.aspect / 2.45, .6, 1)); } const yaw = spin + turned() + (away ? e : e - 1) * 1.1 + Math.sin(clock * .45) * .17; if (m.pad) { m.pad.rotation.x = tip; m.pad.rotation.y = yaw; m.root.rotation.y = m.yaw; } else m.root.rotation.y = m.yaw + yaw; m.root.rotation.x = (m === mods.ai ? -.46 : m.tilt || 0) + lean + (m.pad ? 0 : tip); }
+  function place(m, k, away) { const e = 1 - Math.pow(1 - k, 3), s = .72 + .28 * e; m.root.scale.setScalar(Math.max(.001, away ? 1 - e : s * (k > 0 ? 1 : 0))); m.root.position.y = m.lift + (m === mods.ai ? .55 : 0) + (away ? -e * 1.2 : (1 - e) * 1.6); if (m.side) { m.root.position.x = Math.min(m.side, camera.aspect * 1.72); m.pad.scale.setScalar(1.02 * clamp(camera.aspect / 2.45, .6, 1)); } const yaw = spin + turned() + (away ? e : e - 1) * 1.1 + Math.sin(clock * .45) * .17; if (m.pad) { m.pad.rotation.x = tip; m.pad.rotation.y = yaw; m.root.rotation.y = m.yaw; } else m.root.rotation.y = m.yaw + yaw; m.root.rotation.x = (m === mods.ai ? -.46 : m.tilt || 0) + lean + (m.pad ? 0 : tip); }
   // one full turn, slow at both ends
   const turned = () => round * round * (3 - 2 * round) * Math.PI * 2;
   function tick(ts) {
@@ -287,7 +290,7 @@ export function mountStage({ canvas, products, sharp = 2, start = 'software', on
     if (grab) { const dx = e.clientX - grab.x, dy = e.pointerType === 'touch' ? 0 : e.clientY - grab.y; if (!grab.moved && Math.hypot(dx, dy) > 6) { grab.moved = true; setHot(null); try { canvas.setPointerCapture(grab.id); } catch {} } if (grab.moved) { spinTo = grab.from + dx * .009; tipTo = grab.tip + dy * .009; redraw(); } return; }
     if (e.pointerType !== 'mouse') return; setHot(pick(e)); if (!paused) { const r = canvas.getBoundingClientRect(); leanTo = ((e.clientY - r.top) / r.height - .5) * .16; redraw(); }
   });
-  const drop = (e) => { const g = grab; grab = null; if (g && !g.moved && e.type === 'pointerup') { const k = pick(e); if (k && onOpen) onOpen(k.userData.product); } if (e.pointerType !== 'mouse') setHot(null); };
+  const drop = (e) => { const g = grab; grab = null; if (g && !g.moved && e.type === 'pointerup') { const k = pick(e); if (k && onOpen) onOpen(k.userData.product); } if (g && g.moved && now && now.pad) { spinTo = Math.round(spinTo / Math.PI / 2) * Math.PI * 2; tipTo = 0; redraw(); } if (e.pointerType !== 'mouse') setHot(null); };   // home: the tray swings back, so it never rests over the product names
   canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
   canvas.addEventListener('pointerleave', () => { if (!grab) { setHot(null); leanTo = 0; redraw(); } });
   canvas.addEventListener('dblclick', () => { spinTo = Math.round(spinTo / Math.PI / 2) * Math.PI * 2; tipTo = 0; redraw(); });
